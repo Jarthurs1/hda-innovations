@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout.tsx";
+import { routerBasename } from "./routerBasename.ts";
 import { ScrollToTop } from "./components/ScrollToTop.tsx";
 import { HomePage } from "./pages/HomePage.tsx";
 import { NotFoundPage } from "./pages/NotFoundPage.tsx";
@@ -12,7 +13,7 @@ import { TermsPage } from "./pages/TermsPage.tsx";
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename()}>
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>

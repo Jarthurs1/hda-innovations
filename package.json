@@ -6,6 +6,7 @@
     "dev:corporate": "npm run dev --prefix corporate",
     "dev:salon": "npm run dev --prefix simplesalon",
     "build": "npm run build --prefix corporate && npm run build --prefix simplesalon",
+    "build:hosting": "node scripts/build-hosting.mjs",
     "test": "npm test --prefix corporate && npm test --prefix simplesalon",
     "lint": "npm run lint --prefix corporate && npm run lint --prefix simplesalon"
   }

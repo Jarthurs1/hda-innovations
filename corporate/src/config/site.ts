@@ -24,6 +24,7 @@ export const site = {
     name: "Simple Salon",
     host: "simplesalon.hdainnovations.com",
     origin: "https://simplesalon.hdainnovations.com",
+    previewPath: "/simplesalon/",
     siteLive: false,
     status: "Under development",
   },

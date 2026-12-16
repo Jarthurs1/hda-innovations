@@ -100,9 +100,15 @@ function ProductPreview() {
             lede={`${site.product.name} is our first product. It is a scheduling and appointment application for independent hair stylists, and it is ${site.product.status.toLowerCase()}.`}
           />
           <p className="mt-6 max-w-xl text-sm leading-6 text-muted">
-            The product website is a separate deployment. Its planned address is{" "}
-            {site.product.host}. That hostname is not linked here until the site is published.
+            The product website is published with this site. Its planned address is{" "}
+            {site.product.host}. That hostname stays unlinked until the domain is published.
           </p>
+          <a
+            href={site.product.previewPath}
+            className="mt-6 inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800"
+          >
+            Open the Simple Salon website
+          </a>
         </div>
         <ProductSketch />
       </div>

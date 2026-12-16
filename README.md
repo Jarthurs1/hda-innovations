@@ -9,7 +9,7 @@ Two independently deployable static websites for HDA Innovations, an independent
 
 Development servers use http://127.0.0.1:5173 and http://127.0.0.1:5174.
 
-This phase is local only. Do not purchase domains or deploy AWS infrastructure from these instructions until you choose to.
+Each site can still be built on its own. The connected Amplify app builds both from the repository root.
 
 ## Stack
 
@@ -81,30 +81,18 @@ They describe a planned appointment-message program. They do not send messages, 
 
 Before a registration is submitted, confirm every item in the “Confirm before registration” section on `/sms`. That list includes the legal entity, a business address suitable for the carrier application, the toll-free number, production consent storage, final message templates, and a monitored HELP contact.
 
-## Future AWS deployment
+## Amplify deployment
 
-Create two separate Amplify apps from this repository. Point one app’s root directory at `corporate` and the other at `simplesalon`. Do not host both sites in a single Amplify app.
+The connected Amplify app builds from the repository root. `amplify.yml` installs each site with `npm ci`, then `scripts/build-hosting.mjs` publishes the corporate site at `/` and Simple Salon at `/simplesalon/`. The artifact directory is `dist`.
 
-Amplify Hosting reads `amplify.yml` in the app directory:
+Simple Salon routes need their own rewrite to `/simplesalon/index.html`. Corporate routes rewrite to `/index.html`. Keep the Simple Salon rule ahead of the catch-all, and use a 404 rewrite so JavaScript, CSS, and the sitemap are still served as files.
 
-- install: `npm ci`
-- build: `npm run build`
-- output: `dist`
+`corporate/amplify.yml` and `simplesalon/amplify.yml` remain for a later split, when `simplesalon.hdainnovations.com` gets its own app. Do not add that app until the domain is ready. Each folder still builds independently with `npm run build` and a base path of `/`.
 
-The newer Amplify application configuration is `amplify.jsonc`, including `spa_fallback` so routes such as `/sms` keep working on refresh. Use the file that matches the Amplify product you create. Do not attach both products to the same directory.
+When the domains are ready:
 
-Client-side routes need a rewrite to `index.html`. `amplify.jsonc` sets `spa_fallback` for that. For Amplify Hosting’s rewrite editor, import `amplify-redirects.json`. Use that regex rule rather than a rewrite of every path, so CSS, JavaScript, and the sitemap are still served as files.
-
-When you are ready to publish:
-
-1. Push this project to the git host Amplify will connect to.
-2. Create the corporate Amplify app with root `corporate`.
-3. Create the Simple Salon Amplify app with root `simplesalon`.
-4. Add the SPA rewrite described above.
-5. Confirm both default Amplify URLs, including a direct load of `/contact` and `/sms-consent`.
-6. Purchase `hdainnovations.com` when you are ready. In Route 53, delegate the domain, then attach `hdainnovations.com` to the corporate app and `simplesalon.hdainnovations.com` to the product app. Amplify requests the certificates.
-7. Create `hello@hdainnovations.com` and only then set the email flags in the site configuration.
-8. Update `domainLive` and the related flags after the hostnames resolve.
-9. Submit SMS registration only after the confirmation list is done and these pages are public on the production hostname.
-
-No domain purchase or deployment is part of the current phase.
+1. Purchase `hdainnovations.com`. In Route 53, delegate the domain, then attach `hdainnovations.com` to this app. Amplify requests the certificate.
+2. Create `hello@hdainnovations.com` and only then set the email flags in the site configuration.
+3. Update `domainLive` and the related flags after the hostname resolves.
+4. Give Simple Salon its own Amplify app at `simplesalon.hdainnovations.com` when that hostname should leave `/simplesalon/`.
+5. Submit SMS registration only after the confirmation list is done and these pages are public on the production hostname.

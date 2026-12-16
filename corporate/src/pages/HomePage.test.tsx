@@ -22,6 +22,10 @@ describe("HomePage", () => {
 
     expect(services).toHaveLength(4);
     expect(screen.getByText("Simple Salon")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open the Simple Salon website" })).toHaveAttribute(
+      "href",
+      "/simplesalon/",
+    );
     expect(document.querySelector("form")).toBeNull();
   });
 });

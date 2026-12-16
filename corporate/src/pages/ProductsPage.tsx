@@ -54,9 +54,15 @@ export function ProductsPage() {
                 <dd className="mt-2 text-navy-900">{site.brandName}</dd>
               </div>
             </dl>
+            <a
+              href={site.product.previewPath}
+              className="mt-8 inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800"
+            >
+              Open the Simple Salon website
+            </a>
             <p className="mt-8 max-w-2xl text-sm leading-6 text-muted">
-              The product hostname is shown as text until that website is deployed. Capabilities
-              that are still being decided are left off this page.
+              The planned hostname stays as text until that domain is published. Capabilities that
+              are still being decided are left off this page.
             </p>
           </div>
           <ProductSketch showLink={false} />
