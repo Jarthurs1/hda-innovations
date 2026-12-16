@@ -1,0 +1,26 @@
+import { Link } from "react-router-dom";
+import { Container } from "../components/Container.tsx";
+import { Seo } from "../components/Seo.tsx";
+
+export function NotFoundPage() {
+  return (
+    <>
+      <Seo
+        title="Page not found | Simple Salon"
+        description="The page you requested is not on the Simple Salon website."
+        path="/404"
+        noIndex
+      />
+      <Container className="py-24">
+        <p className="text-xs tracking-[0.16em] text-sage uppercase">404</p>
+        <h1 className="mt-3 font-serif text-4xl font-medium text-ink">This page is not on the site.</h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-muted">
+          The address may be mistyped, or the page may have moved.
+        </p>
+        <Link to="/" className="mt-8 inline-flex bg-sage-deep px-5 py-2.5 text-sm text-foam">
+          Back to overview
+        </Link>
+      </Container>
+    </>
+  );
+}

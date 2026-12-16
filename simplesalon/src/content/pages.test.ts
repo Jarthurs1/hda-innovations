@@ -1,0 +1,46 @@
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { site } from "../config/site.ts";
+import { sitemapPages } from "./pages.ts";
+import { smsDisclosures } from "./sms.ts";
+
+describe("public routes", () => {
+  it("includes the SMS registration pages", () => {
+    expect(sitemapPages.map((page) => page.path)).toEqual([
+      "/",
+      "/sms",
+      "/sms-consent",
+      "/sms-privacy",
+      "/sms-terms",
+      "/privacy",
+      "/terms",
+    ]);
+  });
+
+  it("matches the sitemap", () => {
+    const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
+    const robots = readFileSync(resolve(process.cwd(), "public/robots.txt"), "utf8");
+
+    for (const page of sitemapPages) {
+      const loc = page.path === "/" ? `${site.origin}/` : `${site.origin}${page.path}`;
+      expect(sitemap).toContain(`<loc>${loc}</loc>`);
+    }
+
+    expect(robots).toContain(`Sitemap: ${site.origin}/sitemap.xml`);
+  });
+});
+
+describe("sms disclosures", () => {
+  it("keeps the required program language", () => {
+    expect(smsDisclosures.frequency).toBe("Message frequency varies.");
+    expect(smsDisclosures.rates).toBe("Message and data rates may apply.");
+    expect(smsDisclosures.stop).toBe("Reply STOP to opt out.");
+    expect(smsDisclosures.help).toBe("Reply HELP for assistance.");
+    expect(smsDisclosures.purchase).toBe("Consent is not a condition of purchase.");
+    expect(smsDisclosures.sharing).toContain(
+      "not shared with third parties or affiliates for their own marketing or promotional purposes",
+    );
+  });
+});

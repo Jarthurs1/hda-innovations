@@ -1,0 +1,22 @@
+import type { ReactNode } from "react";
+import { Container } from "./Container.tsx";
+
+type SectionProps = {
+  id?: string;
+  children: ReactNode;
+  tone?: "paper" | "white" | "navy";
+};
+
+const tones = {
+  paper: "bg-paper",
+  white: "bg-white",
+  navy: "bg-navy-900",
+};
+
+export function Section({ id, children, tone = "paper" }: SectionProps) {
+  return (
+    <section id={id} className={tones[tone]}>
+      <Container className="py-20 md:py-24">{children}</Container>
+    </section>
+  );
+}

@@ -1,0 +1,29 @@
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { site } from "./site.ts";
+
+describe("site configuration", () => {
+  it("keeps messaging and enrollment flags off", () => {
+    expect(site.smsOperational).toBe(false);
+    expect(site.carrierApprovalObtained).toBe(false);
+    expect(site.participatingSalonsEnrolled).toBe(false);
+    expect(site.supportEmailConfigured).toBe(false);
+    expect(site.legalEntityPending).toBe(true);
+    expect(site.corporateSiteLive).toBe(false);
+  });
+
+  it("does not publish a street address", () => {
+    const serialized = JSON.stringify(site);
+    expect(serialized).not.toMatch(/\b(street|avenue|boulevard|lane|drive|road|suite|apt)\b/i);
+  });
+});
+
+describe("homepage metadata", () => {
+  it("is present in index.html", () => {
+    const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+    expect(html).toContain("Simple Salon | Scheduling for independent stylists");
+    expect(html).toContain("https://simplesalon.hdainnovations.com/");
+  });
+});
