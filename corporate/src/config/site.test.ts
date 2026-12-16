@@ -19,9 +19,10 @@ describe("site configuration", () => {
     expect(serialized).not.toMatch(/\d{1,6}\s+[A-Z][a-z]+/);
   });
 
-  it("does not present the mailbox or domains as already live", () => {
-    expect(site.emailConfigured).toBe(false);
-    expect(site.domainLive).toBe(false);
+  it("publishes the business mailbox and keeps the product hostname unpublished", () => {
+    expect(site.email).toBe("john@hdainnovations.com");
+    expect(site.emailConfigured).toBe(true);
+    expect(site.domainLive).toBe(true);
     expect(site.product.siteLive).toBe(false);
     expect(site.product.status).toBe("Under development");
   });

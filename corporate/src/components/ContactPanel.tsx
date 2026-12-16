@@ -1,5 +1,12 @@
 import { locationLabel, site } from "../config/site.ts";
-import { EmailAddress } from "./EmailAddress.tsx";
+import { ContactForm } from "./ContactForm.tsx";
+
+const expertise = [
+  "Software Development",
+  "Cloud Solutions",
+  "AI & Automation",
+  "Technology Consulting",
+];
 
 type ContactPanelProps = {
   showHeading?: boolean;
@@ -7,14 +14,14 @@ type ContactPanelProps = {
 
 export function ContactPanel({ showHeading = true }: ContactPanelProps) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="grid items-start gap-12 lg:grid-cols-2">
       <div>
         {showHeading ? (
           <h2 className="font-serif text-3xl tracking-tight text-navy-900 md:text-4xl">Contact</h2>
         ) : null}
-        <p className={`${showHeading ? "mt-4" : ""} max-w-xl text-base leading-7 text-muted`}>
-          Tell us what you are trying to simplify. HDA Innovations works with organizations
-          that need software, a cloud system, or a clearer technical plan.
+        <p className={`max-w-xl text-base leading-7 text-muted ${showHeading ? "mt-4" : ""}`.trim()}>
+          Tell us what you are trying to simplify. A short note is enough: the work, the timing,
+          and how you prefer to be reached.
         </p>
         <dl className="mt-8 space-y-5 text-sm">
           <div>
@@ -24,37 +31,29 @@ export function ContactPanel({ showHeading = true }: ContactPanelProps) {
           <div>
             <dt className="text-xs tracking-[0.14em] text-muted uppercase">Email</dt>
             <dd className="mt-1 text-base text-navy-900">
-              <EmailAddress address={site.email} configured={site.emailConfigured} />
+              <a
+                href={`mailto:${site.email}`}
+                className="underline decoration-navy-900/30 underline-offset-4"
+              >
+                {site.email}
+              </a>
             </dd>
           </div>
           <div>
-            <dt className="text-xs tracking-[0.14em] text-muted uppercase">Planned website</dt>
-            <dd className="mt-1 text-base text-navy-900">{site.domain}</dd>
+            <dt className="text-xs tracking-[0.14em] text-muted uppercase">Areas of expertise</dt>
+            <dd className="mt-2">
+              <ul className="space-y-2">
+                {expertise.map((item) => (
+                  <li key={item} className="border-l border-brand pl-4 text-base text-navy-900">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         </dl>
       </div>
-      <aside className="border border-line bg-paper p-6 md:p-8">
-        <h3 className="font-serif text-2xl text-navy-900">Configuration required</h3>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          This website does not include an inquiry form. A form that cannot deliver a message
-          would look as if it had. Email below is the intended address, and it is not active yet.
-        </p>
-        <ul className="mt-5 space-y-3 text-sm leading-6 text-ink">
-          <li className="border-l border-brand pl-4">
-            Register {site.domain} and point it at this site when you are ready to publish.
-          </li>
-          <li className="border-l border-brand pl-4">
-            Create the mailbox {site.email}. Until that mailbox exists, the address is shown for reference and cannot receive mail.
-          </li>
-          <li className="border-l border-brand pl-4">
-            An on-site form needs a delivery service, such as Amazon SES, before it can be added.
-          </li>
-        </ul>
-        <p className="mt-5 text-sm leading-6 text-muted">
-          Nothing on this page is transmitted. The mailbox, and any future form, stay off until
-          the items above are in place.
-        </p>
-      </aside>
+      <ContactForm />
     </div>
   );
 }

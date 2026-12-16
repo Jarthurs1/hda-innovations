@@ -51,7 +51,7 @@ export const pages = {
     label: "Contact",
     title: `Contact | ${site.brandName}`,
     description:
-      "Contact HDA Innovations in Atlanta. The public mailbox requires domain and email configuration before it can receive inquiries.",
+      "Contact HDA Innovations in Atlanta about software, cloud, automation, or technology consulting.",
     nav: true,
     sitemap: true,
   },
@@ -60,7 +60,7 @@ export const pages = {
     label: "Privacy policy",
     title: `Privacy policy | ${site.brandName}`,
     description:
-      "Working draft privacy policy for the HDA Innovations website. This static site does not use a contact form or analytics.",
+      "Privacy policy for the HDA Innovations website, including the contact inquiry form.",
     nav: false,
     sitemap: true,
   },

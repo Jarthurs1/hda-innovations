@@ -26,6 +26,6 @@ describe("HomePage", () => {
       "href",
       "/simplesalon/",
     );
-    expect(document.querySelector("form")).toBeNull();
+    expect(screen.getByRole("button", { name: "Send Inquiry" })).toBeInTheDocument();
   });
 });

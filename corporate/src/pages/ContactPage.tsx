@@ -14,8 +14,8 @@ export function ContactPage() {
       />
       <PageHeader
         eyebrow="Contact"
-        title="Start with the problem, not a form."
-        lede="When the mailbox is active, a short note is enough: what you are trying to simplify, the timing you have in mind, and how you prefer to be reached."
+        title="Tell us what you are trying to simplify."
+        lede="A short note is enough. We read every inquiry sent from this page."
       />
       <Section tone="white">
         <ContactPanel showHeading={false} />

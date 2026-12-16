@@ -1,20 +1,83 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
-import { site } from "../config/site.ts";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactPage } from "./ContactPage.tsx";
 
 describe("ContactPage", () => {
-  it("shows the planned address without a form or a mailto link", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_CONTACT_API_URL", "https://example.test/inquiries");
+  });
+
+  it("shows the business address and a labeled inquiry form", () => {
     render(
       <MemoryRouter>
         <ContactPage />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(site.email)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: site.email })).not.toBeInTheDocument();
-    expect(screen.getByText(/does not include an inquiry form/i)).toBeInTheDocument();
-    expect(document.querySelector("form")).toBeNull();
+    expect(screen.getByRole("link", { name: "john@hdainnovations.com" })).toHaveAttribute(
+      "href",
+      "mailto:john@hdainnovations.com",
+    );
+    expect(screen.getByLabelText(/name/i)).toBeRequired();
+    expect(screen.getByLabelText(/email/i)).toBeRequired();
+    expect(screen.getByLabelText(/company/i)).not.toBeRequired();
+    expect(screen.getByLabelText(/area of interest/i)).toBeRequired();
+    expect(screen.getByLabelText(/message/i)).toBeRequired();
+    expect(screen.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.queryByText(/configuration required/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/hello@hdainnovations.com/i)).not.toBeInTheDocument();
+  });
+
+  it("shows success only after the backend accepts the inquiry", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ accepted: true }),
+      }),
+    );
+
+    render(
+      <MemoryRouter>
+        <ContactPage />
+      </MemoryRouter>,
+    );
+
+    await user.type(screen.getByLabelText(/name/i), "Ada Lovelace");
+    await user.type(screen.getByLabelText(/^email/i), "ada@example.com");
+    await user.selectOptions(screen.getByLabelText(/area of interest/i), "Cloud Solutions");
+    await user.type(screen.getByLabelText(/message/i), "We need a calmer workflow.");
+    await user.click(screen.getByRole("button", { name: "Send Inquiry" }));
+
+    expect(await screen.findByText(/your inquiry has been sent/i)).toBeInTheDocument();
+  });
+
+  it("shows an error when the backend does not accept the inquiry", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        json: async () => ({ accepted: false, error: "Enter a valid email address." }),
+      }),
+    );
+
+    render(
+      <MemoryRouter>
+        <ContactPage />
+      </MemoryRouter>,
+    );
+
+    await user.type(screen.getByLabelText(/name/i), "Ada Lovelace");
+    await user.type(screen.getByLabelText(/^email/i), "ada@example.com");
+    await user.selectOptions(screen.getByLabelText(/area of interest/i), "Other");
+    await user.type(screen.getByLabelText(/message/i), "We need a calmer workflow.");
+    await user.click(screen.getByRole("button", { name: "Send Inquiry" }));
+
+    expect(await screen.findByText(/enter a valid email address/i)).toBeInTheDocument();
+    expect(screen.queryByText(/your inquiry has been sent/i)).not.toBeInTheDocument();
   });
 });

@@ -39,10 +39,10 @@ export function PrivacyPage() {
             </PolicyBlock>
             <PolicyBlock title="Information this website collects">
               <p>
-                This version of the site is static. It has no accounts, no inquiry form, and no
-                analytics cookies. You can read every page without submitting personal information.
-                Do not send sensitive personal information to the published email address until that
-                mailbox is confirmed active.
+                The site has no accounts and no analytics cookies. You can read every page without
+                submitting personal information. The contact form asks for your name, email,
+                optional company, area of interest, and message. Do not send sensitive personal
+                information through the form.
               </p>
             </PolicyBlock>
             <PolicyBlock title="Hosting">
@@ -55,9 +55,10 @@ export function PrivacyPage() {
             </PolicyBlock>
             <PolicyBlock title="How information is used">
               <p>
-                If you later email {site.email}, that message would be used to respond to the
-                inquiry. The mailbox is not active in this version, and this website does not
-                transmit form data because it does not provide a form.
+                An inquiry submitted on the contact page is emailed to {site.email}. The visitor
+                address is used only as the reply address. This website does not keep a database of
+                inquiries. A message sent directly to {site.email} is used to respond to that
+                message.
               </p>
             </PolicyBlock>
             <PolicyBlock title="Sharing">
@@ -70,9 +71,9 @@ export function PrivacyPage() {
             </PolicyBlock>
             <PolicyBlock title="Contact">
               <p>
-                Questions about this policy can be sent to {site.email} once that mailbox is
-                configured. The company location for public reference is {locationLabel}. A street
-                address is not published on this website.
+                Questions about this policy can be sent to {site.email}. The company location for
+                public reference is {locationLabel}. A street address is not published on this
+                website.
               </p>
             </PolicyBlock>
             <PolicyBlock title="Confirm before publication">

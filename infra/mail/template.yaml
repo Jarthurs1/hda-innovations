@@ -1,0 +1,334 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: HDA Innovations business email and contact inquiry API.
+
+Parameters:
+  ArtifactBucket:
+    Type: String
+  ForwarderKey:
+    Type: String
+    Default: forwarder.zip
+  ContactKey:
+    Type: String
+    Default: contact.zip
+  HostedZoneId:
+    Type: String
+    Default: Z1041418244RCJZGFNUQ3
+
+Resources:
+  MailBucket:
+    Type: AWS::S3::Bucket
+    DependsOn: ForwarderPermission
+    Properties:
+      BucketName: !Sub hda-mail-store-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-inbound
+            Prefix: inbound/
+            Status: Enabled
+            ExpirationInDays: 7
+          - Id: expire-forwarded
+            Prefix: forwarded/
+            Status: Enabled
+            ExpirationInDays: 7
+          - Id: expire-dedup
+            Prefix: dedup/
+            Status: Enabled
+            ExpirationInDays: 1
+      NotificationConfiguration:
+        LambdaConfigurations:
+          - Event: s3:ObjectCreated:*
+            Function: !GetAtt Forwarder.Arn
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: inbound/
+
+  MailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MailBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowSesStore
+            Effect: Allow
+            Principal:
+              Service: ses.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub ${MailBucket.Arn}/inbound/*
+            Condition:
+              StringEquals:
+                AWS:SourceAccount: !Ref AWS::AccountId
+
+  ForwarderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: forward-mail
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub ${ForwarderLogGroup.Arn}:*
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:aws:s3:::hda-mail-store-${AWS::AccountId}/inbound/*
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub arn:aws:s3:::hda-mail-store-${AWS::AccountId}/forwarded/*
+              - Effect: Allow
+                Action: ses:SendRawEmail
+                Resource:
+                  - !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/hdainnovations.com
+                  - !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/jarthurs1@gmail.com
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: john@hdainnovations.com
+
+  ContactRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: accept-inquiry
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub ${ContactLogGroup.Arn}:*
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub arn:aws:s3:::hda-mail-store-${AWS::AccountId}/dedup/*
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/hdainnovations.com
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: john@hdainnovations.com
+
+  ForwarderLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/hda-mail-forwarder
+      RetentionInDays: 14
+
+  ContactLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/hda-contact-inquiry
+      RetentionInDays: 14
+
+  Forwarder:
+    Type: AWS::Lambda::Function
+    DependsOn: ForwarderLogGroup
+    Properties:
+      FunctionName: hda-mail-forwarder
+      Runtime: nodejs22.x
+      Handler: forwarder.handler
+      Role: !GetAtt ForwarderRole.Arn
+      Timeout: 30
+      MemorySize: 256
+      Code:
+        S3Bucket: !Ref ArtifactBucket
+        S3Key: !Ref ForwarderKey
+      Environment:
+        Variables:
+          FORWARD_TO: jarthurs1@gmail.com
+          FROM_ADDRESS: john@hdainnovations.com
+          BUCKET: !Sub hda-mail-store-${AWS::AccountId}
+
+  ContactFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: ContactLogGroup
+    Properties:
+      FunctionName: hda-contact-inquiry
+      Runtime: nodejs22.x
+      Handler: contact.handler
+      Role: !GetAtt ContactRole.Arn
+      Timeout: 10
+      MemorySize: 128
+      Code:
+        S3Bucket: !Ref ArtifactBucket
+        S3Key: !Ref ContactKey
+      Environment:
+        Variables:
+          FROM_ADDRESS: john@hdainnovations.com
+          TO_ADDRESS: john@hdainnovations.com
+          BUCKET: !Sub hda-mail-store-${AWS::AccountId}
+          ALLOWED_ORIGINS: https://hdainnovations.com,https://www.hdainnovations.com,https://main.d2i6kx2llbhh68.amplifyapp.com
+
+  ForwarderPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Forwarder
+      Action: lambda:InvokeFunction
+      Principal: s3.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  ContactPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ContactFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*
+
+  DomainIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: hdainnovations.com
+      DkimAttributes:
+        SigningEnabled: true
+
+  ReceiptRuleSet:
+    Type: AWS::SES::ReceiptRuleSet
+    Properties:
+      RuleSetName: hda-inbound
+
+  ReceiptRule:
+    Type: AWS::SES::ReceiptRule
+    DependsOn: MailBucketPolicy
+    Properties:
+      RuleSetName: !Ref ReceiptRuleSet
+      Rule:
+        Name: store-john
+        Enabled: true
+        ScanEnabled: true
+        Recipients:
+          - john@hdainnovations.com
+        Actions:
+          - S3Action:
+              BucketName: !Ref MailBucket
+              ObjectKeyPrefix: inbound/
+        TlsPolicy: Optional
+
+  DkimRecord1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName1
+      Type: CNAME
+      TTL: "300"
+      ResourceRecords:
+        - !GetAtt DomainIdentity.DkimDNSTokenValue1
+
+  DkimRecord2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName2
+      Type: CNAME
+      TTL: "300"
+      ResourceRecords:
+        - !GetAtt DomainIdentity.DkimDNSTokenValue2
+
+  DkimRecord3:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName3
+      Type: CNAME
+      TTL: "300"
+      ResourceRecords:
+        - !GetAtt DomainIdentity.DkimDNSTokenValue3
+
+  MailRecords:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: hdainnovations.com.
+          Type: MX
+          TTL: "300"
+          ResourceRecords:
+            - 10 inbound-smtp.us-east-1.amazonaws.com.
+        - Name: hdainnovations.com.
+          Type: TXT
+          TTL: "300"
+          ResourceRecords:
+            - '"v=spf1 include:amazonses.com -all"'
+        - Name: _dmarc.hdainnovations.com.
+          Type: TXT
+          TTL: "300"
+          ResourceRecords:
+            - '"v=DMARC1; p=none; rua=mailto:john@hdainnovations.com"'
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: hda-contact
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - https://hdainnovations.com
+          - https://www.hdainnovations.com
+          - https://main.d2i6kx2llbhh68.amplifyapp.com
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+        MaxAge: 600
+
+  HttpIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ContactFunction.Arn
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 10000
+
+  HttpRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: POST /inquiries
+      Target: !Sub integrations/${HttpIntegration}
+
+  HttpStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/inquiries
+  MailBucket:
+    Value: !Ref MailBucket
