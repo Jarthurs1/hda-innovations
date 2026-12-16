@@ -85,7 +85,7 @@ Before a registration is submitted, confirm every item in the “Confirm before 
 
 The connected Amplify app builds from the repository root. `amplify.yml` installs each site with `npm ci`, then `scripts/build-hosting.mjs` publishes the corporate site at `/` and Simple Salon at `/simplesalon/`. The artifact directory is `dist`.
 
-Simple Salon routes need their own rewrite to `/simplesalon/index.html`. Corporate routes rewrite to `/index.html`. Keep the Simple Salon rule ahead of the catch-all, and use a 404 rewrite so JavaScript, CSS, and the sitemap are still served as files.
+Simple Salon routes rewrite to `/simplesalon/index.html`. Corporate routes rewrite to `/index.html`. Put the Simple Salon rule first. Use a 200 rewrite, and make the corporate rule a regular expression that skips CSS, JavaScript, images, fonts, and the sitemap so those files are served as themselves. A 404 rewrite of every path does not serve these client routes on this app.
 
 `corporate/amplify.yml` and `simplesalon/amplify.yml` remain for a later split, when `simplesalon.hdainnovations.com` gets its own app. Do not add that app until the domain is ready. Each folder still builds independently with `npm run build` and a base path of `/`.
 
