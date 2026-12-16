@@ -33,7 +33,7 @@ export const pages = {
     label: "Products",
     title: `Products | ${site.brandName}`,
     description:
-      "Simple Salon is the first HDA Innovations product, a scheduling application for independent hair stylists, currently under development.",
+      "Software products from HDA Innovations, including Simple Salon, a scheduling application for independent hair stylists.",
     nav: true,
     sitemap: true,
   },
@@ -69,7 +69,7 @@ export const pages = {
     label: "Terms",
     title: `Terms of use | ${site.brandName}`,
     description:
-      "Working draft terms of use for the HDA Innovations website. Review the registered legal entity name before publication.",
+      "Terms of use for the HDA Innovations website.",
     nav: false,
     sitemap: true,
   },

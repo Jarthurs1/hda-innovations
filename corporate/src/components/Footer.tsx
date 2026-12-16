@@ -16,14 +16,6 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-6 text-mist">
             Independent software development and technology consulting in {locationLabel}.
           </p>
-          {site.legalEntityPending ? (
-            <p className="mt-4 max-w-sm text-xs leading-5 text-mist">
-              {site.legalEntityName} is the public brand name until company formation is
-              complete. The registered legal name will replace it here.
-            </p>
-          ) : (
-            <p className="mt-4 text-sm">{site.legalEntityName}</p>
-          )}
         </div>
         <nav aria-label="Footer">
           <p className="text-xs tracking-[0.16em] text-white uppercase">Navigate</p>

@@ -5,10 +5,8 @@ import { describe, expect, it } from "vitest";
 import { site } from "./site.ts";
 
 describe("site configuration", () => {
-  it("keeps the legal entity configurable and unpublished as a formed company", () => {
+  it("publishes the company name without a street address field", () => {
     expect(site.brandName).toBe("HDA Innovations");
-    expect(site.legalEntityName).toBe("HDA Innovations");
-    expect(site.legalEntityPending).toBe(true);
   });
 
   it("publishes a city and state without a street address", () => {
@@ -19,11 +17,10 @@ describe("site configuration", () => {
     expect(serialized).not.toMatch(/\d{1,6}\s+[A-Z][a-z]+/);
   });
 
-  it("publishes the business mailbox and keeps the product hostname unpublished", () => {
+  it("publishes the business mailbox and the Simple Salon path", () => {
     expect(site.email).toBe("john@hdainnovations.com");
     expect(site.emailConfigured).toBe(true);
-    expect(site.domainLive).toBe(true);
-    expect(site.product.siteLive).toBe(false);
+    expect(site.product.previewPath).toBe("/simplesalon/");
     expect(site.product.status).toBe("Under development");
   });
 });

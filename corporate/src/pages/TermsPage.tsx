@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import { locationLabel, site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
-import { publicationChecks } from "../content/publication.ts";
-import { ConfirmList } from "../components/ConfirmList.tsx";
-import { DraftNotice } from "../components/DraftNotice.tsx";
 import { PageHeader } from "../components/PageHeader.tsx";
 import { Section } from "../components/Section.tsx";
 import { Seo } from "../components/Seo.tsx";
@@ -15,26 +12,19 @@ export function TermsPage() {
       <PageHeader
         eyebrow="Terms of use"
         title="Terms of use"
-        lede={`Working draft for visitors to the ${site.brandName} website. Last updated December 16, 2026.`}
+        lede={`Terms for visitors to the ${site.brandName} website. Last updated December 16, 2026.`}
       />
       <Section tone="white">
         <div className="max-w-3xl space-y-10 text-sm leading-7 text-muted">
-          <DraftNotice>
-            These terms are a working draft. Have them reviewed, and update the legal entity name,
-            before the site is published or relied on as a contract.
-          </DraftNotice>
           <TermsBlock title="About these terms">
             <p>
               These terms cover use of the public {site.brandName} website. {site.brandName} is an
-              independent software company being established in {locationLabel}.
-              {site.legalEntityPending
-                ? ` ${site.legalEntityName} is the brand name until the registered legal name is available.`
-                : ` The legal entity is ${site.legalEntityName}.`}
+              independent technology consulting and software development business in {locationLabel}.
             </p>
           </TermsBlock>
           <TermsBlock title="Using this website">
             <p>
-              The site describes services and a product under development. You may read it for
+              The site describes the company’s services and software products. You may read it for
               general information. You may not misuse it, attempt to break it, or present it as
               your own.
             </p>
@@ -46,11 +36,13 @@ export function TermsPage() {
               begins only when both sides agree in a separate writing.
             </p>
           </TermsBlock>
-          <TermsBlock title="Products under development">
+          <TermsBlock title="Products">
             <p>
-              {site.product.name} is under development. Descriptions on this site are not a promise
-              that a feature is available, and they are not an offer to sell a specific package.
-              The product website, when published, will live separately at {site.product.host}.
+              {site.product.name} is described on this site and on its product website at{" "}
+              {site.origin}
+              {site.product.previewPath}. Descriptions are general information. They are not a
+              promise that a feature is available, and they are not an offer to sell a specific
+              package.
             </p>
           </TermsBlock>
           <TermsBlock title="Intellectual property">
@@ -62,26 +54,20 @@ export function TermsPage() {
           <TermsBlock title="Disclaimer">
             <p>
               Information on this site is general. It is not legal, financial, or professional
-              advice. The site is provided as a source of company information. Draft legal pages
-              should not be treated as finished legal documents.
+              advice.
             </p>
           </TermsBlock>
           <TermsBlock title="Liability">
             <p>
-              To the extent the law allows, and subject to counsel review before publication,{" "}
-              {site.brandName} is not liable for damages arising only from use of this informational
-              website. This sentence is a draft. Do not treat it as a finished limitation of
-              liability.
+              To the extent the law allows, {site.brandName} is not liable for damages arising only
+              from use of this informational website.
             </p>
           </TermsBlock>
           <TermsBlock title="Changes">
             <p>
-              These terms can be updated as the company is formed and as the site changes. The date
-              at the top of the page will change with a revision.
+              These terms can be updated as the site changes. The date at the top of the page will
+              change with a revision.
             </p>
-          </TermsBlock>
-          <TermsBlock title="Confirm before publication">
-            <ConfirmList items={publicationChecks} />
           </TermsBlock>
         </div>
       </Section>

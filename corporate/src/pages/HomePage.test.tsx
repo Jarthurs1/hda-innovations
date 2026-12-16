@@ -21,11 +21,9 @@ describe("HomePage", () => {
     }
 
     expect(services).toHaveLength(4);
-    expect(screen.getByText("Simple Salon")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open the Simple Salon website" })).toHaveAttribute(
-      "href",
-      "/simplesalon/",
-    );
-    expect(screen.getByRole("button", { name: "Send Inquiry" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View products" })).toHaveAttribute("href", "/products");
+    expect(screen.queryByRole("heading", { name: "Products" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "About" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Send Inquiry" })).not.toBeInTheDocument();
   });
 });

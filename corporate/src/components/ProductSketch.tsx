@@ -1,14 +1,8 @@
 import { site } from "../config/site.ts";
-import { pages } from "../content/pages.ts";
-import { ButtonLink } from "./ButtonLink.tsx";
 
 const rows = ["9:30  Sample appointment", "11:00  Sample appointment", "2:00  Sample appointment"];
 
-type ProductSketchProps = {
-  showLink?: boolean;
-};
-
-export function ProductSketch({ showLink = true }: ProductSketchProps) {
+export function ProductSketch() {
   return (
     <div className="border border-line bg-paper p-6">
       <p className="text-xs tracking-[0.16em] text-brand uppercase">{site.product.name}</p>
@@ -20,16 +14,7 @@ export function ProductSketch({ showLink = true }: ProductSketchProps) {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-xs leading-5 text-muted">
-        Illustrative schedule. {site.product.name} is {site.product.status.toLowerCase()}.
-      </p>
-      {showLink ? (
-        <div className="mt-6">
-          <ButtonLink to={pages.products.path} variant="ghost">
-            View the product
-          </ButtonLink>
-        </div>
-      ) : null}
+      <p className="mt-6 text-xs leading-5 text-muted">Illustrative schedule.</p>
     </div>
   );
 }
