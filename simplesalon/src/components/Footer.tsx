@@ -15,8 +15,11 @@ export function Footer() {
         <div>
           <Logo tone="light" />
           <p className="mt-5 max-w-sm text-sm leading-6">
-            Scheduling for independent stylists. Developed by {site.developerName} in{" "}
-            {locationLabel}.
+            Scheduling for independent stylists. Developed by{" "}
+            <a href={site.corporateOrigin} className="hover:text-foam">
+              {site.developerName}
+            </a>{" "}
+            in {locationLabel}.
           </p>
           <p className="mt-5 text-sm">
             <span className="block text-xs tracking-[0.16em] text-foam uppercase">Support</span>

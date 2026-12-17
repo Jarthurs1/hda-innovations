@@ -11,9 +11,9 @@ export const pages = {
   home: {
     path: "/",
     label: "Overview",
-    title: "Simple Salon | Scheduling for independent stylists",
+    title: "Simple Salon | Scheduling Software for Independent Hair Stylists",
     description:
-      "Simple Salon is scheduling and appointment management for independent hair stylists, developed by HDA Innovations. The application is under development.",
+      "Simple Salon simplifies appointment scheduling and client management for independent hair stylists, with automated appointment reminders and confirmations under development.",
     nav: true,
     sitemap: true,
   },

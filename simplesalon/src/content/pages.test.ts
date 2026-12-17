@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { site } from "../config/site.ts";
+import { canonicalUrl, site } from "../config/site.ts";
 import { primaryNav, sitemapPages } from "./pages.ts";
 import { smsDisclosures } from "./sms.ts";
 
@@ -30,11 +30,14 @@ describe("public routes", () => {
     const robots = readFileSync(resolve(process.cwd(), "public/robots.txt"), "utf8");
 
     for (const page of sitemapPages) {
-      const loc = page.path === "/" ? `${site.origin}/` : `${site.origin}${page.path}`;
-      expect(sitemap).toContain(`<loc>${loc}</loc>`);
+      expect(sitemap).toContain(`<loc>${canonicalUrl(page.path)}</loc>`);
     }
 
+    expect(canonicalUrl("/sms")).toBe("https://hdainnovations.com/simplesalon/sms");
     expect(robots).toContain(`Sitemap: ${site.origin}/sitemap.xml`);
+    expect(sitemap).not.toContain("simplesalon.hdainnovations.com");
+    expect(sitemap).not.toContain("amplifyapp.com");
+    expect(sitemap).not.toContain("#");
   });
 });
 

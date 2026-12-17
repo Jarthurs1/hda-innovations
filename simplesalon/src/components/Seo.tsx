@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { site } from "../config/site.ts";
+import { site, canonicalUrl } from "../config/site.ts";
+import { socialImage } from "../seo/graph.ts";
 
 type SeoProps = {
   title: string;
@@ -30,7 +31,7 @@ function upsertLink(rel: string, href: string) {
 }
 
 export function Seo({ title, description, path, noIndex = false }: SeoProps) {
-  const canonical = new URL(path, site.origin).href;
+  const canonical = canonicalUrl(path);
 
   useEffect(() => {
     document.title = title;
@@ -40,9 +41,15 @@ export function Seo({ title, description, path, noIndex = false }: SeoProps) {
     upsertMeta("property", "og:description", description);
     upsertMeta("property", "og:url", canonical);
     upsertMeta("property", "og:type", "website");
-    upsertMeta("name", "twitter:card", "summary");
+    upsertMeta("property", "og:site_name", site.productName);
+    upsertMeta("property", "og:image", socialImage.url);
+    upsertMeta("property", "og:image:width", String(socialImage.width));
+    upsertMeta("property", "og:image:height", String(socialImage.height));
+    upsertMeta("property", "og:image:alt", socialImage.alt);
+    upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
+    upsertMeta("name", "twitter:image", socialImage.url);
     upsertLink("canonical", canonical);
   }, [canonical, description, noIndex, title]);
 

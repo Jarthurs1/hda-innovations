@@ -54,6 +54,10 @@ describe("Simple Salon navigation", () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByRole("link", { name: site.developerName })).toHaveAttribute(
+      "href",
+      site.corporateOrigin,
+    );
     expect(screen.getByRole("link", { name: site.supportEmail })).toHaveAttribute(
       "href",
       `mailto:${site.supportEmail}`,

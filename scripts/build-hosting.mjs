@@ -1,7 +1,8 @@
 import { spawn } from "node:child_process";
 import { cp, readFile, rm } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { stampRoutes } from "./stamp-html.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -46,3 +47,13 @@ if (!corporateIndex.includes("/assets/")) {
 if (!salonIndex.includes("/simplesalon/assets/")) {
   throw new Error("Simple Salon was not built with base path /simplesalon/.");
 }
+
+const corporateRoutes = await import(
+  pathToFileURL(path.join(root, "corporate", "src", "seo", "graph.ts")).href
+);
+const salonRoutes = await import(
+  pathToFileURL(path.join(root, "simplesalon", "src", "seo", "graph.ts")).href
+);
+
+await stampRoutes(path.join(dist, "index.html"), corporateRoutes.staticRoutes());
+await stampRoutes(path.join(dist, "simplesalon", "index.html"), salonRoutes.staticRoutes());

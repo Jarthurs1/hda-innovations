@@ -1,8 +1,152 @@
 [
   {
-    "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|xml|webmanifest)$)([^.]+$)/>",
-    "target": "/index.html",
-    "status": "200",
-    "condition": null
+    "source": "https://www.hdainnovations.com",
+    "target": "https://hdainnovations.com",
+    "status": "301"
+  },
+  {
+    "source": "https://www.hdainnovations.com/<*>",
+    "target": "https://hdainnovations.com/<*>",
+    "status": "301"
+  },
+  {
+    "source": "https://main.d2i6kx2llbhh68.amplifyapp.com",
+    "target": "https://hdainnovations.com",
+    "status": "301"
+  },
+  {
+    "source": "https://main.d2i6kx2llbhh68.amplifyapp.com/<*>",
+    "target": "https://hdainnovations.com/<*>",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon",
+    "target": "/simplesalon/",
+    "status": "301"
+  },
+  {
+    "source": "/services/",
+    "target": "/services",
+    "status": "301"
+  },
+  {
+    "source": "/products/",
+    "target": "/products",
+    "status": "301"
+  },
+  {
+    "source": "/about/",
+    "target": "/about",
+    "status": "301"
+  },
+  {
+    "source": "/contact/",
+    "target": "/contact",
+    "status": "301"
+  },
+  {
+    "source": "/privacy/",
+    "target": "/privacy",
+    "status": "301"
+  },
+  {
+    "source": "/terms/",
+    "target": "/terms",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/sms/",
+    "target": "/simplesalon/sms",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/sms-consent/",
+    "target": "/simplesalon/sms-consent",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/sms-privacy/",
+    "target": "/simplesalon/sms-privacy",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/sms-terms/",
+    "target": "/simplesalon/sms-terms",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/privacy/",
+    "target": "/simplesalon/privacy",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/terms/",
+    "target": "/simplesalon/terms",
+    "status": "301"
+  },
+  {
+    "source": "/services",
+    "target": "/services/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/products",
+    "target": "/products/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/about",
+    "target": "/about/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/contact",
+    "target": "/contact/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/privacy",
+    "target": "/privacy/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/terms",
+    "target": "/terms/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/",
+    "target": "/simplesalon/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/sms",
+    "target": "/simplesalon/sms/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/sms-consent",
+    "target": "/simplesalon/sms-consent/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/sms-privacy",
+    "target": "/simplesalon/sms-privacy/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/sms-terms",
+    "target": "/simplesalon/sms-terms/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/privacy",
+    "target": "/simplesalon/privacy/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/terms",
+    "target": "/simplesalon/terms/index.html",
+    "status": "200"
   }
 ]

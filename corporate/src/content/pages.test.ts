@@ -26,5 +26,10 @@ describe("public routes", () => {
     }
 
     expect(robots).toContain(`Sitemap: ${site.origin}/sitemap.xml`);
+    expect(sitemap).toContain("<loc>https://hdainnovations.com/simplesalon/</loc>");
+    expect(sitemap).toContain("<loc>https://hdainnovations.com/simplesalon/sms</loc>");
+    expect(sitemap).not.toContain("simplesalon.hdainnovations.com");
+    expect(sitemap).not.toContain("amplifyapp.com");
+    expect(sitemap).not.toContain("#");
   });
 });

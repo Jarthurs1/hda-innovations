@@ -14,8 +14,8 @@ export const site = {
   regionCode: "GA",
   supportEmail: "hello@hdainnovations.com",
   supportEmailConfigured: false,
-  origin: "https://simplesalon.hdainnovations.com",
-  host: "simplesalon.hdainnovations.com",
+  origin: "https://hdainnovations.com/simplesalon",
+  host: "hdainnovations.com",
   corporateHost: "hdainnovations.com",
   corporateOrigin: "https://hdainnovations.com",
   corporateSiteLive: false,
@@ -28,6 +28,13 @@ export const site = {
 } as const;
 
 export const locationLabel = `${site.city}, ${site.region}`;
+
+export function canonicalUrl(path: string): string {
+  if (path === "/") {
+    return `${site.origin}/`;
+  }
+  return `${site.origin}${path}`;
+}
 
 export const sampleStylist = {
   stylistName: "Jordan Lee",

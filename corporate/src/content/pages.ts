@@ -13,45 +13,45 @@ export const pages = {
   home: {
     path: "/",
     label: "Home",
-    title: `${site.brandName} | Building software. Simplifying business.`,
+    title: `${site.brandName} | Software Development, Cloud & AI Solutions`,
     description:
-      "HDA Innovations is an independent software and technology company in Atlanta. Intelligent software, cloud technology, and automation for everyday business challenges.",
+      "HDA Innovations is an Atlanta-based technology company focused on software development, cloud solutions, AI automation and technology consulting.",
     nav: true,
     sitemap: true,
   },
   services: {
     path: "/services",
     label: "Services",
-    title: `Services | ${site.brandName}`,
+    title: `Technology Services | ${site.brandName}`,
     description:
-      "Custom software, artificial intelligence and automation, cloud solutions, and technology consulting from HDA Innovations in Atlanta.",
+      "Custom software development, cloud solutions, AI automation, and technology consulting from HDA Innovations in Atlanta.",
     nav: true,
     sitemap: true,
   },
   products: {
     path: "/products",
     label: "Products",
-    title: `Products | ${site.brandName}`,
+    title: `Software Products | ${site.brandName}`,
     description:
-      "Software products from HDA Innovations, including Simple Salon, a scheduling application for independent hair stylists.",
+      "Software products from HDA Innovations, including Simple Salon, scheduling software for independent hair stylists. Simple Salon is under development.",
     nav: true,
     sitemap: true,
   },
   about: {
     path: "/about",
     label: "About",
-    title: `About | ${site.brandName}`,
+    title: `About ${site.brandName} | Atlanta Technology Company`,
     description:
-      "HDA Innovations is an independent, Atlanta-based software development and technology consulting company.",
+      "HDA Innovations is an Atlanta technology company focused on software development, cloud solutions, AI automation, and technology consulting.",
     nav: true,
     sitemap: true,
   },
   contact: {
     path: "/contact",
     label: "Contact",
-    title: `Contact | ${site.brandName}`,
+    title: `Contact ${site.brandName}`,
     description:
-      "Contact HDA Innovations in Atlanta about software, cloud, automation, or technology consulting.",
+      "Contact HDA Innovations in Atlanta about software development, cloud solutions, AI automation, or technology consulting.",
     nav: true,
     sitemap: true,
   },

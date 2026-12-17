@@ -23,7 +23,8 @@ describe("site configuration", () => {
 describe("homepage metadata", () => {
   it("is present in index.html", () => {
     const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
-    expect(html).toContain("Simple Salon | Scheduling for independent stylists");
-    expect(html).toContain("https://simplesalon.hdainnovations.com/");
+    expect(html).toContain("Simple Salon | Scheduling Software for Independent Hair Stylists");
+    expect(html).toContain('rel="canonical" href="https://hdainnovations.com/simplesalon/"');
+    expect(html).not.toContain("simplesalon.hdainnovations.com");
   });
 });

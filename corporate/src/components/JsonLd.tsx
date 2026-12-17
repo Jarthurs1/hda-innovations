@@ -1,25 +1,21 @@
-import { site } from "../config/site.ts";
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.brandName,
-  url: site.origin,
-  description: site.supporting,
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.city,
-    addressRegion: site.regionCode,
-    addressCountry: "US",
-  },
-};
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { pageGraph } from "../seo/graph.ts";
 
 export function JsonLd() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-    />
-  );
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const json = JSON.stringify(pageGraph(pathname)).replaceAll("<", "\\u003c");
+    let element = document.getElementById("structured-data");
+    if (!element) {
+      element = document.createElement("script");
+      element.id = "structured-data";
+      element.setAttribute("type", "application/ld+json");
+      document.head.appendChild(element);
+    }
+    element.textContent = json;
+  }, [pathname]);
+
+  return null;
 }

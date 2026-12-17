@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://simplesalon.hdainnovations.com/sitemap.xml
+Sitemap: https://hdainnovations.com/simplesalon/sitemap.xml
