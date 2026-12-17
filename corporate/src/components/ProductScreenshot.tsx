@@ -7,26 +7,28 @@ const screenshot = {
 
 export function ProductScreenshot() {
   return (
-    <div className="flex justify-center">
+    <div className="flex justify-center xl:-translate-x-[4.5rem]">
       <div className="relative w-fit max-w-full">
         <span
           aria-hidden="true"
-          className="absolute top-[4.6rem] -left-[2px] h-8 w-[3px] rounded-l-sm bg-[#3a414a]"
+          className="absolute top-[4.4rem] left-0 h-7 w-[3px] rounded-l-sm bg-[#5c656f] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
         />
         <span
           aria-hidden="true"
-          className="absolute top-[7.2rem] -left-[2px] h-12 w-[3px] rounded-l-sm bg-[#3a414a]"
+          className="absolute top-[6.7rem] left-0 h-11 w-[3px] rounded-l-sm bg-[#5c656f] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]"
         />
-        <div className="rounded-[1.85rem] bg-[linear-gradient(165deg,#a3abb6_0%,#4a525c_16%,#171b20_52%,#6a727c_100%)] p-px shadow-[0_18px_34px_-16px_rgba(12,27,42,0.38)]">
-          <div className="rounded-[1.8rem] bg-[#1c2128] p-[6px]">
-            <img
-              src={screenshot.src}
-              alt={screenshot.alt}
-              width={screenshot.width}
-              height={screenshot.height}
-              decoding="async"
-              className="h-auto w-[min(15rem,72vw)] rounded-[1.45rem]"
-            />
+        <div className="rounded-[1.65rem] bg-[linear-gradient(160deg,#d5dbe2_0%,#8e98a3_12%,#3a424c_38%,#2a3138_70%,#8b949e_100%)] p-px shadow-[0_22px_40px_-18px_rgba(15,28,42,0.32),0_8px_16px_-12px_rgba(15,28,42,0.2)]">
+          <div className="rounded-[1.6rem] bg-[#343b44] p-[5px]">
+            <div className="rounded-[1.35rem] bg-[#12161b] p-px">
+              <img
+                src={screenshot.src}
+                alt={screenshot.alt}
+                width={screenshot.width}
+                height={screenshot.height}
+                decoding="async"
+                className="h-auto w-[min(14.25rem,68vw)] rounded-[1.3rem]"
+              />
+            </div>
           </div>
         </div>
       </div>

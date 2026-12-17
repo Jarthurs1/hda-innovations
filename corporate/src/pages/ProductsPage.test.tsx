@@ -11,9 +11,9 @@ describe("ProductsPage", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Products" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Products" })).not.toBeInTheDocument();
     expect(screen.getByText("Our product")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Simple Salon" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Simple Salon" })).toBeInTheDocument();
     expect(
       screen.getByText("Scheduling and appointment management designed for independent stylists."),
     ).toBeInTheDocument();
