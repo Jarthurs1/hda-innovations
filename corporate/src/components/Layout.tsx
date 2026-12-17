@@ -22,7 +22,10 @@ export function Layout() {
       </a>
       <div className="h-1 shrink-0 bg-navy-900" aria-hidden="true" />
       <Header />
-      <main id="main" className={home ? "flex min-h-0 flex-1 flex-col" : "flex-1"}>
+      <main
+        id="main"
+        className={home ? "flex min-h-0 flex-1 flex-col" : "flex flex-1 flex-col bg-paper"}
+      >
         <Outlet />
       </main>
       <Footer />

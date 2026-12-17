@@ -13,7 +13,7 @@ export function ContactPage() {
         path={pages.contact.path}
       />
       <PageHeader title="Contact" />
-      <Section tone="white">
+      <Section>
         <ContactPanel showHeading={false} />
       </Section>
     </>

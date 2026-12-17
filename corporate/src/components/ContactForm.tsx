@@ -55,7 +55,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative border border-line bg-paper p-6 md:p-8" noValidate>
+    <form onSubmit={onSubmit} className="relative border border-line bg-white p-6 md:p-8" noValidate>
       <h2 className="font-serif text-2xl text-navy-900">Send an inquiry</h2>
       <Field label="Name" name="name" required autoComplete="name" />
       <Field label="Email" name="email" type="email" required autoComplete="email" />

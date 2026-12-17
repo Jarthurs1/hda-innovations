@@ -17,7 +17,7 @@ export function PrivacyPage() {
         title="Privacy policy"
         lede={`How the ${site.brandName} website handles information. Last updated December 16, 2026.`}
       />
-      <Section tone="white">
+      <Section>
         <div className="max-w-3xl space-y-10 text-sm leading-7 text-muted">
           <PolicyBlock title="Who this covers">
             <p>

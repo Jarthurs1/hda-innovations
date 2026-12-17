@@ -15,7 +15,7 @@ const tones = {
 
 export function Section({ id, children, tone = "paper" }: SectionProps) {
   return (
-    <section id={id} className={tones[tone]}>
+    <section id={id} className={`${tones[tone]} flex-1`}>
       <Container className="py-12 md:py-16">{children}</Container>
     </section>
   );

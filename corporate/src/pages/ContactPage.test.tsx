@@ -25,6 +25,10 @@ describe("ContactPage", () => {
     expect(screen.getByLabelText(/company/i)).not.toBeRequired();
     expect(screen.getByLabelText(/area of interest/i)).toBeRequired();
     expect(screen.getByLabelText(/message/i)).toBeRequired();
+    const form = screen.getByRole("button", { name: "Send Inquiry" }).closest("form");
+    expect(form).toHaveClass("border", "border-line", "bg-white", "p-6");
+    expect(form).not.toHaveClass("bg-paper");
+    expect(form?.closest("section")).toHaveClass("bg-paper", "flex-1");
     expect(screen.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy");
     expect(screen.queryByText(/configuration required/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/hello@hdainnovations.com/i)).not.toBeInTheDocument();
