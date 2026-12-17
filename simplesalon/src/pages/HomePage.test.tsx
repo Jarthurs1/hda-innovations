@@ -1,27 +1,44 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
-import { site } from "../config/site.ts";
-import { features } from "../content/product.ts";
+import { describe, expect, it, vi } from "vitest";
+import { benefits, demoApp, screenshots } from "../content/overview.ts";
 import { HomePage } from "./HomePage.tsx";
 
 const banned = [/pricing/i, /payment processing/i, /online booking/i, /\$\d/];
 
 describe("HomePage", () => {
-  it("positions the product without unfinished commercial claims", () => {
+  it("introduces the product, the real screens, and the demo", () => {
     const { container } = render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: site.positioning })).toBeInTheDocument();
-    expect(screen.getByText(site.summary)).toBeInTheDocument();
-    expect(container.textContent).toMatch(/text messaging is not currently operational/i);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Simple scheduling. Less administration. More time with your clients.",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Try the Interactive Demo" })).toHaveAttribute("href", "#demo");
 
-    for (const feature of features) {
-      expect(screen.getByRole("heading", { level: 3, name: feature.title })).toBeInTheDocument();
+    for (const screenShot of screenshots) {
+      expect(screen.getByRole("heading", { name: screenShot.title })).toBeInTheDocument();
+      expect(screen.getByRole("img", { name: screenShot.alt })).toHaveAttribute("src", screenShot.src);
     }
+
+    for (const benefit of benefits) {
+      expect(screen.getByRole("heading", { name: benefit.title })).toBeInTheDocument();
+    }
+
+    const launch = screen.getByRole("link", { name: "Launch Interactive Demo" });
+    expect(launch).toHaveAttribute("href", demoApp.url);
+    expect(launch).toHaveAttribute("target", "_blank");
+    expect(screen.getByText(demoApp.username)).toBeInTheDocument();
+    expect(screen.getByText(demoApp.password)).toBeInTheDocument();
+    expect(container.textContent).toMatch(/do not enter real client information/i);
+    expect(container.textContent).toMatch(/text messaging is not currently operational/i);
 
     const text = container.textContent ?? "";
     for (const pattern of banned) {
@@ -32,5 +49,46 @@ describe("HomePage", () => {
     expect(screen.queryByRole("heading", { name: "Questions" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Support" })).not.toBeInTheDocument();
     expect(container.querySelector("#how-it-works, #questions, #support")).toBeNull();
+  });
+
+  it("copies a demo credential and shows temporary feedback", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Copy Username" }));
+
+    expect(writeText).toHaveBeenCalledWith(demoApp.username);
+    expect(screen.getByRole("button", { name: "Username copied" })).toBeInTheDocument();
+  });
+
+  it("still confirms a copy when the clipboard API is blocked", async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
+    });
+    const exec = vi.fn().mockReturnValue(true);
+    document.execCommand = exec;
+
+    render(
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Copy Password" }));
+
+    expect(exec).toHaveBeenCalledWith("copy");
+    expect(screen.getByRole("button", { name: "Password copied" })).toBeInTheDocument();
   });
 });

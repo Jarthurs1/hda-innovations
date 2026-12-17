@@ -1,0 +1,64 @@
+export const demoApp = {
+  url: "https://main.d1rx8wqii3xufh.amplifyapp.com",
+  username: "webtestuser",
+  password: "Salon47Blue!",
+} as const;
+
+export const screenshots = [
+  {
+    id: "book",
+    title: "Book Appointments",
+    body: "Create appointments in seconds. Select a client, choose a service, set the duration and find available time in your schedule.",
+    src: "/book.webp",
+    width: 473,
+    height: 1024,
+    alt: "Simple Salon booking screen for Demo Salon on Thursday, December 17",
+    emphasis: false,
+    order: "order-2 lg:order-1",
+  },
+  {
+    id: "calendar",
+    title: "Manage Your Day",
+    body: "View your daily appointments, available time slots, blocked time and confirmation statuses at a glance. Easily identify which clients have confirmed and which are awaiting a response.",
+    src: "/calendar.webp",
+    width: 473,
+    height: 1024,
+    alt: "Simple Salon calendar for Demo Salon on Thursday, December 17",
+    emphasis: true,
+    order: "order-1 lg:order-2",
+  },
+  {
+    id: "clients",
+    title: "Organize Your Clients",
+    body: "Keep your client information in one convenient location. Quickly search by name, phone number or email and access client details when needed.",
+    src: "/clients.webp",
+    width: 473,
+    height: 1024,
+    alt: "Simple Salon client directory for Demo Salon",
+    emphasis: false,
+    order: "order-3",
+  },
+] as const;
+
+export const benefits = [
+  {
+    title: "Simplified Scheduling",
+    body: "Replace the traditional paper appointment book with an intuitive digital calendar.",
+    icon: "calendar",
+  },
+  {
+    title: "Automated Reminders & Confirmations",
+    body: "Designed to automatically remind clients about upcoming appointments and collect confirmation responses, reducing manual texts and follow-ups.",
+    icon: "message",
+  },
+  {
+    title: "Effortless Client Management",
+    body: "Keep client information organized, searchable and readily available.",
+    icon: "users",
+  },
+  {
+    title: "More Time With Clients",
+    body: "Reduce repetitive administrative tasks and spend more time doing what you do best.",
+    icon: "clock",
+  },
+] as const;
