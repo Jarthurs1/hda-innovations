@@ -19,6 +19,12 @@ describe("ProductsPage", () => {
       "href",
       "/simplesalon/",
     );
+    expect(screen.getByRole("img", { name: /simple salon calendar/i })).toHaveAttribute(
+      "src",
+      "/simple-salon-calendar.webp",
+    );
+    expect(screen.queryByText(/illustrative schedule/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/sample appointment/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/simplesalon\.hdainnovations\.com/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/first product/i)).not.toBeInTheDocument();
   });

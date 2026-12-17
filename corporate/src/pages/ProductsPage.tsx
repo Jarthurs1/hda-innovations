@@ -1,7 +1,7 @@
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
 import { PageHeader } from "../components/PageHeader.tsx";
-import { ProductSketch } from "../components/ProductSketch.tsx";
+import { ProductScreenshot } from "../components/ProductScreenshot.tsx";
 import { Section } from "../components/Section.tsx";
 import { Seo } from "../components/Seo.tsx";
 
@@ -43,7 +43,7 @@ export function ProductsPage() {
       <Section tone="paper">
         <div className="space-y-20">
           {products.map((product) => (
-            <article key={product.name} className="grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <article key={product.name} className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
                 <p className="inline-flex border border-line bg-white px-2.5 py-1 text-xs font-medium tracking-[0.14em] text-navy-800 uppercase">
                   {product.status}
@@ -64,7 +64,7 @@ export function ProductsPage() {
                   {product.linkLabel}
                 </a>
               </div>
-              {product.name === site.product.name ? <ProductSketch /> : null}
+              {product.name === site.product.name ? <ProductScreenshot /> : null}
             </article>
           ))}
         </div>
