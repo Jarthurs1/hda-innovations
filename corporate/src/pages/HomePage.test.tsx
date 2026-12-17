@@ -12,8 +12,9 @@ describe("HomePage", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Building software. Simplifying business." }),
+      screen.getByRole("heading", { level: 1, name: "Building solutions. Simplifying business." }),
     ).toBeInTheDocument();
+    expect(screen.queryByText("Atlanta, Georgia")).not.toBeInTheDocument();
     expect(
       screen.getByText(
         "Intelligent software, cloud technology and automation designed to solve everyday business challenges.",

@@ -28,11 +28,9 @@ export function HomePage() {
         />
         <Container className="relative z-10 py-14 lg:py-0">
           <div className="max-w-lg">
-            <p className="text-xs font-medium tracking-[0.18em] text-brand uppercase">
-              {site.city}, {site.region}
-            </p>
-            <h1 className="mt-4 font-serif text-4xl leading-[1.12] tracking-tight text-navy-900 md:text-5xl xl:text-6xl">
-              {site.headline}
+            <h1 className="font-serif text-[2.05rem] leading-[1.14] tracking-tight text-navy-900 sm:text-[2.7rem] lg:text-[2.85rem] xl:text-[3.15rem]">
+              <span className="block lg:whitespace-nowrap">Building solutions.</span>{" "}
+              <span className="block lg:whitespace-nowrap">Simplifying business.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted md:text-lg md:leading-8">
               {site.supporting}
