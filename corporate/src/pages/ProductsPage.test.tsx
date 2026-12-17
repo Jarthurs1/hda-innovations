@@ -4,17 +4,24 @@ import { describe, expect, it } from "vitest";
 import { ProductsPage } from "./ProductsPage.tsx";
 
 describe("ProductsPage", () => {
-  it("links to the live Simple Salon site and keeps the development badge", () => {
+  it("presents Simple Salon with the calendar screenshot and product link", () => {
     render(
       <MemoryRouter>
         <ProductsPage />
       </MemoryRouter>,
     );
 
+    expect(screen.getByRole("heading", { level: 1, name: "Products" })).toBeInTheDocument();
+    expect(screen.getByText("Our product")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Simple Salon" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Products" }),
+      screen.getByText("Scheduling and appointment management designed for independent stylists."),
     ).toBeInTheDocument();
-    expect(screen.getByText("Under development")).toBeInTheDocument();
+    expect(screen.getByText("Simple appointment scheduling")).toBeInTheDocument();
+    expect(
+      screen.getByText("Appointment reminders, confirmations and rescheduling"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Under development")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Explore Simple Salon" })).toHaveAttribute(
       "href",
       "/simplesalon/",
