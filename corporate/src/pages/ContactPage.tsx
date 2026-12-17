@@ -14,7 +14,7 @@ export function ContactPage() {
       />
       <PageHeader title="Contact" />
       <Section>
-        <ContactPanel showHeading={false} />
+        <ContactPanel />
       </Section>
     </>
   );

@@ -9,17 +9,17 @@ describe("ContactPage", () => {
     vi.stubEnv("VITE_CONTACT_API_URL", "https://example.test/inquiries");
   });
 
-  it("shows the business address and a labeled inquiry form", () => {
+  it("shows the inquiry introduction and a labeled form", () => {
     render(
       <MemoryRouter>
         <ContactPage />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: "john@hdainnovations.com" })).toHaveAttribute(
-      "href",
-      "mailto:john@hdainnovations.com",
-    );
+    expect(screen.getByText(/tell us what you are trying to simplify/i)).toBeInTheDocument();
+    expect(screen.queryByText("Location")).not.toBeInTheDocument();
+    expect(screen.queryByText("Areas of expertise")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "john@hdainnovations.com" })).not.toBeInTheDocument();
     expect(screen.getByLabelText(/name/i)).toBeRequired();
     expect(screen.getByLabelText(/email/i)).toBeRequired();
     expect(screen.getByLabelText(/company/i)).not.toBeRequired();
