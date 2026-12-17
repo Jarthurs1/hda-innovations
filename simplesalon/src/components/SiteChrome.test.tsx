@@ -1,0 +1,70 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import { site } from "../config/site.ts";
+import { Footer } from "./Footer.tsx";
+import { Header } from "./Header.tsx";
+
+const removed = ["How it works", "Questions"];
+
+describe("Simple Salon navigation", () => {
+  it("shows Overview and SMS, with SMS active on the program page", () => {
+    render(
+      <MemoryRouter initialEntries={["/sms"]}>
+        <Header />
+      </MemoryRouter>,
+    );
+
+    const overview = screen.getByRole("link", { name: "Overview" });
+    const sms = screen.getByRole("link", { name: "SMS" });
+
+    expect(overview).toHaveAttribute("href", "/");
+    expect(sms).toHaveAttribute("href", "/sms");
+    expect(sms.className).toContain("text-sage");
+    expect(overview.className).toContain("text-muted");
+    expect(overview.className).toContain("hover:text-ink");
+    expect(screen.getByRole("link", { name: "Simple Salon, overview" })).toBeInTheDocument();
+
+    for (const label of removed) {
+      expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
+    }
+  });
+
+  it("opens the same two items in the mobile menu", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+
+    expect(screen.getByRole("link", { name: "Overview" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "SMS" })).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Support" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the support address in the footer without the removed sections", () => {
+    render(
+      <MemoryRouter>
+        <Footer />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: site.supportEmail })).toHaveAttribute(
+      "href",
+      `mailto:${site.supportEmail}`,
+    );
+    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "SMS" })).toHaveAttribute("href", "/sms");
+    expect(screen.getByRole("link", { name: "SMS privacy" })).toHaveAttribute("href", "/sms-privacy");
+    expect(screen.getByRole("link", { name: "SMS terms" })).toHaveAttribute("href", "/sms-terms");
+
+    for (const label of [...removed, "Support"]) {
+      expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
+    }
+  });
+});

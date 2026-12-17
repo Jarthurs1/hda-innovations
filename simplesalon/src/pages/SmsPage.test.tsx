@@ -19,6 +19,9 @@ describe("SMS program pages", () => {
     expect(text).toContain(
       "Simple Salon is a software platform designed to help participating independent stylists manage appointments and send appointment-related communications to consenting clients.",
     );
+    expect(text).toContain(smsDisclosures.stop);
+    expect(text).toContain(smsDisclosures.help);
+    expect(text).toContain(smsDisclosures.purchase);
     expect(text).toContain(smsDisclosures.sharing);
 
     for (const message of sampleMessages) {

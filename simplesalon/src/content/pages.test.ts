@@ -3,10 +3,16 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { site } from "../config/site.ts";
-import { sitemapPages } from "./pages.ts";
+import { primaryNav, sitemapPages } from "./pages.ts";
 import { smsDisclosures } from "./sms.ts";
 
 describe("public routes", () => {
+  it("keeps overview and SMS as the only primary navigation", () => {
+    expect(primaryNav.map((item) => item.label)).toEqual(["Overview", "SMS"]);
+    expect(primaryNav.map((item) => item.to)).toEqual(["/", "/sms"]);
+    expect(primaryNav.some((item) => item.to.includes("#"))).toBe(false);
+  });
+
   it("includes the SMS registration pages", () => {
     expect(sitemapPages.map((page) => page.path)).toEqual([
       "/",

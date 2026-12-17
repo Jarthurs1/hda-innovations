@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { primaryNav } from "../content/pages.ts";
 import { Container } from "./Container.tsx";
 import { Logo } from "./Logo.tsx";
@@ -40,31 +40,21 @@ export function Header() {
           aria-label="Primary"
           className={open ? "block" : "hidden md:block"}
         >
-          <ul className="absolute inset-x-0 top-[4.75rem] flex flex-col gap-1 border-b border-line bg-foam px-6 py-4 md:static md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0">
+          <ul className="absolute inset-x-0 top-[4.75rem] flex flex-col items-end gap-1 border-b border-line bg-foam px-6 py-4 text-right md:static md:ml-auto md:flex-row md:items-center md:justify-end md:gap-7 md:border-0 md:bg-transparent md:p-0 md:text-left">
             {primaryNav.map((item) => (
               <li key={item.label}>
-                {item.to.includes("#") ? (
-                  <Link
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="block py-2 text-sm text-muted transition-colors duration-200 hover:text-ink md:py-0"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      `block py-2 text-sm transition-colors duration-200 md:py-0 ${
-                        isActive ? "text-sage" : "text-muted hover:text-ink"
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                )}
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    `block py-2 text-sm transition-colors duration-200 md:py-0 ${
+                      isActive ? "text-sage" : "text-muted hover:text-ink"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
               </li>
             ))}
           </ul>

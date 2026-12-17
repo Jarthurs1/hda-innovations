@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
-import { features, steps } from "../content/product.ts";
+import { features } from "../content/product.ts";
 import { Container } from "../components/Container.tsx";
-import { FaqList } from "../components/FaqList.tsx";
 import { FeatureCard } from "../components/FeatureCard.tsx";
 import { PhoneMockup } from "../components/PhoneMockup.tsx";
 import { Seo } from "../components/Seo.tsx";
@@ -23,9 +22,6 @@ export function HomePage() {
       <Hero />
       <FeatureSection />
       <MockupSection />
-      <HowItWorks />
-      <Questions />
-      <Support />
     </>
   );
 }
@@ -125,88 +121,6 @@ function MockupSection() {
             </ul>
           </PhoneMockup>
         </div>
-      </Container>
-    </section>
-  );
-}
-
-function HowItWorks() {
-  return (
-    <section id="how-it-works" className="scroll-mt-24 bg-foam">
-      <Container className="py-20 md:py-24">
-        <h2 className="font-serif text-4xl font-medium text-ink">How it works</h2>
-        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step) => (
-            <li key={step.number}>
-              <p className="font-serif text-3xl text-sage">{step.number}</p>
-              <h3 className="mt-3 text-lg text-ink">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
-  );
-}
-
-function Questions() {
-  return (
-    <section id="questions" className="scroll-mt-24 bg-sand">
-      <Container className="py-20 md:py-24">
-        <h2 className="font-serif text-4xl font-medium text-ink">Questions</h2>
-        <div className="mt-8">
-          <FaqList />
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function Support() {
-  return (
-    <section id="support" className="scroll-mt-24 bg-foam">
-      <Container className="grid gap-10 py-20 md:grid-cols-2 md:py-24">
-        <div>
-          <h2 className="font-serif text-4xl font-medium text-ink">Support</h2>
-          <p className="mt-4 text-base leading-7 text-muted">
-            Questions about Simple Salon can be directed to {site.developerName}. The address
-            below is reserved for that purpose. It is not a working mailbox yet, and this page
-            does not send a message.
-          </p>
-          <dl className="mt-8 space-y-4 text-sm">
-            <div>
-              <dt className="text-xs tracking-[0.14em] text-clay uppercase">Planned email</dt>
-              <dd className="mt-1 text-base text-ink">{site.supportEmail}</dd>
-            </div>
-            <div>
-              <dt className="text-xs tracking-[0.14em] text-clay uppercase">Company</dt>
-              <dd className="mt-1 text-base text-ink">
-                {site.developerName}, {site.city}, {site.region}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs tracking-[0.14em] text-clay uppercase">Corporate site</dt>
-              <dd className="mt-1 text-base text-ink">{site.corporateHost}</dd>
-            </div>
-          </dl>
-        </div>
-        <aside className="border border-line bg-sand p-6 md:p-8">
-          <h3 className="font-serif text-2xl text-ink">Configuration required</h3>
-          <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
-            <li className="border-l border-sage pl-4">
-              Create {site.supportEmail} before anyone can receive a reply.
-            </li>
-            <li className="border-l border-sage pl-4">
-              Publish {site.host} when this product site is deployed.
-            </li>
-            <li className="border-l border-sage pl-4">
-              The corporate site at {site.corporateHost} is a separate deployment.
-            </li>
-            <li className="border-l border-sage pl-4">
-              An on-site support form needs an email delivery service. This page does not include one.
-            </li>
-          </ul>
-        </aside>
       </Container>
     </section>
   );

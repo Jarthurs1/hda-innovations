@@ -28,5 +28,9 @@ describe("HomePage", () => {
       expect(text).not.toMatch(pattern);
     }
     expect(document.querySelector("form")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "How it works" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Questions" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Support" })).not.toBeInTheDocument();
+    expect(container.querySelector("#how-it-works, #questions, #support")).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { locationLabel, site } from "../config/site.ts";
-import { pageList } from "../content/pages.ts";
+import { pageList, pages } from "../content/pages.ts";
 import { Container } from "./Container.tsx";
 import { Logo } from "./Logo.tsx";
 
@@ -18,6 +18,12 @@ export function Footer() {
             Scheduling for independent stylists. Developed by {site.developerName} in{" "}
             {locationLabel}.
           </p>
+          <p className="mt-5 text-sm">
+            <span className="block text-xs tracking-[0.16em] text-foam uppercase">Support</span>
+            <a href={`mailto:${site.supportEmail}`} className="mt-2 inline-block hover:text-foam">
+              {site.supportEmail}
+            </a>
+          </p>
           {site.legalEntityPending ? (
             <p className="mt-4 max-w-sm text-xs leading-5">
               {site.legalEntityName} is the public brand until company formation is complete.
@@ -33,18 +39,8 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/#how-it-works" className="hover:text-foam">
-                How it works
-              </Link>
-            </li>
-            <li>
-              <Link to="/#questions" className="hover:text-foam">
-                Questions
-              </Link>
-            </li>
-            <li>
-              <Link to="/#support" className="hover:text-foam">
-                Support
+              <Link to={pages.sms.path} className="hover:text-foam">
+                SMS
               </Link>
             </li>
           </ul>
