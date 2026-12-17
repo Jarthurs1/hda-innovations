@@ -12,11 +12,7 @@ export function ContactPage() {
         description={pages.contact.description}
         path={pages.contact.path}
       />
-      <PageHeader
-        eyebrow="Contact"
-        title="Tell us what you are trying to simplify."
-        lede="A short note is enough. We read every inquiry sent from this page."
-      />
+      <PageHeader title="Contact" />
       <Section tone="white">
         <ContactPanel showHeading={false} />
       </Section>

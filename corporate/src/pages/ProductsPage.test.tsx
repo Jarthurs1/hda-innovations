@@ -12,7 +12,7 @@ describe("ProductsPage", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Practical software. Real-world solutions." }),
+      screen.getByRole("heading", { level: 1, name: "Products" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Under development")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Explore Simple Salon" })).toHaveAttribute(

@@ -16,7 +16,7 @@ const tones = {
 export function Section({ id, children, tone = "paper" }: SectionProps) {
   return (
     <section id={id} className={tones[tone]}>
-      <Container className="py-20 md:py-24">{children}</Container>
+      <Container className="py-12 md:py-16">{children}</Container>
     </section>
   );
 }

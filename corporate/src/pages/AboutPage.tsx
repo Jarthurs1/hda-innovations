@@ -15,11 +15,7 @@ export function AboutPage() {
   return (
     <>
       <Seo title={pages.about.title} description={pages.about.description} path={pages.about.path} />
-      <PageHeader
-        eyebrow="About"
-        title="An independent technology business in Atlanta."
-        lede="Technology consulting and software development for practical business operations."
-      />
+      <PageHeader title="About" />
       <Section tone="paper">
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="max-w-2xl space-y-5 text-base leading-8 text-muted">

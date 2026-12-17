@@ -10,7 +10,6 @@ export function TermsPage() {
     <>
       <Seo title={pages.terms.title} description={pages.terms.description} path={pages.terms.path} />
       <PageHeader
-        eyebrow="Terms of use"
         title="Terms of use"
         lede={`Terms for visitors to the ${site.brandName} website. Last updated December 16, 2026.`}
       />

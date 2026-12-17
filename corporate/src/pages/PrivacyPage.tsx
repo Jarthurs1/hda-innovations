@@ -14,7 +14,6 @@ export function PrivacyPage() {
         path={pages.privacy.path}
       />
       <PageHeader
-        eyebrow="Privacy policy"
         title="Privacy policy"
         lede={`How the ${site.brandName} website handles information. Last updated December 16, 2026.`}
       />

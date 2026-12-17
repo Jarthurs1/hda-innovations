@@ -12,11 +12,7 @@ export function ServicesPage() {
         description={pages.services.description}
         path={pages.services.path}
       />
-      <PageHeader
-        eyebrow="Services"
-        title="Software, cloud, and a clearer technical plan."
-        lede="Each engagement starts from the operational problem. The four practices below are how that work is usually organized."
-      />
+      <PageHeader title="Services" />
       <Section tone="paper">
         <div className="space-y-16">
           {services.map((service) => (
@@ -32,7 +28,7 @@ function ServiceDetail({ service }: { service: (typeof services)[number] }) {
   const Icon = service.icon;
 
   return (
-    <article id={service.id} className="scroll-mt-28 grid gap-8 border-t border-line pt-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <article id={service.id} className="scroll-mt-28 grid gap-8 border-t border-line pt-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <div className="mb-5 flex h-10 w-10 items-center justify-center bg-brand-soft text-brand">
           <Icon size={20} strokeWidth={1.5} aria-hidden="true" />

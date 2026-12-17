@@ -39,11 +39,7 @@ export function ProductsPage() {
         description={pages.products.description}
         path={pages.products.path}
       />
-      <PageHeader
-        eyebrow="Products"
-        title="Practical software. Real-world solutions."
-        lede="We develop focused software products designed to simplify everyday business operations."
-      />
+      <PageHeader title="Products" />
       <Section tone="paper">
         <div className="space-y-20">
           {products.map((product) => (

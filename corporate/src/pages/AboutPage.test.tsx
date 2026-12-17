@@ -11,6 +11,7 @@ describe("AboutPage", () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByRole("heading", { level: 1, name: "About" })).toBeInTheDocument();
     expect(
       screen.getByText(/independent technology consulting and software development business/i),
     ).toBeInTheDocument();
