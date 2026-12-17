@@ -31,7 +31,7 @@ export function HomePage() {
 function Hero() {
   return (
     <section className="bg-sand">
-      <Container className="py-14 text-center md:py-16">
+      <Container className="pt-10 pb-2 text-center md:pt-12 md:pb-4">
         <div className="mx-auto max-w-3xl">
         <p className="text-xs tracking-[0.16em] text-sage uppercase">Designed for independent stylists</p>
         <h1 className="mt-4 font-serif text-4xl leading-[1.15] font-medium tracking-tight text-ink md:text-5xl">
@@ -48,9 +48,6 @@ function Hero() {
           manual follow-ups, minimize administrative work and give stylists more time to focus on
           their clients.
         </p>
-        <a href="#demo" className={`${sageButton} mt-8`}>
-          Try the Interactive Demo
-        </a>
         </div>
       </Container>
     </section>
@@ -59,8 +56,8 @@ function Hero() {
 
 function Showcase() {
   return (
-    <section className="border-t border-line bg-sand" aria-label="Application screens">
-      <Container className="py-14 md:py-16">
+    <section className="bg-sand" aria-label="Application screens">
+      <Container className="pt-6 pb-12 md:pt-8 md:pb-14">
         <div className="grid items-start gap-x-8 gap-y-12 lg:grid-cols-3">
           {screenshots.map((screen) => (
             <article key={screen.id} className={`flex flex-col ${screen.order}`}>
@@ -116,26 +113,28 @@ function Benefits() {
 function Demo() {
   return (
     <section id="demo" className="scroll-mt-24 border-t border-line bg-sand">
-      <Container className="py-14 text-center md:py-16">
+      <Container className="py-12 text-center md:py-14">
         <div className="mx-auto max-w-2xl">
         <h2 className="font-serif text-4xl font-medium text-ink">Experience Simple Salon</h2>
-        <p className="mt-4 text-base leading-7 text-muted">
+        <p className="mt-3 text-base leading-7 text-muted">
           See how Simple Salon can simplify your working day. Explore the interactive demo, manage
           sample appointments, create bookings and browse the client directory without creating an
           account.
         </p>
-        <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-8`}>
-          Launch Interactive Demo
-        </a>
-        <div className="mx-auto mt-8 max-w-md space-y-4 border border-line bg-foam px-5 py-4 text-left">
-          <CopyCredential label="Username" value={demoApp.username} />
-          <CopyCredential label="Password" value={demoApp.password} />
+        <div className="mx-auto mt-6 max-w-md border border-line bg-foam px-5 py-5 text-left">
+          <div className="space-y-4">
+            <CopyCredential label="Username" value={demoApp.username} />
+            <CopyCredential label="Password" value={demoApp.password} />
+          </div>
+          <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-5 w-full`}>
+            Launch Interactive Demo
+          </a>
         </div>
-        <p className="mt-5 text-sm leading-6 text-muted">
+        <p className="mt-4 text-sm leading-6 text-muted">
           The interactive demo contains sample data for demonstration purposes. Please do not enter
           real client information.
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Simple Salon is under development. Text messaging is not currently operational.
         </p>
         </div>

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { benefits, demoApp, screenshots } from "../content/overview.ts";
+import { benefits, demoApp, screenAsset, screenshots } from "../content/overview.ts";
 import { HomePage } from "./HomePage.tsx";
 
 const banned = [/pricing/i, /payment processing/i, /online booking/i, /\$\d/];
@@ -21,7 +21,9 @@ describe("HomePage", () => {
         name: "Simple scheduling. Less administration. More time with your clients.",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try the Interactive Demo" })).toHaveAttribute("href", "#demo");
+    expect(screen.queryByRole("link", { name: "Try the Interactive Demo" })).not.toBeInTheDocument();
+    expect(screenAsset("book.webp", "/simplesalon/")).toBe("/simplesalon/book.webp");
+    expect(screenAsset("calendar.webp", "/")).toBe("/calendar.webp");
 
     for (const screenShot of screenshots) {
       expect(screen.getByRole("heading", { name: screenShot.title })).toBeInTheDocument();
@@ -32,10 +34,12 @@ describe("HomePage", () => {
       expect(screen.getByRole("heading", { name: benefit.title })).toBeInTheDocument();
     }
 
-    const launch = screen.getByRole("link", { name: "Launch Interactive Demo" });
-    expect(launch).toHaveAttribute("href", demoApp.url);
-    expect(launch).toHaveAttribute("target", "_blank");
-    expect(screen.getByText(demoApp.username)).toBeInTheDocument();
+    const launch = screen.getAllByRole("link", { name: "Launch Interactive Demo" });
+    expect(launch).toHaveLength(1);
+    expect(launch[0]).toHaveAttribute("href", demoApp.url);
+    expect(launch[0]).toHaveAttribute("target", "_blank");
+    const username = screen.getByText(demoApp.username);
+    expect(username.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText(demoApp.password)).toBeInTheDocument();
     expect(container.textContent).toMatch(/do not enter real client information/i);
     expect(container.textContent).toMatch(/text messaging is not currently operational/i);

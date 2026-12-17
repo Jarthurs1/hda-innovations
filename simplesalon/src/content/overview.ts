@@ -1,3 +1,8 @@
+export function screenAsset(file: string, base: string = import.meta.env.BASE_URL) {
+  const prefix = String(base ?? "/").replace(/\/$/, "");
+  return `${prefix}/${file}`;
+}
+
 export const demoApp = {
   url: "https://main.d1rx8wqii3xufh.amplifyapp.com",
   username: "webtestuser",
@@ -9,7 +14,7 @@ export const screenshots = [
     id: "book",
     title: "Book Appointments",
     body: "Create appointments in seconds. Select a client, choose a service, set the duration and find available time in your schedule.",
-    src: "/book.webp",
+    src: screenAsset("book.webp"),
     width: 473,
     height: 1024,
     alt: "Simple Salon booking screen for Demo Salon on Thursday, December 17",
@@ -20,7 +25,7 @@ export const screenshots = [
     id: "calendar",
     title: "Manage Your Day",
     body: "View your daily appointments, available time slots, blocked time and confirmation statuses at a glance. Easily identify which clients have confirmed and which are awaiting a response.",
-    src: "/calendar.webp",
+    src: screenAsset("calendar.webp"),
     width: 473,
     height: 1024,
     alt: "Simple Salon calendar for Demo Salon on Thursday, December 17",
@@ -31,7 +36,7 @@ export const screenshots = [
     id: "clients",
     title: "Organize Your Clients",
     body: "Keep your client information in one convenient location. Quickly search by name, phone number or email and access client details when needed.",
-    src: "/clients.webp",
+    src: screenAsset("clients.webp"),
     width: 473,
     height: 1024,
     alt: "Simple Salon client directory for Demo Salon",
