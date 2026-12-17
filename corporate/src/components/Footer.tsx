@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { locationLabel, site } from "../config/site.ts";
 import { navPages, pages } from "../content/pages.ts";
 import { Container } from "./Container.tsx";
@@ -8,6 +8,36 @@ import { Logo } from "./Logo.tsx";
 const copyrightYear = new Date().getFullYear();
 
 export function Footer() {
+  const home = useLocation().pathname === "/";
+
+  if (home) {
+    return (
+      <footer className="shrink-0 border-t border-white/10 bg-navy-950 text-mist">
+        <Container className="flex flex-col gap-3 py-4 text-xs sm:flex-row sm:items-center sm:justify-between lg:h-14 lg:py-0">
+          <p>
+            © {copyrightYear} {site.brandName}
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li>{locationLabel}</li>
+            <li>
+              <EmailAddress address={site.email} configured={site.emailConfigured} />
+            </li>
+            <li>
+              <Link to={pages.privacy.path} className="hover:text-white">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link to={pages.terms.path} className="hover:text-white">
+                Terms
+              </Link>
+            </li>
+          </ul>
+        </Container>
+      </footer>
+    );
+  }
+
   return (
     <footer className="bg-navy-950 text-mist">
       <Container className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr]">

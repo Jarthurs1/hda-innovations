@@ -29,22 +29,22 @@ export function LogoMark({ className = "h-9 w-9" }: LogoMarkProps) {
 
 type LogoProps = {
   tone?: "navy" | "light";
+  size?: "default" | "large";
 };
 
-export function Logo({ tone = "navy" }: LogoProps) {
+export function Logo({ tone = "navy", size = "default" }: LogoProps) {
   const name = tone === "light" ? "text-white" : "text-navy-900";
   const sub = tone === "light" ? "text-mist" : "text-muted";
+  const mark = size === "large" ? "h-11 w-11" : "h-9 w-9";
+  const title = size === "large" ? "text-[1.05rem]" : "text-[0.95rem]";
+  const detail = size === "large" ? "text-[0.72rem]" : "text-[0.68rem]";
 
   return (
     <span className={`flex items-center gap-3 ${name}`}>
-      <LogoMark />
+      <LogoMark className={mark} />
       <span className="leading-none">
-        <span className="block text-[0.95rem] font-semibold tracking-[0.16em]">
-          HDA
-        </span>
-        <span className={`mt-1 block text-[0.68rem] tracking-[0.22em] uppercase ${sub}`}>
-          Innovations
-        </span>
+        <span className={`block font-semibold tracking-[0.16em] ${title}`}>HDA</span>
+        <span className={`mt-1 block tracking-[0.22em] uppercase ${detail} ${sub}`}>Innovations</span>
       </span>
     </span>
   );

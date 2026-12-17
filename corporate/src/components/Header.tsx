@@ -25,7 +25,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <Container className="flex h-[4.5rem] items-center justify-between gap-6">
         <NavLink to="/" aria-label="HDA Innovations, home" className="shrink-0">
-          <Logo />
+          <Logo size="large" />
         </NavLink>
         <button
           type="button"
