@@ -22,7 +22,7 @@ export function Section({
   containerClassName = "py-12 md:py-16",
 }: SectionProps) {
   return (
-    <section id={id} className={`${tones[tone]} flex-1`}>
+    <section id={id} className={`${tones[tone]} flex flex-1 flex-col`}>
       <Container className={containerClassName}>{children}</Container>
     </section>
   );

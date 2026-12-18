@@ -17,11 +17,14 @@
   --color-accent: #7894a8;
   --color-brand: #34566f;
   --color-brand-soft: #e5eef3;
+  --container-page: 72rem;
+  --spacing-page: 1.5rem;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -35,6 +38,10 @@
   ::selection {
     background: #d5e4f0;
     color: var(--color-navy-900);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 
   :focus-visible {

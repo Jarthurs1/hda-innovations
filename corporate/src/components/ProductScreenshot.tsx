@@ -26,7 +26,7 @@ export function ProductScreenshot() {
                 width={screenshot.width}
                 height={screenshot.height}
                 decoding="async"
-                className="h-auto w-[min(14.25rem,68vw)] rounded-[1.3rem]"
+                className="h-auto w-auto max-h-[calc(100dvh-20.5rem)] max-w-[min(14.25rem,68vw)] rounded-[1.3rem]"
               />
             </div>
           </div>

@@ -1,6 +1,7 @@
 import { ArrowRight, Bell, Calendar, CalendarCheck, Users, type LucideIcon } from "lucide-react";
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
+import { PageHeader } from "../components/PageHeader.tsx";
 import { ProductScreenshot } from "../components/ProductScreenshot.tsx";
 import { Section } from "../components/Section.tsx";
 import { Seo } from "../components/Seo.tsx";
@@ -20,23 +21,24 @@ export function ProductsPage() {
         description={pages.products.description}
         path={pages.products.path}
       />
-      <Section tone="canvas" containerClassName="py-14">
-        <article className="grid items-center gap-6 lg:grid-cols-[11fr_9fr]">
+      <PageHeader title="Products" />
+      <Section tone="paper" containerClassName="flex flex-1 items-center py-3">
+        <article className="grid w-full items-center gap-6 lg:grid-cols-[11fr_9fr]">
           <div>
             <p className="text-xs font-medium tracking-[0.22em] text-steel uppercase">
               Our product
             </p>
-            <h1 className="mt-4 font-serif text-4xl tracking-tight text-navy-900 md:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl tracking-tight text-navy-900">
               {site.product.name}
-            </h1>
-            <p className="mt-3 max-w-xl text-xl leading-7 text-ink">
+            </h2>
+            <p className="mt-2 max-w-xl text-lg leading-6 text-ink">
               Scheduling and appointment management designed for independent stylists.
             </p>
-            <p className="mt-2 max-w-xl text-base leading-6 text-muted">
+            <p className="mt-1 max-w-xl text-sm leading-6 text-muted">
               Bring your appointments, client information and appointment reminders together in a
               simple, mobile-friendly experience.
             </p>
-            <ul className="mt-7 space-y-5">
+            <ul className="mt-4 space-y-2.5">
               {features.map((feature) => {
                 const Icon = feature.icon;
                 return (
@@ -49,7 +51,7 @@ export function ProductsPage() {
             </ul>
             <a
               href={site.product.previewPath}
-              className="btn btn-primary mt-9 h-14 w-[260px]"
+              className="btn btn-primary mt-5 h-12 w-[260px]"
             >
               Explore Simple Salon
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
