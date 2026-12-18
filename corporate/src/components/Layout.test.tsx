@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { AboutPage } from "../pages/AboutPage.tsx";
+import { ContactPage } from "../pages/ContactPage.tsx";
 import { HomePage } from "../pages/HomePage.tsx";
 import { Layout } from "./Layout.tsx";
 
@@ -25,6 +26,22 @@ describe("Layout", () => {
     expect(main).toHaveClass("bg-paper", "flex-1");
     expect(main?.querySelector("header")).toHaveClass("bg-white");
     expect(main?.querySelector("section")).toHaveClass("bg-paper", "flex-1");
+  });
+
+  it("fills the contact page to the viewport without clipping", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="contact" element={<ContactPage />} />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    );
+    const shell = container.firstElementChild;
+
+    expect(shell).toHaveClass("flex", "min-h-dvh", "flex-col");
+    expect(shell).not.toHaveClass("overflow-hidden", "h-dvh");
   });
 
   it("leaves the homepage surface unchanged", () => {

@@ -31,7 +31,12 @@ describe("ContactPage", () => {
     expect(screen.getByLabelText(/area of interest/i)).toBeRequired();
     expect(screen.getByLabelText(/message/i)).toBeRequired();
     const form = screen.getByRole("button", { name: "Send Inquiry" }).closest("form");
-    expect(form).toHaveClass("border", "border-line", "bg-white", "md:p-6");
+    expect(form).toHaveClass("border", "border-line", "bg-white", "p-5");
+    expect(screen.getByLabelText(/message/i)).toHaveClass("h-[90px]", "resize-y");
+    expect(screen.getByLabelText(/area of interest/i)).toHaveClass("h-10");
+    const actions = screen.getByRole("button", { name: "Send Inquiry" }).parentElement;
+    expect(actions).toHaveClass("justify-between");
+    expect(actions).toContainElement(screen.getByRole("link", { name: "Privacy policy" }));
     expect(form?.querySelector("div")?.className).toContain("md:grid-cols-2");
     expect(form).not.toHaveClass("bg-paper");
     expect(form?.closest("section")).toHaveClass("bg-paper", "flex-1");

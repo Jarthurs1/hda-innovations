@@ -12,8 +12,9 @@ const interests = [
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const fieldClass =
-  "mt-2 w-full border border-line bg-white px-3 py-2.5 text-sm text-navy-900 outline-none focus:border-navy-900";
+const controlClass =
+  "mt-2 w-full border border-line bg-white px-3 text-sm text-navy-900 outline-none focus:border-navy-900";
+const fieldClass = `${controlClass} h-10`;
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -55,9 +56,9 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative border border-line bg-white p-5 md:p-6" noValidate>
+    <form onSubmit={onSubmit} className="relative border border-line bg-white p-5" noValidate>
       <h2 className="font-serif text-2xl text-navy-900">Send an inquiry</h2>
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-3 grid gap-4 md:grid-cols-2">
         <Field label="Name" name="name" required autoComplete="name" />
         <Field label="Email" name="email" type="email" required autoComplete="email" />
         <Field label="Company (optional)" name="company" autoComplete="organization" />
@@ -77,7 +78,7 @@ export function ContactForm() {
       </div>
       <label className="mt-4 block text-sm text-navy-900">
         Message
-        <textarea name="message" required rows={4} className={`${fieldClass} resize-y`} />
+        <textarea name="message" required className={`${controlClass} h-[90px] resize-y`} />
       </label>
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label>
@@ -85,20 +86,27 @@ export function ContactForm() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="mt-5 inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending..." : "Send Inquiry"}
-      </button>
-      <p className="mt-3 text-sm leading-6 text-muted" role="status" aria-live="polite">
-        {status === "sent" ? "Your inquiry has been sent. We will reply by email." : error}
-      </p>
-      <p className="mt-3 text-sm leading-6 text-muted">
-        <Link to={pages.privacy.path} className="underline decoration-navy-900/30 underline-offset-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending..." : "Send Inquiry"}
+        </button>
+        <Link
+          to={pages.privacy.path}
+          className="text-sm text-muted underline decoration-navy-900/30 underline-offset-4"
+        >
           Privacy policy
         </Link>
+      </div>
+      <p
+        className={`text-sm leading-6 text-muted ${status === "idle" ? "" : "mt-3"}`}
+        role="status"
+        aria-live="polite"
+      >
+        {status === "sent" ? "Your inquiry has been sent. We will reply by email." : error}
       </p>
     </form>
   );
