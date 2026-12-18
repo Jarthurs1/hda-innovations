@@ -44,7 +44,7 @@ function ServiceDetail({
           height={service.image.height}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="mb-4 h-auto w-40"
+          className="mb-4 h-auto w-full rounded-2xl"
         />
         <h2 className="font-serif text-3xl text-navy-900">{service.title}</h2>
       </div>

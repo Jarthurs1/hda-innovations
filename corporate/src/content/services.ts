@@ -36,10 +36,10 @@ export const services: readonly Service[] = [
     ],
     icon: Code2,
     image: {
-      src: "/services/software.webp",
-      alt: "Interlocking navy, steel, and silver blocks representing modular software.",
-      width: 640,
-      height: 640,
+      src: "/services/blocks.webp",
+      alt: "Interlocking blue and navy blocks representing modular software components.",
+      width: 473,
+      height: 266,
     },
   },
   {
@@ -56,10 +56,10 @@ export const services: readonly Service[] = [
     ],
     icon: Workflow,
     image: {
-      src: "/services/network.webp",
-      alt: "Connected navy and silver nodes forming a geometric network.",
-      width: 640,
-      height: 640,
+      src: "/services/network-nodes.webp",
+      alt: "A geometric network of connected nodes representing intelligent automation.",
+      width: 472,
+      height: 266,
     },
   },
   {
@@ -76,10 +76,10 @@ export const services: readonly Service[] = [
     ],
     icon: Cloud,
     image: {
-      src: "/services/cloud.webp",
-      alt: "Layered navy and silver platforms representing cloud infrastructure.",
-      width: 640,
-      height: 640,
+      src: "/services/platforms.webp",
+      alt: "Layered platforms and an abstract cloud representing cloud infrastructure.",
+      width: 473,
+      height: 266,
     },
   },
   {
@@ -96,10 +96,10 @@ export const services: readonly Service[] = [
     ],
     icon: Compass,
     image: {
-      src: "/services/workflow.webp",
-      alt: "A sequence of connected navy and silver blocks representing a streamlined workflow.",
-      width: 640,
-      height: 640,
+      src: "/services/panels.webp",
+      alt: "A sequence of connected translucent panels representing a streamlined workflow.",
+      width: 472,
+      height: 266,
     },
   },
 ];

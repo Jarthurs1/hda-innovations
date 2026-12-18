@@ -15,7 +15,7 @@ describe("services", () => {
       expect(service.includes.length).toBeGreaterThanOrEqual(3);
       expect(service.image.src).toMatch(/^\/services\/.+\.webp$/);
       expect(service.image.alt.length).toBeGreaterThan(20);
-      expect(service.image.width).toBeGreaterThan(0);
+      expect(service.image.width).toBeGreaterThan(service.image.height);
       expect(service.image.height).toBeGreaterThan(0);
     }
   });
