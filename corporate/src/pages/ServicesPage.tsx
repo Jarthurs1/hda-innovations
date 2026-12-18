@@ -14,11 +14,9 @@ export function ServicesPage() {
       />
       <PageHeader title="Services" />
       <Section tone="paper">
-        <div className="space-y-[3.2rem]">
-          {services.map((service, index) => (
-            <ServiceDetail key={service.id} service={service} priority={index === 0} />
-          ))}
-        </div>
+        {services.map((service, index) => (
+          <ServiceDetail key={service.id} service={service} priority={index === 0} />
+        ))}
       </Section>
     </>
   );
@@ -34,9 +32,10 @@ function ServiceDetail({
   return (
     <article
       id={service.id}
-      className="scroll-mt-28 grid items-center gap-8 border-t border-line pt-10 first:border-t-0 first:pt-0 lg:grid-cols-[0.8fr_1.2fr]"
+      className="scroll-mt-28 grid items-start gap-8 border-t border-line py-6 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[0.8fr_1.2fr]"
     >
-      <div>
+      <div className="flex flex-col gap-3">
+        <h2 className="font-serif text-3xl text-navy-900">{service.title}</h2>
         <img
           src={service.image.src}
           alt={service.image.alt}
@@ -44,9 +43,8 @@ function ServiceDetail({
           height={service.image.height}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="mb-4 h-auto w-full rounded-2xl"
+          className="aspect-video w-[180px] rounded-[6px]"
         />
-        <h2 className="font-serif text-3xl text-navy-900">{service.title}</h2>
       </div>
       <div>
         <p className="text-base leading-7 text-muted">{service.detail}</p>
