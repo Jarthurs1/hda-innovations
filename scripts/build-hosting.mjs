@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { access, cp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotateWalkthrough, stampRoutes } from "./stamp-html.mjs";
@@ -119,5 +119,11 @@ if (!walkthroughHtml.includes("/simplesalon/how-it-works/assets/")) {
   throw new Error("The stylist walkthrough was not built at /simplesalon/how-it-works/.");
 }
 const walkthroughMeta = salonRoutes.walkthroughRoute();
-await writeFile(walkthroughIndex, annotateWalkthrough(walkthroughHtml, walkthroughMeta), "utf8");
+const annotatedWalkthrough = annotateWalkthrough(walkthroughHtml, walkthroughMeta);
+await writeFile(walkthroughIndex, annotatedWalkthrough, "utf8");
+for (const route of ["stylist", "customer", "messaging"]) {
+  const routeDir = path.join(dist, "simplesalon", "how-it-works", route);
+  await mkdir(routeDir, { recursive: true });
+  await writeFile(path.join(routeDir, "index.html"), annotatedWalkthrough, "utf8");
+}
 await rm(walkthroughOut, { recursive: true, force: true });
