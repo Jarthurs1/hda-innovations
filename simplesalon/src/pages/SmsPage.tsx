@@ -72,6 +72,16 @@ export function SmsPage() {
           </Link>
           .
         </p>
+        <p className="mt-4 text-sm leading-6 text-muted">
+          Support:{" "}
+          <a
+            href={`mailto:${site.supportEmail}`}
+            className="text-sage underline decoration-sage/30 underline-offset-4"
+          >
+            {site.supportEmail}
+          </a>
+          . No support telephone number is published. Automated HELP replies are not operational.
+        </p>
       </section>
       <section>
         <h2 className="font-serif text-3xl font-medium text-ink">What is proposed, and what exists</h2>

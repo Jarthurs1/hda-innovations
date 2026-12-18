@@ -9,7 +9,8 @@ describe("site configuration", () => {
     expect(site.smsOperational).toBe(false);
     expect(site.carrierApprovalObtained).toBe(false);
     expect(site.participatingSalonsEnrolled).toBe(false);
-    expect(site.supportEmailConfigured).toBe(false);
+    expect(site.supportEmail).toBe("john@hdainnovations.com");
+    expect(site.supportEmailConfigured).toBe(true);
     expect(site.legalEntityPending).toBe(true);
     expect(site.corporateSiteLive).toBe(false);
   });

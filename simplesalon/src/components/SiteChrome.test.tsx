@@ -47,28 +47,38 @@ describe("Simple Salon navigation", () => {
     expect(screen.queryByRole("link", { name: "Support" })).not.toBeInTheDocument();
   });
 
-  it("keeps the support address in the footer without the removed sections", () => {
+  it("uses a single row of corporate and legal links", () => {
     render(
       <MemoryRouter>
         <Footer />
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("link", { name: site.developerName })).toHaveAttribute(
+    expect(screen.getByText(`© ${new Date().getFullYear()} ${site.developerName}`)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
       "href",
-      site.corporateOrigin,
+      `${site.corporateOrigin}/contact`,
     );
-    expect(screen.getByRole("link", { name: site.supportEmail })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "← Back to HDA Innovations" })).toHaveAttribute(
       "href",
-      `mailto:${site.supportEmail}`,
+      `${site.corporateOrigin}/`,
     );
-    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "SMS" })).toHaveAttribute("href", "/sms");
-    expect(screen.getByRole("link", { name: "SMS privacy" })).toHaveAttribute("href", "/sms-privacy");
-    expect(screen.getByRole("link", { name: "SMS terms" })).toHaveAttribute("href", "/sms-terms");
 
-    for (const label of [...removed, "Support"]) {
+    for (const label of [
+      ...removed,
+      "Overview",
+      "SMS",
+      "Support",
+      "SMS program",
+      "SMS consent",
+      "SMS privacy",
+      "SMS terms",
+    ]) {
       expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
     }
+    expect(screen.queryByText(/company formation/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(site.supportEmail)).not.toBeInTheDocument();
   });
 });

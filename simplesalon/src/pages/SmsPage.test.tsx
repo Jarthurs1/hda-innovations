@@ -23,6 +23,16 @@ describe("SMS program pages", () => {
     expect(text).toContain(smsDisclosures.help);
     expect(text).toContain(smsDisclosures.purchase);
     expect(text).toContain(smsDisclosures.sharing);
+    expect(screen.getByRole("link", { name: "consent demonstration" })).toHaveAttribute(
+      "href",
+      "/sms-consent",
+    );
+    expect(screen.getAllByRole("link", { name: "SMS privacy policy" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "SMS terms" }).every((link) => link.getAttribute("href") === "/sms-terms")).toBe(true);
+    expect(screen.getByRole("link", { name: "john@hdainnovations.com" })).toHaveAttribute(
+      "href",
+      "mailto:john@hdainnovations.com",
+    );
 
     for (const message of sampleMessages) {
       expect(text).toContain(message.text);

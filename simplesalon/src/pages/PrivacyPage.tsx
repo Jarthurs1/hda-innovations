@@ -54,8 +54,11 @@ export function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">Contact</h2>
           <p className="mt-3">
-            The planned address is {site.supportEmail}. It cannot receive mail until it is
-            configured. Public location: {locationLabel}.
+            Questions about this website can be sent to{" "}
+            <a href={`mailto:${site.supportEmail}`} className="text-sage underline underline-offset-4">
+              {site.supportEmail}
+            </a>
+            . Public location: {locationLabel}.
           </p>
         </section>
         </div>

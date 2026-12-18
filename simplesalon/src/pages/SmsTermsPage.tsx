@@ -53,9 +53,11 @@ export function SmsTermsPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">Support</h2>
           <p className="mt-3">
-            The planned support address is {site.supportEmail}. It is not active until the mailbox
-            is configured. No support telephone number is published because one has not been
-            assigned. HELP responses are not operational.
+            Support:{" "}
+            <a href={`mailto:${site.supportEmail}`} className="text-sage underline underline-offset-4">
+              {site.supportEmail}
+            </a>
+            . No support telephone number is published. HELP responses are not operational.
           </p>
         </section>
         <section>

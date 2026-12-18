@@ -30,7 +30,7 @@ export const registrationChecks = [
   "The AWS account, toll-free number, and AWS End User Messaging origination identity. None of these are provisioned by this website.",
   "That consent will be collected inside the Simple Salon application, with the language shown, the time, and the source stored. This public demonstration does not do that.",
   "Final message templates, including the stylist or salon name, and a check that each template stays within the appointment-message scope.",
-  "A monitored contact for HELP replies. The planned email is not active yet, and no support phone number has been assigned.",
+  "A monitored contact for HELP replies. Email john@hdainnovations.com. No support phone number has been assigned, and automated HELP replies are not operational.",
   "That the program remains limited to appointment-related messages. Marketing texts would need a separate consent design.",
   "Counsel review of the privacy policy and terms, including the legal entity name after formation.",
   "Public availability of these pages on the production hostname before a registration is submitted.",
