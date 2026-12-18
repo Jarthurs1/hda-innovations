@@ -12,7 +12,7 @@ describe("ProductsPage", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "Products" })).toBeInTheDocument();
-    expect(screen.getByText("Our product")).toBeInTheDocument();
+    expect(screen.getByText("Currently in development")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Simple Salon" })).toBeInTheDocument();
     expect(
       screen.getByText("Scheduling and appointment management designed for independent stylists."),

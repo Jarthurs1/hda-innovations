@@ -9,7 +9,7 @@ import { Header } from "./Header.tsx";
 const removed = ["How it works", "Questions"];
 
 describe("Simple Salon navigation", () => {
-  it("shows Overview and SMS, with SMS active on the program page", () => {
+  it("shows Overview and SMS Policy, with SMS Policy active on the program page", () => {
     render(
       <MemoryRouter initialEntries={["/sms"]}>
         <Header />
@@ -17,7 +17,7 @@ describe("Simple Salon navigation", () => {
     );
 
     const overview = screen.getByRole("link", { name: "Overview" });
-    const sms = screen.getByRole("link", { name: "SMS" });
+    const sms = screen.getByRole("link", { name: "SMS Policy" });
 
     expect(overview).toHaveAttribute("href", "/");
     expect(sms).toHaveAttribute("href", "/sms");
@@ -43,7 +43,7 @@ describe("Simple Salon navigation", () => {
     await user.click(screen.getByRole("button", { name: "Open menu" }));
 
     expect(screen.getByRole("link", { name: "Overview" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "SMS" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "SMS Policy" })).toBeVisible();
     expect(screen.queryByRole("link", { name: "Support" })).not.toBeInTheDocument();
   });
 

@@ -7,7 +7,7 @@ describe("services", () => {
       "Custom Software Development",
       "Artificial Intelligence & Automation",
       "Cloud Solutions",
-      "Technology & Product Consulting",
+      "Business Process Improvement",
     ]);
 
     for (const service of services) {

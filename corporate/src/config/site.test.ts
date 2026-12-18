@@ -28,9 +28,9 @@ describe("site configuration", () => {
 describe("public files", () => {
   it("lists the homepage description in index.html", () => {
     const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
-    expect(html).toContain("HDA Innovations | Software Development, Cloud &amp; AI Solutions");
+    expect(html).toContain("HDA Innovations | Software, AI &amp; Cloud Solutions");
     expect(html).toContain(
-      "HDA Innovations is an Atlanta-based technology company focused on software development, cloud solutions, AI automation and technology consulting.",
+      "HDA Innovations is an independent Atlanta technology consulting and software development business focused on software, cloud solutions, and AI automation.",
     );
     expect(html).toContain('rel="canonical" href="https://hdainnovations.com/"');
     expect(html).toContain('property="og:image" content="https://hdainnovations.com/og.jpg"');

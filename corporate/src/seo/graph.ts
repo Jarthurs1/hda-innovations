@@ -19,26 +19,28 @@ export const serviceFacts = [
     name: "Custom Software Development",
     serviceType: "Software development",
     description:
-      "Applications and tools designed around a specific operation, from the workflow through the interface.",
+      "Software tailored to the way a business operates, from internal tools and customer applications to replacements for fragmented manual processes.",
   },
   {
     id: "ai-automation",
     name: "Artificial Intelligence & Automation",
     serviceType: "AI and automation",
     description:
-      "Practical automation and selective use of AI where it removes repetitive work or speeds a decision.",
+      "Artificial intelligence and automation that simplify repetitive tasks, improve efficiency, and help a business use its information.",
   },
   {
     id: "cloud",
     name: "Cloud Solutions",
     serviceType: "Cloud solutions",
-    description: "Cloud-based systems planned for secure operation, clear ownership, and room to grow.",
+    description:
+      "Cloud-based solutions that balance scalability, security, reliability, and cost while staying straightforward to operate.",
   },
   {
     id: "consulting",
-    name: "Technology & Product Consulting",
-    serviceType: "Technology consulting",
-    description: "A clear technical path: what to build, what to leave out, and how to introduce it.",
+    name: "Business Process Improvement",
+    serviceType: "Business process improvement",
+    description:
+      "Help identifying operational inefficiencies, simplifying workflows, and applying technology where it delivers a meaningful improvement.",
   },
 ] as const;
 
@@ -72,6 +74,7 @@ function organization() {
       "Software development",
       "Cloud solutions",
       "AI and automation",
+      "Business process improvement",
       "Technology consulting",
     ],
   };

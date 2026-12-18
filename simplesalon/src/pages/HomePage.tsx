@@ -31,22 +31,16 @@ export function HomePage() {
 function Hero() {
   return (
     <section className="bg-sand">
-      <Container className="pt-10 pb-2 text-center md:pt-12 md:pb-4">
+      <Container className="pt-8 pb-1 text-center md:pt-9 md:pb-2">
         <div className="mx-auto max-w-3xl">
         <p className="text-xs tracking-[0.16em] text-sage uppercase">Designed for independent stylists</p>
         <h1 className="mt-4 font-serif text-4xl leading-[1.15] font-medium tracking-tight text-ink md:text-5xl">
           Simple scheduling. Less administration.{" "}
           <span className="mt-1 block">More time with your clients.</span>
         </h1>
-        <p className="mt-5 text-base leading-7 text-muted">
-          Simple Salon simplifies the everyday responsibilities of independent stylists by bringing
-          appointment scheduling, client management and appointment communications together in one
-          intuitive mobile application.
-        </p>
         <p className="mt-4 text-base leading-7 text-muted">
-          Designed to automate appointment reminders and confirmations, Simple Salon helps reduce
-          manual follow-ups, minimize administrative work and give stylists more time to focus on
-          their clients.
+          Manage appointments, organize clients and automate reminders in one intuitive,
+          mobile-friendly application designed for independent stylists.
         </p>
         </div>
       </Container>
@@ -57,8 +51,8 @@ function Hero() {
 function Showcase() {
   return (
     <section className="bg-sand" aria-label="Application screens">
-      <Container className="pt-6 pb-12 md:pt-8 md:pb-14">
-        <div className="grid items-start gap-x-8 gap-y-12 lg:grid-cols-3">
+      <Container className="pt-4 pb-9 md:pt-6 md:pb-10">
+        <div className="grid items-start gap-x-8 gap-y-9 lg:grid-cols-3">
           {screenshots.map((screen) => (
             <article key={screen.id} className={`flex flex-col ${screen.order}`}>
               <div className="flex items-end justify-center lg:h-[35rem]">
@@ -70,8 +64,8 @@ function Showcase() {
                   emphasis={screen.emphasis}
                 />
               </div>
-              <h2 className="mt-6 text-center font-serif text-2xl font-medium text-ink">{screen.title}</h2>
-              <p className="mt-3 text-center text-sm leading-6 text-muted">{screen.body}</p>
+              <h2 className="mt-5 text-center font-serif text-2xl font-medium text-ink">{screen.title}</h2>
+              <p className="mt-2 text-center text-sm leading-6 text-muted">{screen.body}</p>
             </article>
           ))}
         </div>
@@ -83,7 +77,7 @@ function Showcase() {
 function Benefits() {
   return (
     <section className="border-t border-line bg-foam">
-      <Container className="py-14 md:py-16">
+      <Container className="py-11 md:py-12">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-4xl font-medium text-ink">
             Less administration. More time for what matters.
@@ -93,14 +87,16 @@ function Benefits() {
             complexity of traditional salon management software.
           </p>
         </div>
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => {
             const Icon = benefitIcons[benefit.icon];
             return (
-              <li key={benefit.title}>
+              <li key={benefit.title} className="mb-4 grid grid-rows-subgrid row-span-3">
                 <Icon size={26} strokeWidth={1.75} aria-hidden="true" className="text-sage" />
-                <h3 className="mt-3 font-serif text-2xl font-medium text-ink">{benefit.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{benefit.body}</p>
+                <h3 className="font-serif text-2xl leading-tight font-medium text-ink lg:whitespace-nowrap">
+                  {benefit.title}
+                </h3>
+                <p className="text-sm leading-6 text-muted">{benefit.body}</p>
               </li>
             );
           })}
@@ -113,7 +109,7 @@ function Benefits() {
 function Demo() {
   return (
     <section id="demo" className="scroll-mt-24 border-t border-line bg-sand">
-      <Container className="py-12 text-center md:py-14">
+      <Container className="py-9 text-center md:py-11">
         <div className="mx-auto max-w-2xl">
         <h2 className="font-serif text-4xl font-medium text-ink">Experience Simple Salon</h2>
         <p className="mt-3 text-base leading-7 text-muted">
@@ -121,7 +117,7 @@ function Demo() {
           sample appointments, create bookings and browse the client directory without creating an
           account.
         </p>
-        <div className="mx-auto mt-6 max-w-md border border-line bg-foam px-5 py-5 text-left">
+        <div className="mx-auto mt-5 max-w-md border border-line bg-foam px-5 py-5 text-left">
           <div className="space-y-4">
             <CopyCredential label="Username" value={demoApp.username} />
             <CopyCredential label="Password" value={demoApp.password} />
@@ -129,6 +125,9 @@ function Demo() {
           <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-5 w-full`}>
             Launch Interactive Demo
           </a>
+          <p className="mt-3 text-center text-xs leading-5 text-clay">
+            The interactive demo uses sample data and is automatically reset every 24 hours.
+          </p>
         </div>
         <p className="mt-4 text-sm leading-6 text-muted">
           The interactive demo contains sample data for demonstration purposes. Please do not enter

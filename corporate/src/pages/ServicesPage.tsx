@@ -49,7 +49,7 @@ function ServiceDetail({
       <div>
         <p className="text-base leading-7 text-muted">{service.detail}</p>
         <h3 className="mt-4 text-sm font-medium tracking-[0.12em] text-navy-900 uppercase">
-          This work can include
+          Capabilities
         </h3>
         <ul className="mt-4 space-y-2">
           {service.includes.map((item) => (

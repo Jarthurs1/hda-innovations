@@ -12,7 +12,11 @@ describe("AboutPage", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: "About" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Technology with purpose." })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /interlocking navy, slate, and silver/i })).toHaveAttribute(
+      "src",
+      "/about-sculpture.webp",
+    );
     expect(
       screen.getByText(/independent technology consulting and software development business/i),
     ).toBeInTheDocument();

@@ -10,7 +10,7 @@ export const site = {
   origin: "https://hdainnovations.com",
   headline: "Building software. Simplifying business.",
   supporting:
-    "Intelligent software, cloud technology and automation designed to solve everyday business challenges.",
+    "Intelligent software, cloud technology and AI-powered automation designed to solve everyday business challenges.",
   product: {
     name: "Simple Salon",
     previewPath: "/simplesalon/",

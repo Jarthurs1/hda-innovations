@@ -26,13 +26,13 @@ export const services: readonly Service[] = [
     id: "custom-software",
     title: "Custom Software Development",
     summary:
-      "Applications and tools designed around a specific operation, from the workflow through the interface.",
+      "Software tailored to the way a business operates, from internal tools and customer applications to replacements for fragmented manual processes.",
     detail:
-      "We design and build software around the way a business actually works. That may be an internal tool, a customer-facing application, or a replacement for a process held together by spreadsheets and inboxes.",
+      "We design and develop software tailored to the way businesses operate, from internal tools and customer-facing applications to modern solutions that replace fragmented manual processes.",
     includes: [
-      "Business applications shaped around a real workflow",
-      "Internal tools that replace scattered manual handoffs",
-      "Interfaces for the people who will use the software",
+      "Custom business applications and workflow solutions",
+      "Internal tools that streamline manual processes",
+      "Intuitive, user-focused application interfaces",
     ],
     icon: Code2,
     image: {
@@ -46,13 +46,13 @@ export const services: readonly Service[] = [
     id: "ai-automation",
     title: "Artificial Intelligence & Automation",
     summary:
-      "Practical automation and selective use of AI where it removes repetitive work or speeds a decision.",
+      "Artificial intelligence and automation that simplify repetitive tasks, improve efficiency, and help a business use its information.",
     detail:
-      "We look for the repetitive work first. Automation and AI are useful when they shorten a task someone already does, and they are left out when a clearer process is the better fix.",
+      "We apply artificial intelligence and automation to simplify repetitive tasks, improve operational efficiency and help businesses make better use of their information.",
     includes: [
-      "Automation for repetitive, well-defined tasks",
-      "Assistive AI where it reduces work rather than adding a demo",
-      "A frank read on where a simpler process is enough",
+      "Intelligent automation of repetitive business tasks",
+      "AI-powered workflow assistance",
+      "Process evaluation and optimization",
     ],
     icon: Workflow,
     image: {
@@ -66,13 +66,13 @@ export const services: readonly Service[] = [
     id: "cloud",
     title: "Cloud Solutions",
     summary:
-      "Cloud-based systems planned for secure operation, clear ownership, and room to grow.",
+      "Cloud-based solutions that balance scalability, security, reliability, and cost while staying straightforward to operate.",
     detail:
-      "We design cloud-based systems that a business can operate without a large platform team. The work covers how an application is hosted, how environments are separated, and how access and routine operation stay understandable.",
+      "We design cloud-based solutions that balance scalability, security, reliability and cost while remaining straightforward to operate and maintain.",
     includes: [
-      "Cloud-based applications and the environments they run in",
-      "Hosting choices matched to the size of the system",
-      "Attention to access, backups, and what is left running",
+      "Cloud application architecture and deployment",
+      "Scalable, cost-effective cloud hosting",
+      "Security, resilience and operational efficiency",
     ],
     icon: Cloud,
     image: {
@@ -84,15 +84,15 @@ export const services: readonly Service[] = [
   },
   {
     id: "consulting",
-    title: "Technology & Product Consulting",
+    title: "Business Process Improvement",
     summary:
-      "A clear technical path: what to build, what to leave out, and how to introduce it.",
+      "Help identifying operational inefficiencies, simplifying workflows, and applying technology where it delivers a meaningful improvement.",
     detail:
-      "We help decide what is worth building before the build absorbs the budget. Consulting can stand alone or sit in front of a development engagement.",
+      "We help businesses identify operational inefficiencies, simplify workflows and apply technology where it delivers meaningful improvements.",
     includes: [
-      "Product and technical direction before a build begins",
-      "Scope a small team can finish",
-      "A second opinion on an approach already in progress",
+      "Business workflow analysis and optimization",
+      "Reduction of manual processes and operational friction",
+      "Technology-enabled process improvements",
     ],
     icon: Compass,
     image: {

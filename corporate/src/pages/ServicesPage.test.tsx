@@ -16,7 +16,7 @@ describe("ServicesPage", () => {
       "Custom Software Development",
       "Artificial Intelligence & Automation",
       "Cloud Solutions",
-      "Technology & Product Consulting",
+      "Business Process Improvement",
     ]);
 
     const images = screen.getAllByRole("img");
@@ -45,6 +45,7 @@ describe("ServicesPage", () => {
       );
     }
     expect(articles[0]).toHaveClass("first:border-t-0");
+    expect(screen.getAllByRole("heading", { level: 3, name: "Capabilities" })).toHaveLength(4);
     expect(articles[0].parentElement).toHaveClass("pt-8");
   });
 });

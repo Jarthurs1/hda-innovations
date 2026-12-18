@@ -8,7 +8,7 @@ import { smsDisclosures } from "./sms.ts";
 
 describe("public routes", () => {
   it("keeps overview and SMS as the only primary navigation", () => {
-    expect(primaryNav.map((item) => item.label)).toEqual(["Overview", "SMS"]);
+    expect(primaryNav.map((item) => item.label)).toEqual(["Overview", "SMS Policy"]);
     expect(primaryNav.map((item) => item.to)).toEqual(["/", "/sms"]);
     expect(primaryNav.some((item) => item.to.includes("#"))).toBe(false);
   });

@@ -47,23 +47,23 @@ export const screenshots = [
 
 export const benefits = [
   {
-    title: "Simplified Scheduling",
-    body: "Replace the traditional paper appointment book with an intuitive digital calendar.",
+    title: "Simple Scheduling",
+    body: "Replace your paper appointment book with an intuitive digital calendar.",
     icon: "calendar",
   },
   {
-    title: "Automated Reminders & Confirmations",
-    body: "Designed to automatically remind clients about upcoming appointments and collect confirmation responses, reducing manual texts and follow-ups.",
+    title: "Automatic Reminders",
+    body: "Reduce manual texts and appointment follow-ups with automated reminders and confirmations.",
     icon: "message",
   },
   {
-    title: "Effortless Client Management",
-    body: "Keep client information organized, searchable and readily available.",
+    title: "Client Management",
+    body: "Keep client information organized, searchable and easily accessible.",
     icon: "users",
   },
   {
-    title: "More Time With Clients",
-    body: "Reduce repetitive administrative tasks and spend more time doing what you do best.",
+    title: "More Time for Clients",
+    body: "Spend less time on administration and more time with clients.",
     icon: "clock",
   },
 ] as const;

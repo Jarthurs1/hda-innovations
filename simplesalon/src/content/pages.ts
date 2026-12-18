@@ -79,5 +79,5 @@ export const sitemapPages = pageList.filter((page) => page.sitemap);
 
 export const primaryNav = [
   { to: "/", label: "Overview", end: true },
-  { to: pages.sms.path, label: "SMS", end: true },
+  { to: pages.sms.path, label: "SMS Policy", end: true },
 ] as const;

@@ -13,7 +13,7 @@ const interests = [
 type Status = "idle" | "sending" | "sent" | "error";
 
 const controlClass =
-  "mt-2 w-full border border-line bg-warm px-3 text-sm text-navy-900 focus:border-steel";
+  "mt-2 w-full border border-line bg-white px-3 text-sm text-navy-900 focus:border-steel";
 const fieldClass = `${controlClass} h-10`;
 
 export function ContactForm() {
@@ -56,7 +56,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative border border-line bg-warm p-5" noValidate>
+    <form onSubmit={onSubmit} className="relative rounded-[5px] border border-line bg-warm p-5" noValidate>
       <h2 className="font-serif text-2xl text-navy-900">Send an inquiry</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <Field label="Name" name="name" required autoComplete="name" />

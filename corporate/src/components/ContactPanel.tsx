@@ -5,7 +5,7 @@ export function ContactPanel() {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
       <div>
-        <h2 className="font-serif text-3xl tracking-tight text-navy-900 md:text-4xl">Let's talk.</h2>
+        <h2 className="font-serif text-[1.65rem] tracking-tight text-navy-900 md:text-[1.98rem]">Let's talk.</h2>
         <p className="mt-4 max-w-sm text-base leading-7 text-muted">
           Tell us what you're trying to simplify, build or improve.
         </p>

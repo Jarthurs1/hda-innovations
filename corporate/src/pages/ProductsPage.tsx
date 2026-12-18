@@ -26,7 +26,7 @@ export function ProductsPage() {
         <article className="grid w-full items-center gap-6 lg:grid-cols-[11fr_9fr]">
           <div>
             <p className="text-xs font-medium tracking-[0.22em] text-steel uppercase">
-              Our product
+              Currently in development
             </p>
             <h2 className="mt-2 font-serif text-3xl tracking-tight text-navy-900">
               {site.product.name}

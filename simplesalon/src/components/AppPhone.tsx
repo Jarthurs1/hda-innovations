@@ -28,7 +28,7 @@ export function AppPhone({ src, alt, width, height, emphasis = false }: AppPhone
               width={width}
               height={height}
               decoding="async"
-              loading="lazy"
+              loading="eager"
               className="h-auto w-full rounded-[1.22rem]"
             />
           </div>

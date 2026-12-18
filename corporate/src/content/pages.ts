@@ -13,9 +13,9 @@ export const pages = {
   home: {
     path: "/",
     label: "Home",
-    title: `${site.brandName} | Software Development, Cloud & AI Solutions`,
+    title: `${site.brandName} | Software, AI & Cloud Solutions`,
     description:
-      "HDA Innovations is an Atlanta-based technology company focused on software development, cloud solutions, AI automation and technology consulting.",
+      "HDA Innovations is an independent Atlanta technology consulting and software development business focused on software, cloud solutions, and AI automation.",
     nav: true,
     sitemap: true,
   },
@@ -24,7 +24,7 @@ export const pages = {
     label: "Services",
     title: `Technology Services | ${site.brandName}`,
     description:
-      "Custom software development, cloud solutions, AI automation, and technology consulting from HDA Innovations in Atlanta.",
+      "Custom software development, cloud solutions, AI automation, and business process improvement from HDA Innovations in Atlanta.",
     nav: true,
     sitemap: true,
   },

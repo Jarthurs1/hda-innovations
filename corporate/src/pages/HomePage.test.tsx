@@ -17,7 +17,7 @@ describe("HomePage", () => {
     expect(screen.queryByText("Atlanta, Georgia")).not.toBeInTheDocument();
     expect(
       screen.getByText(
-        "Intelligent software, cloud technology and automation designed to solve everyday business challenges.",
+        "Intelligent software, cloud technology and AI-powered automation designed to solve everyday business challenges.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View services" })).toHaveAttribute("href", "/services");

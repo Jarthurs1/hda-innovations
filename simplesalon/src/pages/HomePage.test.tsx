@@ -41,6 +41,14 @@ describe("HomePage", () => {
     const username = screen.getByText(demoApp.username);
     expect(username.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText(demoApp.password)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Manage appointments, organize clients and automate reminders in one intuitive, mobile-friendly application designed for independent stylists.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("The interactive demo uses sample data and is automatically reset every 24 hours."),
+    ).toBeInTheDocument();
     expect(container.textContent).toMatch(/do not enter real client information/i);
     expect(container.textContent).toMatch(/text messaging is not currently operational/i);
 
