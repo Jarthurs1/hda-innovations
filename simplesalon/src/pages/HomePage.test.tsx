@@ -34,19 +34,14 @@ describe("HomePage", () => {
       expect(screen.getByRole("heading", { name: benefit.title })).toBeInTheDocument();
     }
 
-    const launch = screen.getAllByRole("link", { name: "Launch Interactive Demo" });
-    expect(launch).toHaveLength(1);
-    expect(launch[0]).toHaveAttribute("href", demoApp.url);
-    expect(launch[0]).toHaveAttribute("target", "_blank");
-    const walkthrough = screen.getByRole("link", { name: "How It Works" });
+    const walkthrough = screen.getByRole("link", { name: "Explore Product Tour" });
     expect(walkthrough).toHaveAttribute("href", howItWorksHref());
     expect(walkthrough).not.toHaveAttribute("target");
     expect(howItWorksHref("/")).toBe("/how-it-works");
     expect(howItWorksHref("/simplesalon/")).toBe("/simplesalon/how-it-works");
-    expect(walkthrough.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const username = screen.getByText(demoApp.username);
-    expect(username.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText(demoApp.password)).toBeInTheDocument();
+    expect(screen.queryByText(demoApp.username)).not.toBeInTheDocument();
+    expect(screen.queryByText(demoApp.password)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Open application" })).not.toBeInTheDocument();
     expect(
       screen.getByText(
         "Manage appointments, organize clients and automate reminders in one intuitive, mobile-friendly application designed for independent stylists.",
@@ -54,9 +49,10 @@ describe("HomePage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "The interactive demo uses sample data and resets nightly. Please do not enter real client information. Simple Salon is currently under development, and text messaging is not yet operational.",
+        "Both experiences use sample data. Please do not enter real client information. Simple Salon is currently under development, and live text messaging is not yet available.",
       ),
     ).toBeInTheDocument();
+    expect(screen.getByText("Discover how Simple Salon works or explore the application yourself.")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/automatically reset every 24 hours/i);
     expect(container.textContent).not.toMatch(/text messaging is not currently operational/i);
 
@@ -85,6 +81,10 @@ describe("HomePage", () => {
       </MemoryRouter>,
     );
 
+    await user.click(screen.getByRole("button", { name: "Launch App Demo" }));
+    expect(screen.getByRole("link", { name: "Open application" })).toHaveAttribute("href", demoApp.url);
+    expect(screen.getByRole("link", { name: "Open application" })).toHaveAttribute("target", "_blank");
+    expect(screen.getByText("The application demo uses sample data and resets nightly.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Copy Username" }));
 
     expect(writeText).toHaveBeenCalledWith(demoApp.username);
@@ -106,6 +106,7 @@ describe("HomePage", () => {
       </MemoryRouter>,
     );
 
+    await user.click(screen.getByRole("button", { name: "Launch App Demo" }));
     await user.click(screen.getByRole("button", { name: "Copy Password" }));
 
     expect(exec).toHaveBeenCalledWith("copy");

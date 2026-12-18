@@ -1,4 +1,5 @@
-import { Calendar, Clock, MessageSquare, Users, type LucideIcon } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Calendar, Clock, Compass, MessageSquare, Smartphone, Users, type LucideIcon } from "lucide-react";
 import { benefits, demoApp, howItWorksHref, screenshots } from "../content/overview.ts";
 import { pages } from "../content/pages.ts";
 import { AppPhone } from "../components/AppPhone.tsx";
@@ -7,10 +8,10 @@ import { CopyCredential } from "../components/CopyCredential.tsx";
 import { Seo } from "../components/Seo.tsx";
 
 const sageButton =
-  "inline-flex items-center justify-center rounded-md bg-sage px-6 py-3.5 text-sm text-foam transition-colors duration-200 hover:bg-sage-deep";
+  "inline-flex h-12 w-full items-center justify-center rounded-lg bg-sage px-6 text-sm text-foam transition-colors duration-200 hover:bg-sage-deep";
 
 const outlineButton =
-  "inline-flex items-center justify-center rounded-md border border-sage bg-transparent px-6 py-3.5 text-sm text-sage transition-colors duration-200 hover:bg-sage hover:text-foam";
+  "inline-flex h-12 w-full items-center justify-center rounded-lg border border-sage bg-transparent px-6 text-sm text-sage transition-colors duration-200 hover:bg-sage hover:text-foam";
 
 const benefitIcons: Record<(typeof benefits)[number]["icon"], LucideIcon> = {
   calendar: Calendar,
@@ -110,35 +111,119 @@ function Benefits() {
 }
 
 function Demo() {
+  const [demoOpen, setDemoOpen] = useState(false);
+
   return (
     <section id="demo" className="scroll-mt-24 border-t border-line bg-sand">
-      <Container className="pt-9 pb-6 text-center md:pt-11 md:pb-8">
-        <div className="mx-auto max-w-2xl">
-        <h2 className="font-serif text-4xl font-medium text-ink">Experience Simple Salon</h2>
-        <p className="mt-3 text-base leading-7 text-muted">
-          See how Simple Salon can simplify your working day. Explore the interactive demo, manage
-          sample appointments, create bookings and browse the client directory without creating an
-          account.
-        </p>
-        <a href={howItWorksHref()} className={`${outlineButton} mx-auto mt-5 w-full max-w-md`}>
-          How It Works
-        </a>
-        <div className="mx-auto mt-3 max-w-md border border-line bg-foam px-5 py-5 text-left">
-          <div className="space-y-4">
-            <CopyCredential label="Username" value={demoApp.username} />
-            <CopyCredential label="Password" value={demoApp.password} />
+      <Container className="pt-9 pb-6 md:pt-11 md:pb-8">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-serif text-4xl font-medium text-ink">Experience Simple Salon</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted">
+            Discover how Simple Salon works or explore the application yourself.
+          </p>
+          <div className="mt-8 grid items-stretch gap-4 text-left md:grid-cols-2">
+            <ExperienceCard
+              icon={Compass}
+              title="Interactive Product Tour"
+              body="Explore the stylist and customer experiences through an interactive walkthrough of scheduling, reminders, confirmations, and payments."
+              highlights={["No login required", "Guided, interactive examples"]}
+              action={
+                <a href={howItWorksHref()} className={sageButton}>
+                  Explore Product Tour
+                </a>
+              }
+            />
+            <ExperienceCard
+              icon={Smartphone}
+              title="Live App Demo"
+              body="Get hands-on with the actual stylist application. Create appointments, manage your calendar, and explore the client directory using sample data."
+              highlights={["Actual application experience", "Demo credentials provided"]}
+              action={
+                <button type="button" className={outlineButton} onClick={() => setDemoOpen(true)}>
+                  Launch App Demo
+                </button>
+              }
+            />
           </div>
-          <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-5 w-full`}>
-            Launch Interactive Demo
-          </a>
+          <p className="mx-auto mt-5 max-w-[650px] text-center text-[13px] leading-5 text-muted">
+            Both experiences use sample data. Please do not enter real client information. Simple
+            Salon is currently under development, and live text messaging is not yet available.
+          </p>
         </div>
-        <p className="mx-auto mt-4 max-w-[650px] text-center text-[13px] leading-5 text-muted">
-          The interactive demo uses sample data and resets nightly. Please do not enter real client
-          information. Simple Salon is currently under development, and text messaging is not yet
-          operational.
-        </p>
-        </div>
+        <DemoAccess open={demoOpen} onClose={() => setDemoOpen(false)} />
       </Container>
     </section>
+  );
+}
+
+function ExperienceCard({
+  icon: Icon,
+  title,
+  body,
+  highlights,
+  action,
+}: {
+  icon: LucideIcon;
+  title: string;
+  body: string;
+  highlights: string[];
+  action: ReactNode;
+}) {
+  return (
+    <article className="flex h-full flex-col rounded-lg border border-line bg-foam px-6 py-6">
+      <Icon size={22} strokeWidth={1.75} aria-hidden="true" className="text-sage" />
+      <h3 className="mt-4 font-serif text-2xl font-medium text-ink">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
+      <ul className="mt-4 space-y-1.5 text-sm text-ink">
+        {highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <div className="mt-auto pt-6">{action}</div>
+    </article>
+  );
+}
+
+function DemoAccess({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const titleId = useId();
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="w-full max-w-md rounded-lg border border-line bg-foam px-6 py-6 text-left"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <h3 id={titleId} className="font-serif text-2xl font-medium text-ink">Live App Demo</h3>
+        <div className="mt-5 space-y-4">
+          <CopyCredential label="Username" value={demoApp.username} />
+          <CopyCredential label="Password" value={demoApp.password} />
+        </div>
+        <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-5`}>
+          Open application
+        </a>
+        <p className="mt-4 text-[13px] leading-5 text-muted">
+          The application demo uses sample data and resets nightly.
+        </p>
+        <button ref={closeRef} type="button" className={`${outlineButton} mt-4`} onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </div>
   );
 }
