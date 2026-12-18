@@ -122,7 +122,7 @@ if (!walkthroughHtml.includes("/simplesalon/how-it-works/assets/")) {
 const walkthroughMeta = salonRoutes.walkthroughRoute();
 const annotatedWalkthrough = annotateWalkthrough(walkthroughHtml, walkthroughMeta);
 await writeFile(walkthroughIndex, annotatedWalkthrough, "utf8");
-for (const route of ["stylist", "customer", "messaging"]) {
+for (const route of ["stylist", "paper-to-digital", "customer", "messaging"]) {
   const routeDir = path.join(dist, "simplesalon", "how-it-works", route);
   await mkdir(routeDir, { recursive: true });
   await writeFile(path.join(routeDir, "index.html"), annotatedWalkthrough, "utf8");

@@ -45,6 +45,16 @@
     "status": "200"
   },
   {
+    "source": "/simplesalon/how-it-works/paper-to-digital",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/paper-to-digital/",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
     "source": "/simplesalon/how-it-works/customer",
     "target": "/simplesalon/how-it-works/index.html",
     "status": "200"

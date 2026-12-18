@@ -54,6 +54,7 @@ describe("public routes", () => {
     for (const path of [
       "/simplesalon/how-it-works/",
       "/simplesalon/how-it-works/stylist",
+      "/simplesalon/how-it-works/paper-to-digital",
       "/simplesalon/how-it-works/customer",
       "/simplesalon/how-it-works/messaging",
     ]) {

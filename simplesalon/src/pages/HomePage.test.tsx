@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { benefits, demoApp, howItWorksHref, screenAsset, screenshots } from "../content/overview.ts";
+import { benefits, demoApp, howItWorksHref, paperToDigitalHref, screenAsset, screenshots } from "../content/overview.ts";
 import { HomePage } from "./HomePage.tsx";
 
 const banned = [/pricing/i, /payment processing/i, /online booking/i, /\$\d/];
@@ -33,6 +33,9 @@ describe("HomePage", () => {
     for (const benefit of benefits) {
       expect(screen.getByRole("heading", { name: benefit.title })).toBeInTheDocument();
     }
+    expect(screen.queryByRole("heading", { name: "More Time for Clients" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Paper to Digital Turn handwritten appointments and customer lists into digital records with AI-assisted photo import." })).toHaveAttribute("href", paperToDigitalHref());
+    expect(paperToDigitalHref("/simplesalon/")).toBe("/simplesalon/how-it-works/paper-to-digital");
 
     const walkthrough = screen.getByRole("link", { name: "Explore Product Tour" });
     expect(walkthrough).toHaveAttribute("href", howItWorksHref());
@@ -53,6 +56,11 @@ describe("HomePage", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByText("Discover how Simple Salon works or explore the application yourself.")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Explore the stylist and customer experiences through an interactive walkthrough of scheduling, paper-to-digital import, reminders, confirmations, and payments.",
+      ),
+    ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/automatically reset every 24 hours/i);
     expect(container.textContent).not.toMatch(/text messaging is not currently operational/i);
 

@@ -3,6 +3,10 @@ export function howItWorksHref(base: string = import.meta.env.BASE_URL) {
   return `${prefix.endsWith("/") ? prefix : `${prefix}/`}how-it-works`;
 }
 
+export function paperToDigitalHref(base: string = import.meta.env.BASE_URL) {
+  return `${howItWorksHref(base)}/paper-to-digital`;
+}
+
 export function screenAsset(file: string, base: string = import.meta.env.BASE_URL) {
   const prefix = String(base ?? "/").replace(/\/$/, "");
   return `${prefix}/${file}`;
@@ -67,8 +71,9 @@ export const benefits = [
     icon: "users",
   },
   {
-    title: "More Time for Clients",
-    body: "Spend less time on administration and more time with clients.",
-    icon: "clock",
+    title: "Paper to Digital",
+    body: "Turn handwritten appointments and customer lists into digital records with AI-assisted photo import.",
+    icon: "scan",
+    href: paperToDigitalHref(),
   },
 ] as const;

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Calendar, Clock, Compass, MessageSquare, Smartphone, Users, type LucideIcon } from "lucide-react";
+import { Calendar, Compass, MessageSquare, ScanLine, Smartphone, Users, type LucideIcon } from "lucide-react";
 import { benefits, demoApp, howItWorksHref, screenshots } from "../content/overview.ts";
 import { pages } from "../content/pages.ts";
 import { AppPhone } from "../components/AppPhone.tsx";
@@ -17,7 +17,7 @@ const benefitIcons: Record<(typeof benefits)[number]["icon"], LucideIcon> = {
   calendar: Calendar,
   message: MessageSquare,
   users: Users,
-  clock: Clock,
+  scan: ScanLine,
 };
 
 export function HomePage() {
@@ -94,13 +94,24 @@ function Benefits() {
         <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => {
             const Icon = benefitIcons[benefit.icon];
-            return (
-              <li key={benefit.title} className="mb-4 grid grid-rows-subgrid row-span-3">
+            const content = (
+              <>
                 <Icon size={26} strokeWidth={1.75} aria-hidden="true" className="text-sage" />
                 <h3 className="font-serif text-2xl leading-tight font-medium text-ink lg:whitespace-nowrap">
                   {benefit.title}
                 </h3>
                 <p className="text-sm leading-6 text-muted">{benefit.body}</p>
+              </>
+            );
+            return (
+              <li key={benefit.title} className="mb-4">
+                {"href" in benefit ? (
+                  <a href={benefit.href} className="grid gap-y-3 text-inherit no-underline">
+                    {content}
+                  </a>
+                ) : (
+                  <div className="grid gap-y-3">{content}</div>
+                )}
               </li>
             );
           })}
@@ -125,7 +136,7 @@ function Demo() {
             <ExperienceCard
               icon={Compass}
               title="Interactive Product Tour"
-              body="Explore the stylist and customer experiences through an interactive walkthrough of scheduling, reminders, confirmations, and payments."
+              body="Explore the stylist and customer experiences through an interactive walkthrough of scheduling, paper-to-digital import, reminders, confirmations, and payments."
               highlights={["No login required", "Guided, interactive examples"]}
               action={
                 <a href={howItWorksHref()} className={sageButton}>
