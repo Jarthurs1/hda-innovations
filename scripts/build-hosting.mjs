@@ -37,7 +37,7 @@ async function exists(file) {
   }
 }
 
-// The product tour navigation is published from the current Salon Demo main branch.
+// The product tour spacing and navigation focus are published from the current Salon Demo main branch.
 async function walkthroughSource() {
   const sibling = path.resolve(root, "..", "Salon Demo");
   if (await exists(path.join(sibling, "package.json"))) {
