@@ -109,7 +109,7 @@ function Benefits() {
 function Demo() {
   return (
     <section id="demo" className="scroll-mt-24 border-t border-line bg-sand">
-      <Container className="py-9 text-center md:py-11">
+      <Container className="pt-9 pb-6 text-center md:pt-11 md:pb-8">
         <div className="mx-auto max-w-2xl">
         <h2 className="font-serif text-4xl font-medium text-ink">Experience Simple Salon</h2>
         <p className="mt-3 text-base leading-7 text-muted">
@@ -125,16 +125,11 @@ function Demo() {
           <a href={demoApp.url} target="_blank" rel="noreferrer" className={`${sageButton} mt-5 w-full`}>
             Launch Interactive Demo
           </a>
-          <p className="mt-3 text-center text-xs leading-5 text-clay">
-            The interactive demo uses sample data and is automatically reset every 24 hours.
-          </p>
         </div>
-        <p className="mt-4 text-sm leading-6 text-muted">
-          The interactive demo contains sample data for demonstration purposes. Please do not enter
-          real client information.
-        </p>
-        <p className="mt-2 text-sm leading-6 text-muted">
-          Simple Salon is under development. Text messaging is not currently operational.
+        <p className="mx-auto mt-4 max-w-[650px] text-center text-[13px] leading-5 text-muted">
+          The interactive demo uses sample data and resets nightly. Please do not enter real client
+          information. Simple Salon is currently under development, and text messaging is not yet
+          operational.
         </p>
         </div>
       </Container>

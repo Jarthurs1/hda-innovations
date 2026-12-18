@@ -47,10 +47,12 @@ describe("HomePage", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("The interactive demo uses sample data and is automatically reset every 24 hours."),
+      screen.getByText(
+        "The interactive demo uses sample data and resets nightly. Please do not enter real client information. Simple Salon is currently under development, and text messaging is not yet operational.",
+      ),
     ).toBeInTheDocument();
-    expect(container.textContent).toMatch(/do not enter real client information/i);
-    expect(container.textContent).toMatch(/text messaging is not currently operational/i);
+    expect(container.textContent).not.toMatch(/automatically reset every 24 hours/i);
+    expect(container.textContent).not.toMatch(/text messaging is not currently operational/i);
 
     const text = container.textContent ?? "";
     for (const pattern of banned) {

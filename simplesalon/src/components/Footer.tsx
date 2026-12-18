@@ -10,7 +10,7 @@ const linkClass = "transition-colors duration-200 hover:text-foam";
 export function Footer() {
   return (
     <footer className="bg-sage-deep text-sage-soft">
-      <Container className="flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between md:h-[100px] md:py-0">
+      <Container className="flex flex-col gap-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between lg:h-14 lg:py-0">
         <p>© {copyrightYear} {site.developerName}</p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
