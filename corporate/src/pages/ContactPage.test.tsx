@@ -16,17 +16,23 @@ describe("ContactPage", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/tell us what you are trying to simplify/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Let's talk." })).toBeInTheDocument();
+    expect(screen.getByText(/tell us what you're trying to simplify, build or improve/i)).toBeInTheDocument();
+    expect(screen.getByText(/we'd love to hear about your project/i)).toBeInTheDocument();
     expect(screen.queryByText("Location")).not.toBeInTheDocument();
     expect(screen.queryByText("Areas of expertise")).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "john@hdainnovations.com" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "john@hdainnovations.com" })).toHaveAttribute(
+      "href",
+      "mailto:john@hdainnovations.com",
+    );
     expect(screen.getByLabelText(/name/i)).toBeRequired();
     expect(screen.getByLabelText(/email/i)).toBeRequired();
     expect(screen.getByLabelText(/company/i)).not.toBeRequired();
     expect(screen.getByLabelText(/area of interest/i)).toBeRequired();
     expect(screen.getByLabelText(/message/i)).toBeRequired();
     const form = screen.getByRole("button", { name: "Send Inquiry" }).closest("form");
-    expect(form).toHaveClass("border", "border-line", "bg-white", "p-6");
+    expect(form).toHaveClass("border", "border-line", "bg-white", "md:p-6");
+    expect(form?.querySelector("div")?.className).toContain("md:grid-cols-2");
     expect(form).not.toHaveClass("bg-paper");
     expect(form?.closest("section")).toHaveClass("bg-paper", "flex-1");
     expect(screen.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy");

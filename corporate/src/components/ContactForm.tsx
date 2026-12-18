@@ -55,27 +55,29 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative border border-line bg-white p-6 md:p-8" noValidate>
+    <form onSubmit={onSubmit} className="relative border border-line bg-white p-5 md:p-6" noValidate>
       <h2 className="font-serif text-2xl text-navy-900">Send an inquiry</h2>
-      <Field label="Name" name="name" required autoComplete="name" />
-      <Field label="Email" name="email" type="email" required autoComplete="email" />
-      <Field label="Company" name="company" autoComplete="organization" />
-      <label className="mt-5 block text-sm text-navy-900">
-        Area of interest
-        <select name="interest" required defaultValue="" className={fieldClass}>
-          <option value="" disabled>
-            Select one
-          </option>
-          {interests.map((interest) => (
-            <option key={interest} value={interest}>
-              {interest}
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <Field label="Name" name="name" required autoComplete="name" />
+        <Field label="Email" name="email" type="email" required autoComplete="email" />
+        <Field label="Company (optional)" name="company" autoComplete="organization" />
+        <label className="block text-sm text-navy-900">
+          Area of interest
+          <select name="interest" required defaultValue="" className={fieldClass}>
+            <option value="" disabled>
+              Select one
             </option>
-          ))}
-        </select>
-      </label>
-      <label className="mt-5 block text-sm text-navy-900">
+            {interests.map((interest) => (
+              <option key={interest} value={interest}>
+                {interest}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label className="mt-4 block text-sm text-navy-900">
         Message
-        <textarea name="message" required rows={6} className={fieldClass} />
+        <textarea name="message" required rows={4} className={`${fieldClass} resize-y`} />
       </label>
       <div className="absolute -left-[9999px]" aria-hidden="true">
         <label>
@@ -86,14 +88,14 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 disabled:opacity-60"
+        className="mt-5 inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : "Send Inquiry"}
       </button>
-      <p className="mt-4 text-sm leading-6 text-muted" role="status" aria-live="polite">
+      <p className="mt-3 text-sm leading-6 text-muted" role="status" aria-live="polite">
         {status === "sent" ? "Your inquiry has been sent. We will reply by email." : error}
       </p>
-      <p className="mt-4 text-sm leading-6 text-muted">
+      <p className="mt-3 text-sm leading-6 text-muted">
         <Link to={pages.privacy.path} className="underline decoration-navy-900/30 underline-offset-4">
           Privacy policy
         </Link>
@@ -112,7 +114,7 @@ type FieldProps = {
 
 function Field({ label, name, type = "text", required = false, autoComplete }: FieldProps) {
   return (
-    <label className="mt-5 block text-sm text-navy-900">
+    <label className="block text-sm text-navy-900">
       {label}
       {required ? <span className="sr-only"> required</span> : null}
       <input

@@ -13,7 +13,7 @@ export function ContactPage() {
         path={pages.contact.path}
       />
       <PageHeader title="Contact" />
-      <Section>
+      <Section containerClassName="py-8 md:py-10">
         <ContactPanel />
       </Section>
     </>
