@@ -6,8 +6,8 @@ export function SmsConsentPage() {
   return (
     <SmsShell
       seoTitle={pages.smsConsent.title}
-      heading="Consent demonstration"
-      lede="This page shows the optional consent control the product is designed to present. It is not a live opt-in."
+      heading="SMS Consent"
+      lede="This page shows the planned client consent step for appointment text messages."
       path={pages.smsConsent.path}
       description={pages.smsConsent.description}
     >

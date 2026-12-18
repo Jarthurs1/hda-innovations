@@ -1,39 +1,34 @@
 import { Link } from "react-router-dom";
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
-import { registrationChecks, smsDisclosures } from "../content/sms.ts";
-import { ConfirmList } from "../components/ConfirmList.tsx";
-import { DraftNotice } from "../components/DraftNotice.tsx";
+import { smsDisclosures } from "../content/sms.ts";
 import { SmsShell } from "../components/SmsShell.tsx";
+
+const linkClass = "text-sage underline underline-offset-4";
 
 export function SmsTermsPage() {
   return (
     <SmsShell
       seoTitle={pages.smsTerms.title}
-      heading="SMS terms"
-      lede="Working draft terms for appointment-related text messages. Last updated December 16, 2026."
+      heading="SMS Terms & Conditions"
+      lede="Terms for the planned Simple Salon appointment messaging program. Last updated December 18, 2026."
       path={pages.smsTerms.path}
       description={pages.smsTerms.description}
     >
-      <div className="max-w-3xl space-y-8 text-sm leading-7 text-muted">
-        <DraftNotice>
-          These terms describe a program that is not yet operational. Confirm them before a
-          registration is submitted. They are not evidence that messages can be sent today.
-        </DraftNotice>
+      <div className="max-w-3xl space-y-6 text-sm leading-7 text-muted">
         <section>
-          <h2 className="font-serif text-2xl text-ink">Program</h2>
+          <h2 className="font-serif text-2xl text-ink">Program description</h2>
           <p className="mt-3">
-            {site.summary} Messages are intended to come from the participating stylist or salon,
-            identified in the message, using Simple Salon. The intended categories are appointment
-            reminders, appointment confirmations, and rescheduling notices.
+            Simple Salon is designed to help independent stylists manage appointments and
+            communicate with their clients. The planned program sends appointment reminders,
+            confirmations, and rescheduling notices to clients who agree to receive them.
           </p>
         </section>
         <section>
-          <h2 className="font-serif text-2xl text-ink">Not marketing</h2>
+          <h2 className="font-serif text-2xl text-ink">Appointment-related messaging only</h2>
           <p className="mt-3">
-            This program is intended for appointment-related notices only. Promotional or marketing
-            texts are outside this consent. Adding them later would require a separate consent
-            design and a new review of the registration.
+            The program is limited to appointment-related communications. It does not include
+            promotional or marketing messages.
           </p>
         </section>
         <section>
@@ -46,33 +41,30 @@ export function SmsTermsPage() {
             <li>{smsDisclosures.purchase}</li>
           </ul>
           <p className="mt-3">
-            Agreeing to messages is optional. A client can use a stylist’s services without opting
-            in. STOP and HELP are the intended keywords. Neither keyword is being processed today.
+            Consent is optional. A client can receive salon services without agreeing to text
+            messages. STOP and HELP are the intended keywords. Until that handling is implemented
+            and verified, these replies are not processed.
           </p>
         </section>
         <section>
-          <h2 className="font-serif text-2xl text-ink">Support</h2>
+          <h2 className="font-serif text-2xl text-ink">Customer support</h2>
           <p className="mt-3">
-            Support:{" "}
-            <a href={`mailto:${site.supportEmail}`} className="text-sage underline underline-offset-4">
+            Customer support:{" "}
+            <a href={`mailto:${site.supportEmail}`} className={linkClass}>
               {site.supportEmail}
             </a>
-            . No support telephone number is published. HELP responses are not operational.
+            .
           </p>
         </section>
         <section>
           <h2 className="font-serif text-2xl text-ink">Privacy</h2>
           <p className="mt-3">
             {smsDisclosures.sharing} The{" "}
-            <Link to={pages.smsPrivacy.path} className="text-sage underline underline-offset-4">
-              SMS privacy policy
+            <Link to={pages.smsPrivacy.path} className={linkClass}>
+              SMS Privacy Policy
             </Link>{" "}
-            explains this in more detail.
+            explains how mobile numbers and consent records are intended to be used.
           </p>
-        </section>
-        <section>
-          <h2 className="font-serif text-2xl text-ink">Confirm before registration</h2>
-          <ConfirmList items={registrationChecks} />
         </section>
       </div>
     </SmsShell>

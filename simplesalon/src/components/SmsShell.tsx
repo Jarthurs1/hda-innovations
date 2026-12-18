@@ -18,7 +18,7 @@ export function SmsShell({ seoTitle, heading, lede, path, description, children 
     <>
       <Seo title={seoTitle} description={description} path={path} />
       <header className="border-b border-line bg-foam">
-        <Container className="py-14 md:py-16">
+        <Container className="py-11 md:py-[3.2rem]">
           <p className="text-xs tracking-[0.16em] text-sage uppercase">Appointment messaging</p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium tracking-tight text-ink md:text-5xl">
             {heading}
@@ -26,7 +26,7 @@ export function SmsShell({ seoTitle, heading, lede, path, description, children 
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{lede}</p>
         </Container>
       </header>
-      <Container className="space-y-10 py-14">
+      <Container className="space-y-8 py-11">
         <SmsNav />
         <ProgramStatus />
         {children}

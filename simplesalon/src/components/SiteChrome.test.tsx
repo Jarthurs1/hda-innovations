@@ -56,8 +56,14 @@ describe("Simple Salon navigation", () => {
 
     expect(screen.getByText(`© ${new Date().getFullYear()} ${site.developerName}`)).toBeInTheDocument();
     expect(screen.getByRole("contentinfo").firstElementChild).toHaveClass("lg:h-14", "py-3", "lg:py-0");
-    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
-    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
+    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute(
+      "href",
+      `${site.corporateOrigin}/privacy`,
+    );
+    expect(screen.getByRole("link", { name: "Terms" })).toHaveAttribute(
+      "href",
+      `${site.corporateOrigin}/terms`,
+    );
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
       "href",
       `${site.corporateOrigin}/contact`,

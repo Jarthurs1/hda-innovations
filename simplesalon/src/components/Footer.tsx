@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
 import { site } from "../config/site.ts";
-import { pages } from "../content/pages.ts";
 import { Container } from "./Container.tsx";
 
 const copyrightYear = new Date().getFullYear();
@@ -15,14 +13,14 @@ export function Footer() {
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li>
-              <Link to={pages.privacy.path} className={linkClass}>
+              <a href={`${site.corporateOrigin}/privacy`} className={linkClass}>
                 Privacy
-              </Link>
+              </a>
             </li>
             <li>
-              <Link to={pages.terms.path} className={linkClass}>
+              <a href={`${site.corporateOrigin}/terms`} className={linkClass}>
                 Terms
-              </Link>
+              </a>
             </li>
             <li>
               <a href={`${site.corporateOrigin}/contact`} className={linkClass}>

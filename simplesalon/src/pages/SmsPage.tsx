@@ -1,133 +1,78 @@
 import { Link } from "react-router-dom";
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
-import { registrationChecks, smsDisclosures } from "../content/sms.ts";
-import { ConfirmList } from "../components/ConfirmList.tsx";
+import { smsDisclosures } from "../content/sms.ts";
 import { MessageSamples } from "../components/MessageSamples.tsx";
 import { SmsShell } from "../components/SmsShell.tsx";
+
+const linkClass = "text-sage underline decoration-sage/30 underline-offset-4";
 
 export function SmsPage() {
   return (
     <SmsShell
       seoTitle={pages.sms.title}
-      heading="Appointment reminder program"
-      lede={site.summary}
+      heading="Appointment Messaging"
+      lede="Simple Salon is designed to help independent stylists manage appointments and communicate with their clients through appointment reminders, confirmations and scheduling updates."
       path={pages.sms.path}
       description={pages.sms.description}
     >
-      <section className="max-w-3xl space-y-4 text-sm leading-7 text-muted">
-        <h2 className="font-serif text-3xl font-medium text-ink">What the program is for</h2>
+      <section className="max-w-3xl space-y-3 text-sm leading-7 text-muted">
+        <h2 className="font-serif text-2xl font-medium text-ink">Program purpose</h2>
         <p>
-          The planned program lets a participating independent stylist send appointment-related
-          messages to clients who have consented. The intended messages are reminders before a
-          visit, confirmations of a scheduled time, and notices when an appointment is rescheduled.
-        </p>
-        <p>
-          Each message is intended to name the participating salon or stylist, so the recipient can
-          see who the appointment is with. Simple Salon is the software platform. {site.developerName}{" "}
-          develops Simple Salon. {site.developerName} is not presented as the salon.
+          The planned messaging program is limited to appointment-related communications. It is
+          intended to send reminders before a visit, confirmations of a scheduled time, and notices
+          when an appointment is rescheduled. It does not include promotional or marketing messages.
         </p>
         <p>
-          This page describes that design for a future AWS End User Messaging toll-free registration.
-          It is not a claim that messages are being sent.
+          Messages are intended to identify Simple Salon and the participating salon, so the
+          recipient can see who the appointment is with. Salon and stylist names are set in the
+          application for each participating business.
         </p>
-      </section>
-      <section>
-        <h2 className="font-serif text-3xl font-medium text-ink">Illustrative messages</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          These examples are not being sent. Final wording should be confirmed before a registration
-          is submitted.
-        </p>
-        <div className="mt-6">
-          <MessageSamples />
-        </div>
       </section>
       <section className="max-w-3xl">
-        <h2 className="font-serif text-3xl font-medium text-ink">Consent, help, and opt-out</h2>
-        <ul className="mt-4 space-y-2 text-sm leading-6 text-ink">
-          <li>{smsDisclosures.frequency}</li>
-          <li>{smsDisclosures.rates}</li>
-          <li>{smsDisclosures.stop}</li>
-          <li>{smsDisclosures.help}</li>
-          <li>{smsDisclosures.purchase}</li>
-        </ul>
-        <p className="mt-4 text-sm leading-6 text-muted">
+        <h2 className="font-serif text-2xl font-medium text-ink">Example messages</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          These messages are illustrative examples. Northside Studio and Jordan are sample names
+          used only to show how a message would read.
+        </p>
+        <MessageSamples />
+      </section>
+      <section className="max-w-3xl space-y-3 text-sm leading-7 text-muted">
+        <h2 className="font-serif text-2xl font-medium text-ink">Consent and opt-out</h2>
+        <p>
+          Appointment messages are intended only for clients who agree to receive them.{" "}
+          {smsDisclosures.purchase} {smsDisclosures.frequency}{" "}
+          {smsDisclosures.rates} {smsDisclosures.stop} {smsDisclosures.help}
+        </p>
+        <p>
+          A STOP reply is intended to unsubscribe the client from appointment text messages from
+          this messaging program. HELP is intended to return support contact information.
+        </p>
+        <p>
           The{" "}
-          <Link to={pages.smsConsent.path} className="text-sage underline decoration-sage/30 underline-offset-4">
+          <Link to={pages.smsConsent.path} className={linkClass}>
             consent demonstration
           </Link>{" "}
-          shows the optional checkbox and the language around it. Checking that box on this website
-          does not opt anyone in. A production consent record would have to be created inside the
-          Simple Salon application, which is still under development.
-        </p>
-        <p className="mt-4 text-sm leading-6 text-muted">{smsDisclosures.sharing}</p>
-        <p className="mt-4 text-sm leading-6 text-muted">
-          Read the{" "}
-          <Link to={pages.smsPrivacy.path} className="text-sage underline decoration-sage/30 underline-offset-4">
-            SMS privacy policy
+          shows the planned optional checkbox. It does not create a subscription. See the{" "}
+          <Link to={pages.smsPrivacy.path} className={linkClass}>
+            SMS Privacy Policy
           </Link>{" "}
           and the{" "}
-          <Link to={pages.smsTerms.path} className="text-sage underline decoration-sage/30 underline-offset-4">
-            SMS terms
+          <Link to={pages.smsTerms.path} className={linkClass}>
+            SMS Terms & Conditions
           </Link>
           .
         </p>
-        <p className="mt-4 text-sm leading-6 text-muted">
-          Support:{" "}
-          <a
-            href={`mailto:${site.supportEmail}`}
-            className="text-sage underline decoration-sage/30 underline-offset-4"
-          >
+      </section>
+      <section className="max-w-3xl space-y-3 text-sm leading-7 text-muted">
+        <h2 className="font-serif text-2xl font-medium text-ink">Customer support</h2>
+        <p>
+          For assistance with appointment messages, contact{" "}
+          <a href={`mailto:${site.supportEmail}`} className={linkClass}>
             {site.supportEmail}
           </a>
-          . No support telephone number is published. Automated HELP replies are not operational.
+          .
         </p>
-      </section>
-      <section>
-        <h2 className="font-serif text-3xl font-medium text-ink">What is proposed, and what exists</h2>
-        <div className="mt-6 overflow-x-auto border border-line">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="bg-foam text-ink">
-              <tr>
-                <th className="px-4 py-3 font-medium">Area</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody className="text-muted">
-              <tr className="border-t border-line">
-                <td className="px-4 py-3">Scheduling application</td>
-                <td className="px-4 py-3">Under development. This website does not provide it.</td>
-              </tr>
-              <tr className="border-t border-line">
-                <td className="px-4 py-3">SMS sending</td>
-                <td className="px-4 py-3">Not implemented. Not operational.</td>
-              </tr>
-              <tr className="border-t border-line">
-                <td className="px-4 py-3">Carrier registration</td>
-                <td className="px-4 py-3">Not submitted. Approval has not been obtained.</td>
-              </tr>
-              <tr className="border-t border-line">
-                <td className="px-4 py-3">Consent capture</td>
-                <td className="px-4 py-3">
-                  The production application has no operational consent process connected to this
-                  website. The consent page is a demonstration of proposed language.
-                </td>
-              </tr>
-              <tr className="border-t border-line">
-                <td className="px-4 py-3">STOP and HELP handling</td>
-                <td className="px-4 py-3">Intended keywords. Automated handling is not operational.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section>
-        <h2 className="font-serif text-3xl font-medium text-ink">Confirm before registration</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
-          Do not submit a toll-free registration from these pages until the items below are
-          confirmed. Several describe operational requirements this website does not meet.
-        </p>
-        <ConfirmList items={registrationChecks} />
       </section>
     </SmsShell>
   );

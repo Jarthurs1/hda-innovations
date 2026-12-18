@@ -48,8 +48,8 @@ describe("sms disclosures", () => {
     expect(smsDisclosures.stop).toBe("Reply STOP to opt out.");
     expect(smsDisclosures.help).toBe("Reply HELP for assistance.");
     expect(smsDisclosures.purchase).toBe("Consent is not a condition of purchase.");
-    expect(smsDisclosures.sharing).toContain(
-      "not shared with third parties or affiliates for their own marketing or promotional purposes",
+    expect(smsDisclosures.sharing).toBe(
+      "Mobile opt-in information and SMS consent will not be sold, rented or shared with third parties or affiliates for their own marketing or promotional purposes.",
     );
   });
 });

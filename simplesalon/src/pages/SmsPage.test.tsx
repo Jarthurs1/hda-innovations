@@ -4,9 +4,10 @@ import { describe, expect, it } from "vitest";
 import { sampleMessages, smsDisclosures } from "../content/sms.ts";
 import { SmsPage } from "./SmsPage.tsx";
 import { SmsPrivacyPage } from "./SmsPrivacyPage.tsx";
+import { SmsTermsPage } from "./SmsTermsPage.tsx";
 
 describe("SMS program pages", () => {
-  it("describes a program that is not operational", () => {
+  it("describes appointment messaging that is not yet available", () => {
     render(
       <MemoryRouter>
         <SmsPage />
@@ -14,21 +15,34 @@ describe("SMS program pages", () => {
     );
 
     const text = document.body.textContent ?? "";
-    expect(text).toContain("Text messaging is not currently operational.");
-    expect(text).toContain("Carrier approval has not been obtained.");
+    expect(screen.getByRole("heading", { name: "Appointment Messaging" })).toBeInTheDocument();
     expect(text).toContain(
-      "Simple Salon is a software platform designed to help participating independent stylists manage appointments and send appointment-related communications to consenting clients.",
+      "Simple Salon is designed to help independent stylists manage appointments and communicate with their clients through appointment reminders, confirmations and scheduling updates.",
     );
+    expect(text).toContain("SMS functionality is currently under development and is not yet available.");
+    expect(text).toContain("These messages are illustrative examples.");
+    expect(text).not.toContain("Carrier approval has not been obtained.");
+    expect(text).not.toContain("Confirm before registration");
+    expect(text).not.toContain("What is proposed, and what exists");
+    expect(text).not.toMatch(/AWS/i);
     expect(text).toContain(smsDisclosures.stop);
     expect(text).toContain(smsDisclosures.help);
     expect(text).toContain(smsDisclosures.purchase);
-    expect(text).toContain(smsDisclosures.sharing);
     expect(screen.getByRole("link", { name: "consent demonstration" })).toHaveAttribute(
       "href",
       "/sms-consent",
     );
-    expect(screen.getAllByRole("link", { name: "SMS privacy policy" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "SMS terms" }).every((link) => link.getAttribute("href") === "/sms-terms")).toBe(true);
+    expect(
+      screen.getAllByRole("link", { name: "SMS Privacy Policy" }).every((link) => link.getAttribute("href") === "/sms-privacy"),
+    ).toBe(true);
+    expect(
+      screen
+        .getAllByRole("link", { name: "SMS Terms & Conditions" })
+        .every((link) => link.getAttribute("href") === "/sms-terms"),
+    ).toBe(true);
+    expect(screen.getByRole("navigation", { name: "SMS program" })).toHaveTextContent("SMS Program");
+    expect(screen.queryByRole("link", { name: "Privacy" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Terms" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "john@hdainnovations.com" })).toHaveAttribute(
       "href",
       "mailto:john@hdainnovations.com",
@@ -46,7 +60,32 @@ describe("SMS program pages", () => {
       </MemoryRouter>,
     );
 
-    expect(document.body.textContent).toContain(smsDisclosures.sharing);
-    expect(screen.getByText(/does not collect mobile numbers/i)).toBeInTheDocument();
+    const text = document.body.textContent ?? "";
+    expect(text).toContain(smsDisclosures.sharing);
+    expect(text).toContain("This website does not collect mobile numbers.");
+    expect(text).toContain("SMS functionality is currently under development and is not yet available.");
+    expect(text).not.toContain("Confirm before registration");
+    expect(text).not.toMatch(/counsel/i);
+  });
+
+  it("publishes the SMS terms without a registration checklist", () => {
+    render(
+      <MemoryRouter>
+        <SmsTermsPage />
+      </MemoryRouter>,
+    );
+
+    const text = document.body.textContent ?? "";
+    expect(text).toContain("Last updated December 18, 2026.");
+    expect(text).toContain(smsDisclosures.frequency);
+    expect(text).toContain(smsDisclosures.rates);
+    expect(text).toContain(smsDisclosures.stop);
+    expect(text).toContain(smsDisclosures.help);
+    expect(text).toContain(smsDisclosures.purchase);
+    expect(text).toContain("Until that handling is implemented and verified");
+    expect(
+      screen.getAllByRole("link", { name: "SMS Privacy Policy" }).every((link) => link.getAttribute("href") === "/sms-privacy"),
+    ).toBe(true);
+    expect(text).not.toContain("Confirm before registration");
   });
 });

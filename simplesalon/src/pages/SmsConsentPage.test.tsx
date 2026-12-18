@@ -2,14 +2,14 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { sampleStylist } from "../config/site.ts";
-import { smsDisclosures } from "../content/sms.ts";
+import { consentLanguage, smsDisclosures } from "../content/sms.ts";
 import { SmsConsentPage } from "./SmsConsentPage.tsx";
 
 describe("SmsConsentPage", () => {
-  it("shows an optional unchecked checkbox and does not transmit anything", async () => {
+  it("shows a read-only consent demonstration and does not transmit anything", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response());
+    const storageSpy = vi.spyOn(Storage.prototype, "setItem");
 
     render(
       <MemoryRouter>
@@ -17,33 +17,43 @@ describe("SmsConsentPage", () => {
       </MemoryRouter>,
     );
 
-    const checkbox = screen.getByRole("checkbox", { name: /appointment-related text messages/i });
+    const checkbox = screen.getByRole("checkbox", { name: consentLanguage });
     expect(checkbox).not.toBeChecked();
     expect(checkbox).not.toBeRequired();
-    expect(screen.getByText(/demonstration only/i)).toBeInTheDocument();
-    expect(screen.getByText(sampleStylist.disclaimer)).toBeInTheDocument();
+    expect(
+      screen.getByText("Demonstration only. No personal information is collected and no text messages are sent."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Jordan Lee")).toBeInTheDocument();
+    expect(screen.getByText("Northside Studio")).toBeInTheDocument();
+    expect(screen.getByText("Taylor Morgan")).toBeInTheDocument();
+    expect(screen.getByText("(404) 555-0142")).toBeInTheDocument();
     expect(document.querySelector("input[type='tel']")).toBeNull();
+    expect(document.querySelector("input[type='text']")).toBeNull();
     expect(document.querySelector("input[type='email']")).toBeNull();
     expect(document.querySelector("textarea")).toBeNull();
 
     const text = document.body.textContent ?? "";
     expect(text).toContain(smsDisclosures.frequency);
     expect(text).toContain(smsDisclosures.rates);
-    expect(text).toContain(smsDisclosures.stop);
-    expect(text).toContain(smsDisclosures.help);
+    expect(text).toContain("Reply STOP to opt out or HELP for assistance.");
     expect(text).toContain(smsDisclosures.purchase);
-    expect(screen.getByRole("link", { name: "SMS Privacy Policy" })).toHaveAttribute(
-      "href",
-      "/sms-privacy",
-    );
-    expect(screen.getByRole("link", { name: "SMS Terms" })).toHaveAttribute("href", "/sms-terms");
+    expect(
+      screen.getAllByRole("link", { name: "SMS Privacy Policy" }).every((link) => link.getAttribute("href") === "/sms-privacy"),
+    ).toBe(true);
+    expect(
+      screen
+        .getAllByRole("link", { name: "SMS Terms & Conditions" })
+        .every((link) => link.getAttribute("href") === "/sms-terms"),
+    ).toBe(true);
 
     await user.click(checkbox);
     expect(checkbox).toBeChecked();
-    await user.click(screen.getByRole("button", { name: "Review this demonstration" }));
+    await user.click(screen.getByRole("button", { name: "Continue" }));
 
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(screen.getByRole("status")).toHaveTextContent(/does not collect or transmit/i);
+    expect(storageSpy).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent(/no personal information is collected/i);
     fetchSpy.mockRestore();
+    storageSpy.mockRestore();
   });
 });

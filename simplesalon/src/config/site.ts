@@ -39,6 +39,4 @@ export function canonicalUrl(path: string): string {
 export const sampleStylist = {
   stylistName: "Jordan Lee",
   businessName: "Northside Studio",
-  disclaimer:
-    "Jordan Lee and Northside Studio are fictional examples. They show how a participating stylist would be named. They are not customers, and no salon is enrolled.",
 } as const;

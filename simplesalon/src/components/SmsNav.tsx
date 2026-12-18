@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { pages } from "../content/pages.ts";
 
-const links = [pages.sms, pages.smsConsent, pages.smsPrivacy, pages.smsTerms, pages.privacy, pages.terms];
+const links = [pages.sms, pages.smsConsent, pages.smsPrivacy, pages.smsTerms];
 
 export function SmsNav() {
   return (

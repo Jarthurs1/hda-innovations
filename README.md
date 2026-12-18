@@ -74,12 +74,10 @@ These routes are the public pages for a future AWS End User Messaging toll-free 
 - `/sms-consent`
 - `/sms-privacy`
 - `/sms-terms`
-- `/privacy`
-- `/terms`
 
-They describe a planned appointment-message program. They do not send messages, store consent, or claim carrier approval. The consent control is a demonstration: the checkbox starts unchecked, the form has no personal-data fields, and submitting it does not leave the browser.
+They describe a planned appointment-message program. They do not send messages, store consent, or claim carrier approval. The consent control is a demonstration: the checkbox starts unchecked, the sample client details are read-only, and continuing does not leave the browser.
 
-Before a registration is submitted, confirm every item in the “Confirm before registration” section on `/sms`. That list includes the legal entity, a business address suitable for the carrier application, the toll-free number, production consent storage, final message templates, and a monitored HELP contact.
+Outstanding registration requirements are recorded in `docs/sms-registration-readiness.md`. That file is not published with the website. Do not submit a registration until those items are confirmed.
 
 ## Amplify deployment
 
@@ -95,4 +93,4 @@ When the domains are ready:
 2. Create `hello@hdainnovations.com` and only then set the email flags in the site configuration.
 3. Update `domainLive` and the related flags after the hostname resolves.
 4. Give Simple Salon its own Amplify app at `simplesalon.hdainnovations.com` when that hostname should leave `/simplesalon/`.
-5. Submit SMS registration only after the confirmation list is done and these pages are public on the production hostname.
+5. Submit SMS registration only after the items in `docs/sms-registration-readiness.md` are confirmed and the SMS pages are public on the production hostname.

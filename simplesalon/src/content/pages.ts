@@ -19,37 +19,37 @@ export const pages = {
   },
   sms: {
     path: "/sms",
-    label: "SMS program",
-    title: "SMS program | Simple Salon",
+    label: "SMS Program",
+    title: "Appointment Messaging | Simple Salon",
     description:
-      "Planned Simple Salon appointment reminder program for a future toll-free SMS registration. Messaging is not operational and carrier approval has not been obtained.",
+      "Simple Salon appointment messaging is under development. Planned messages are limited to appointment reminders, confirmations, and scheduling updates.",
     nav: true,
     sitemap: true,
   },
   smsConsent: {
     path: "/sms-consent",
-    label: "SMS consent",
-    title: "SMS consent demonstration | Simple Salon",
+    label: "SMS Consent",
+    title: "SMS Consent | Simple Salon",
     description:
-      "Demonstration of the optional, unchecked SMS consent language planned for Simple Salon. The demonstration does not collect or transmit personal information.",
+      "Demonstration of the optional, unchecked SMS consent language planned for Simple Salon. The demonstration does not collect personal information or send text messages.",
     nav: false,
     sitemap: true,
   },
   smsPrivacy: {
     path: "/sms-privacy",
-    label: "SMS privacy",
-    title: "SMS privacy policy | Simple Salon",
+    label: "SMS Privacy Policy",
+    title: "SMS Privacy Policy | Simple Salon",
     description:
-      "Working draft SMS privacy policy for the planned Simple Salon appointment messaging program. Mobile opt-in information is not shared for third-party marketing.",
+      "SMS privacy policy for the planned Simple Salon appointment messaging program. Mobile opt-in information and SMS consent are not sold or shared for third-party marketing.",
     nav: false,
     sitemap: true,
   },
   smsTerms: {
     path: "/sms-terms",
-    label: "SMS terms",
-    title: "SMS terms | Simple Salon",
+    label: "SMS Terms & Conditions",
+    title: "SMS Terms & Conditions | Simple Salon",
     description:
-      "Working draft terms for the planned Simple Salon appointment text-message program, including STOP, HELP, and message frequency.",
+      "Terms for the planned Simple Salon appointment text-message program, including message frequency, STOP, HELP, and optional consent.",
     nav: false,
     sitemap: true,
   },
@@ -58,7 +58,7 @@ export const pages = {
     label: "Privacy",
     title: "Privacy policy | Simple Salon",
     description:
-      "Working draft privacy policy for the Simple Salon product website and the planned appointment messaging program.",
+      "The Simple Salon website uses the HDA Innovations privacy policy. Appointment messaging has a separate SMS privacy policy.",
     nav: false,
     sitemap: true,
   },
@@ -67,7 +67,7 @@ export const pages = {
     label: "Terms",
     title: "Terms of use | Simple Salon",
     description:
-      "Working draft terms for the Simple Salon product website. The scheduling application is under development.",
+      "The Simple Salon website uses the HDA Innovations terms. Appointment messaging has separate SMS terms and conditions.",
     nav: false,
     sitemap: true,
   },
