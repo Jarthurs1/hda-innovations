@@ -64,6 +64,28 @@ function outputPath(indexHtml, routePath) {
   return path.join(root, relative, "index.html");
 }
 
+export function annotateWalkthrough(html, meta) {
+  if (!html.includes("<title>") || !html.includes('type="module"')) {
+    throw new Error("Walkthrough HTML is missing its title or module script.");
+  }
+
+  const json = JSON.stringify(meta.jsonLd).replaceAll("<", "\\u003c");
+  const tags = [
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    `<meta name="robots" content="${escapeHtml(meta.robots)}" />`,
+    `<link rel="canonical" href="${escapeHtml(meta.canonical)}" />`,
+    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(meta.siteName)}" />`,
+    `<meta property="og:image" content="${escapeHtml(meta.image)}" />`,
+    `<script type="application/ld+json" id="structured-data">${json}</script>`,
+  ].join("\n    ");
+  const titled = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  return titled.replace("</head>", `    ${tags}\n  </head>`);
+}
+
 export async function stampRoutes(indexHtml, routes) {
   const html = await readFile(indexHtml, "utf8");
   for (const route of routes) {

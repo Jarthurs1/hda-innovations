@@ -1,14 +1,14 @@
 import { spawn } from "node:child_process";
-import { cp, readFile, rm } from "node:fs/promises";
+import { access, cp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { stampRoutes } from "./stamp-html.mjs";
+import { annotateWalkthrough, stampRoutes } from "./stamp-html.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-function run(cwd, env) {
+function run(command, args, cwd, env) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ["--run", "build"], {
+    const child = spawn(command, args, {
       cwd,
       env,
       stdio: "inherit",
@@ -19,13 +19,51 @@ function run(cwd, env) {
         resolve();
         return;
       }
-      reject(new Error(`build in ${cwd} exited with ${code}`));
+      reject(new Error(`${command} ${args.join(" ")} in ${cwd} exited with ${code}`));
     });
   });
 }
 
-await run(path.join(root, "corporate"), process.env);
-await run(path.join(root, "simplesalon"), {
+function buildSite(cwd, env, extraArgs = []) {
+  return run(process.execPath, ["--run", "build", ...extraArgs], cwd, env);
+}
+
+async function exists(file) {
+  try {
+    await access(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function walkthroughSource() {
+  const sibling = path.resolve(root, "..", "Salon Demo");
+  if (await exists(path.join(sibling, "package.json"))) {
+    return sibling;
+  }
+
+  const dest = path.join(root, ".walkthrough-src");
+  await rm(dest, { recursive: true, force: true });
+  await run(
+    "git",
+    ["clone", "--depth", "1", "https://github.com/Jarthurs1/Salon-Demo.git", dest],
+    root,
+    process.env,
+  );
+  return dest;
+}
+
+async function installWalkthrough(cwd) {
+  if (await exists(path.join(cwd, "node_modules"))) {
+    return;
+  }
+  const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+  await run(npm, ["ci"], cwd, process.env);
+}
+
+await buildSite(path.join(root, "corporate"), process.env);
+await buildSite(path.join(root, "simplesalon"), {
   ...process.env,
   VITE_BASE_PATH: "/simplesalon/",
 });
@@ -57,3 +95,29 @@ const salonRoutes = await import(
 
 await stampRoutes(path.join(dist, "index.html"), corporateRoutes.staticRoutes());
 await stampRoutes(path.join(dist, "simplesalon", "index.html"), salonRoutes.staticRoutes());
+
+const walkthroughDir = await walkthroughSource();
+const walkthroughOut = path.join(root, ".walkthrough-dist");
+await installWalkthrough(walkthroughDir);
+await rm(walkthroughOut, { recursive: true, force: true });
+await buildSite(
+  walkthroughDir,
+  {
+    ...process.env,
+    VITE_BASE_PATH: "/simplesalon/how-it-works/",
+    VITE_OVERVIEW_PATH: "/simplesalon/",
+  },
+  ["--", "--outDir", walkthroughOut, "--emptyOutDir"],
+);
+await cp(walkthroughOut, path.join(dist, "simplesalon", "how-it-works"), {
+  recursive: true,
+});
+
+const walkthroughIndex = path.join(dist, "simplesalon", "how-it-works", "index.html");
+const walkthroughHtml = await readFile(walkthroughIndex, "utf8");
+if (!walkthroughHtml.includes("/simplesalon/how-it-works/assets/")) {
+  throw new Error("The stylist walkthrough was not built at /simplesalon/how-it-works/.");
+}
+const walkthroughMeta = salonRoutes.walkthroughRoute();
+await writeFile(walkthroughIndex, annotateWalkthrough(walkthroughHtml, walkthroughMeta), "utf8");
+await rm(walkthroughOut, { recursive: true, force: true });

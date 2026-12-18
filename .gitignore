@@ -6,6 +6,8 @@ npm-debug.log*
 # Dependencies and build output
 node_modules
 dist
+.walkthrough-dist
+.walkthrough-src
 infra/mail/dist
 dist-ssr
 *.local

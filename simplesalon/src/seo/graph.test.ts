@@ -2,9 +2,12 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { pageGraph, staticRoutes, type StaticDocument } from "./graph.ts";
+import { pageGraph, staticRoutes, walkthroughRoute, type StaticDocument } from "./graph.ts";
 
-const { applyDocument } = createRequire(import.meta.url)("../../../scripts/stamp-html.mjs") as {
+const { annotateWalkthrough, applyDocument } = createRequire(import.meta.url)(
+  "../../../scripts/stamp-html.mjs",
+) as {
+  annotateWalkthrough: (html: string, meta: StaticDocument) => string;
   applyDocument: (html: string, meta: StaticDocument) => string;
 };
 
@@ -62,5 +65,19 @@ describe("static html", () => {
     expect(next).toContain('href="https://hdainnovations.com/simplesalon/sms"');
     expect(next).toContain('src="/simplesalon/assets/index-abc.js"');
     expect(next).not.toContain("simplesalon.hdainnovations.com");
+  });
+
+  it("keeps the walkthrough document separate from the marketing shell", () => {
+    expect(staticRoutes().some((route) => route.path === "/how-it-works")).toBe(false);
+    const route = walkthroughRoute();
+    const html = `<!doctype html><html><head><title>Salon Demo</title><link rel="preconnect" href="https://fonts.googleapis.com" /><script type="module" src="/simplesalon/how-it-works/assets/index-abc.js"></script></head><body></body></html>`;
+    const next = annotateWalkthrough(html, route);
+
+    expect(route.canonical).toBe("https://hdainnovations.com/simplesalon/how-it-works");
+    expect(next).toContain("<title>How It Works | Simple Salon</title>");
+    expect(next).toContain('href="https://hdainnovations.com/simplesalon/how-it-works"');
+    expect(next).toContain('src="/simplesalon/how-it-works/assets/index-abc.js"');
+    expect(next).toContain('rel="preconnect"');
+    expect(next).not.toContain("amplifyapp.com");
   });
 });

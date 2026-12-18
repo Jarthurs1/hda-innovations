@@ -25,6 +25,46 @@
     "status": "301"
   },
   {
+    "source": "/simplesalon/how-it-works",
+    "target": "/simplesalon/how-it-works/",
+    "status": "301"
+  },
+  {
+    "source": "/simplesalon/how-it-works/",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/stylist",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/stylist/",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/customer",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/customer/",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/messaging",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/simplesalon/how-it-works/messaging/",
+    "target": "/simplesalon/how-it-works/index.html",
+    "status": "200"
+  },
+  {
     "source": "/services/",
     "target": "/services",
     "status": "301"

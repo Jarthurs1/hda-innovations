@@ -1,3 +1,8 @@
+export function howItWorksHref(base: string = import.meta.env.BASE_URL) {
+  const prefix = String(base ?? "/");
+  return `${prefix.endsWith("/") ? prefix : `${prefix}/`}how-it-works`;
+}
+
 export function screenAsset(file: string, base: string = import.meta.env.BASE_URL) {
   const prefix = String(base ?? "/").replace(/\/$/, "");
   return `${prefix}/${file}`;

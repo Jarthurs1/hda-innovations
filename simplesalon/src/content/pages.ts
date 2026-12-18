@@ -17,6 +17,15 @@ export const pages = {
     nav: true,
     sitemap: true,
   },
+  howItWorks: {
+    path: "/how-it-works",
+    label: "How It Works",
+    title: "How It Works | Simple Salon",
+    description:
+      "Walk through the Simple Salon stylist calendar with fictional appointments and clients. The walkthrough stays in your browser and does not send messages.",
+    nav: false,
+    sitemap: true,
+  },
   sms: {
     path: "/sms",
     label: "SMS Program",

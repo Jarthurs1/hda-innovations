@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { benefits, demoApp, screenAsset, screenshots } from "../content/overview.ts";
+import { benefits, demoApp, howItWorksHref, screenAsset, screenshots } from "../content/overview.ts";
 import { HomePage } from "./HomePage.tsx";
 
 const banned = [/pricing/i, /payment processing/i, /online booking/i, /\$\d/];
@@ -38,6 +38,12 @@ describe("HomePage", () => {
     expect(launch).toHaveLength(1);
     expect(launch[0]).toHaveAttribute("href", demoApp.url);
     expect(launch[0]).toHaveAttribute("target", "_blank");
+    const walkthrough = screen.getByRole("link", { name: "How It Works" });
+    expect(walkthrough).toHaveAttribute("href", howItWorksHref());
+    expect(walkthrough).not.toHaveAttribute("target");
+    expect(howItWorksHref("/")).toBe("/how-it-works");
+    expect(howItWorksHref("/simplesalon/")).toBe("/simplesalon/how-it-works");
+    expect(walkthrough.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const username = screen.getByText(demoApp.username);
     expect(username.compareDocumentPosition(launch[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText(demoApp.password)).toBeInTheDocument();

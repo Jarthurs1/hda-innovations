@@ -16,6 +16,7 @@ describe("public routes", () => {
   it("includes the SMS registration pages", () => {
     expect(sitemapPages.map((page) => page.path)).toEqual([
       "/",
+      "/how-it-works",
       "/sms",
       "/sms-consent",
       "/sms-privacy",
@@ -38,6 +39,29 @@ describe("public routes", () => {
     expect(sitemap).not.toContain("simplesalon.hdainnovations.com");
     expect(sitemap).not.toContain("amplifyapp.com");
     expect(sitemap).not.toContain("#");
+  });
+
+  it("serves the walkthrough routes without rewriting its assets", () => {
+    const rules = JSON.parse(
+      readFileSync(resolve(process.cwd(), "amplify-redirects.json"), "utf8"),
+    ) as { source: string; target: string; status: string }[];
+    const source = (path: string) => rules.find((rule) => rule.source === path);
+
+    expect(source("/simplesalon/how-it-works")).toMatchObject({
+      target: "/simplesalon/how-it-works/",
+      status: "301",
+    });
+    for (const path of [
+      "/simplesalon/how-it-works/",
+      "/simplesalon/how-it-works/stylist",
+      "/simplesalon/how-it-works/customer",
+      "/simplesalon/how-it-works/messaging",
+    ]) {
+      expect(source(path)?.target).toBe("/simplesalon/how-it-works/index.html");
+      expect(source(path)?.status).toBe("200");
+    }
+    expect(rules.some((rule) => rule.source.includes("how-it-works/assets"))).toBe(false);
+    expect(rules.some((rule) => rule.source === "/simplesalon/how-it-works/<*>")).toBe(false);
   });
 });
 

@@ -1,5 +1,5 @@
 import { Calendar, Clock, MessageSquare, Users, type LucideIcon } from "lucide-react";
-import { benefits, demoApp, screenshots } from "../content/overview.ts";
+import { benefits, demoApp, howItWorksHref, screenshots } from "../content/overview.ts";
 import { pages } from "../content/pages.ts";
 import { AppPhone } from "../components/AppPhone.tsx";
 import { Container } from "../components/Container.tsx";
@@ -8,6 +8,9 @@ import { Seo } from "../components/Seo.tsx";
 
 const sageButton =
   "inline-flex items-center justify-center rounded-md bg-sage px-6 py-3.5 text-sm text-foam transition-colors duration-200 hover:bg-sage-deep";
+
+const outlineButton =
+  "inline-flex items-center justify-center rounded-md border border-sage bg-transparent px-6 py-3.5 text-sm text-sage transition-colors duration-200 hover:bg-sage hover:text-foam";
 
 const benefitIcons: Record<(typeof benefits)[number]["icon"], LucideIcon> = {
   calendar: Calendar,
@@ -117,7 +120,10 @@ function Demo() {
           sample appointments, create bookings and browse the client directory without creating an
           account.
         </p>
-        <div className="mx-auto mt-5 max-w-md border border-line bg-foam px-5 py-5 text-left">
+        <a href={howItWorksHref()} className={`${outlineButton} mx-auto mt-5 w-full max-w-md`}>
+          How It Works
+        </a>
+        <div className="mx-auto mt-3 max-w-md border border-line bg-foam px-5 py-5 text-left">
           <div className="space-y-4">
             <CopyCredential label="Username" value={demoApp.username} />
             <CopyCredential label="Password" value={demoApp.password} />

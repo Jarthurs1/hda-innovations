@@ -102,8 +102,8 @@ export type StaticDocument = {
   noscript: string;
 };
 
-export function staticRoutes(): StaticDocument[] {
-  return pageList.map((page) => ({
+function toDocument(page: PageMeta): StaticDocument {
+  return {
     path: page.path,
     title: page.title,
     description: page.description,
@@ -115,5 +115,19 @@ export function staticRoutes(): StaticDocument[] {
     themeColor: "#3f5344",
     jsonLd: pageGraph(page.path),
     noscript: `${page.title}. ${page.description}`,
-  }));
+  };
+}
+
+const separateApplications = new Set(["/how-it-works"]);
+
+export function staticRoutes(): StaticDocument[] {
+  return pageList.filter((page) => !separateApplications.has(page.path)).map(toDocument);
+}
+
+export function walkthroughRoute(): StaticDocument {
+  const page = pageList.find((entry) => entry.path === "/how-it-works");
+  if (!page) {
+    throw new Error("Missing How It Works metadata");
+  }
+  return toDocument(page);
 }
