@@ -19,9 +19,10 @@ export function SmsTermsPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">Program description</h2>
           <p className="mt-3">
-            Simple Salon helps independent stylists manage appointments and communicate with their
-            clients. The program sends appointment reminders, confirmations, and rescheduling
-            notices to clients who agree to receive them.
+            Simple Salon is a product of {site.developerName} and is operated by {site.legalEntityName}.
+            It helps independent stylists manage appointments and communicate with their clients.
+            The program sends appointment reminders, confirmations, and rescheduling notices to
+            clients who agree to receive them.
           </p>
         </section>
         <section>

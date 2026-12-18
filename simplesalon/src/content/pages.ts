@@ -58,7 +58,7 @@ export const pages = {
     label: "Privacy",
     title: "Privacy policy | Simple Salon",
     description:
-      "The Simple Salon website uses the HDA Innovations privacy policy. Appointment messaging has a separate SMS privacy policy.",
+      "The Simple Salon website uses the HDA Innovations LLC privacy policy. Appointment messaging has a separate SMS privacy policy.",
     nav: false,
     sitemap: true,
   },
@@ -67,7 +67,7 @@ export const pages = {
     label: "Terms",
     title: "Terms of use | Simple Salon",
     description:
-      "The Simple Salon website uses the HDA Innovations terms. Appointment messaging has separate SMS terms and conditions.",
+      "The Simple Salon website uses the HDA Innovations LLC terms. Appointment messaging has separate SMS terms and conditions.",
     nav: false,
     sitemap: true,
   },

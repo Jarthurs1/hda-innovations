@@ -22,7 +22,7 @@ export function PrivacyPage() {
               href={`${site.corporateOrigin}/privacy`}
               className="text-sage underline underline-offset-4"
             >
-              HDA Innovations privacy policy
+              HDA Innovations LLC privacy policy
             </a>
             .
           </p>

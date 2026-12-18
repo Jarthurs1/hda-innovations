@@ -54,7 +54,7 @@ describe("Simple Salon navigation", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(`© ${new Date().getFullYear()} ${site.developerName}`)).toBeInTheDocument();
+    expect(screen.getByText(`© ${new Date().getFullYear()} ${site.legalEntityName}`)).toBeInTheDocument();
     expect(screen.getByRole("contentinfo").firstElementChild).toHaveClass("lg:h-14", "py-3", "lg:py-0");
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute(
       "href",

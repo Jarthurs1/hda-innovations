@@ -1,5 +1,6 @@
 export const site = {
   brandName: "HDA Innovations",
+  legalEntityName: "HDA Innovations LLC",
   city: "Atlanta",
   region: "Georgia",
   regionCode: "GA",

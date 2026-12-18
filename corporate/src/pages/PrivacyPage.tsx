@@ -15,14 +15,14 @@ export function PrivacyPage() {
       />
       <PageHeader
         title="Privacy policy"
-        lede={`How the ${site.brandName} website handles information. Last updated December 16, 2026.`}
+        lede={`How the ${site.brandName} website handles information. Last updated December 18, 2026.`}
       />
       <Section>
         <div className="max-w-3xl space-y-10 text-sm leading-7 text-muted">
           <PolicyBlock title="Who this covers">
             <p>
-              This policy describes the public website of {site.brandName}, an independent
-              technology consulting and software development business in {locationLabel}.
+              This policy describes the public website of {site.brandName}. The website is operated
+              by {site.legalEntityName}, a Georgia limited liability company, in {locationLabel}.
             </p>
           </PolicyBlock>
           <PolicyBlock title="Information this website collects">

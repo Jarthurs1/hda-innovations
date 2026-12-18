@@ -1,14 +1,14 @@
 /**
  * Public product-site configuration.
- * Keep the legal entity configurable until formation is complete.
+ * The public brand is HDA Innovations. The registered entity is HDA Innovations LLC.
  * Set supportEmailConfigured only after the mailbox receives mail.
- * Do not add a street address.
+ * Do not add a street address or an EIN.
  */
 export const site = {
   productName: "Simple Salon",
   developerName: "HDA Innovations",
-  legalEntityName: "HDA Innovations",
-  legalEntityPending: true,
+  legalEntityName: "HDA Innovations LLC",
+  legalEntityPending: false,
   city: "Atlanta",
   region: "Georgia",
   regionCode: "GA",

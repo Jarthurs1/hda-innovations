@@ -56,6 +56,7 @@ function organization() {
     "@type": "Organization",
     "@id": organizationId,
     name: site.brandName,
+    legalName: site.legalEntityName,
     url: site.origin,
     email: site.email,
     description: pages.home.description,

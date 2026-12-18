@@ -11,14 +11,14 @@ export function TermsPage() {
       <Seo title={pages.terms.title} description={pages.terms.description} path={pages.terms.path} />
       <PageHeader
         title="Terms of use"
-        lede={`Terms for visitors to the ${site.brandName} website. Last updated December 16, 2026.`}
+        lede={`Terms for visitors to the ${site.brandName} website. Last updated December 18, 2026.`}
       />
       <Section>
         <div className="max-w-3xl space-y-10 text-sm leading-7 text-muted">
           <TermsBlock title="About these terms">
             <p>
-              These terms cover use of the public {site.brandName} website. {site.brandName} is an
-              independent technology consulting and software development business in {locationLabel}.
+              These terms cover use of the public {site.brandName} website. They are offered by{" "}
+              {site.legalEntityName}, a Georgia limited liability company, in {locationLabel}.
             </p>
           </TermsBlock>
           <TermsBlock title="Using this website">
@@ -46,7 +46,7 @@ export function TermsPage() {
           </TermsBlock>
           <TermsBlock title="Intellectual property">
             <p>
-              The site design, writing, and brand mark belong to {site.brandName} unless a page
+              The site design, writing, and brand mark belong to {site.legalEntityName} unless a page
               says otherwise. You may not copy them for your own commercial site.
             </p>
           </TermsBlock>
@@ -58,7 +58,7 @@ export function TermsPage() {
           </TermsBlock>
           <TermsBlock title="Liability">
             <p>
-              To the extent the law allows, {site.brandName} is not liable for damages arising only
+              To the extent the law allows, {site.legalEntityName} is not liable for damages arising only
               from use of this informational website.
             </p>
           </TermsBlock>

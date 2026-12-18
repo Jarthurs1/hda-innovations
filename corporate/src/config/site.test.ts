@@ -7,6 +7,8 @@ import { site } from "./site.ts";
 describe("site configuration", () => {
   it("publishes the company name without a street address field", () => {
     expect(site.brandName).toBe("HDA Innovations");
+    expect(site.legalEntityName).toBe("HDA Innovations LLC");
+    expect(JSON.stringify(site)).not.toMatch(/\b\d{2}-\d{7}\b/);
   });
 
   it("publishes a city and state without a street address", () => {

@@ -49,8 +49,8 @@ Do not invent values for these items.
 
 ### Business identity
 
-- A registered legal name that exactly matches the business registration number. The site configuration still treats the legal entity as pending (`legalEntityPending`).
-- Company identification number, identification-number type, and issuing country, unless the registration is a sole proprietorship. No EIN or other registration number is recorded here.
+- The registered legal name is HDA Innovations LLC, a Georgia limited liability company. `legalEntityPending` is false. The public brand remains HDA Innovations, and the product name remains Simple Salon. The company name entered on a toll-free registration must match this legal name exactly.
+- Company identification number, identification-number type, and issuing country. The EIN is not recorded in this repository and must not be published on the website.
 - Business type.
 - A corporate headquarters street address, city, state, postal code, and country for the registration form. Do not publish a residential address on the website unless that publication has been explicitly approved.
 - A support telephone number in the format AWS requires for the registration contact (`+` and digits only). The public site currently offers email support only.
@@ -132,7 +132,7 @@ AWS toll-free rejection reasons that apply to this proof of concept:
 - Invalid Multi Numbers: one toll-free number can be associated with only one business. A registration that covers multiple companies must be split into one number per company, or it must explain the connection between those businesses.
 - Invalid Business Connection: the contact information and the company or application must have a clear connection. AWS states that SMS messages cannot be sent on behalf of a third party without that connection.
 
-This proof of concept is a single product, Simple Salon, from one business, HDA Innovations. It is not a live multi-salon sending platform, and no independent stylists are enrolled. Register one toll-free number for that one business and one appointment-message use case. Do not register the same number as a shared number for Northside Studio and other salons. Northside Studio and Jordan Lee are fictional sample names on the website only.
+This proof of concept is a single product, Simple Salon, from one registered business, HDA Innovations LLC. It is not a live multi-salon sending platform, and no independent stylists are enrolled. Register one toll-free number for that one business and one appointment-message use case. Do not register the same number as a shared number for Northside Studio and other salons. Northside Studio and Jordan Lee are fictional sample names on the website only.
 
 A later product that sends for many independent stylists would be a different registration model. Each additional business would need its own toll-free number, or the registration would need a documented connection that carriers accept. That model is outside this single-user proof of concept.
 
@@ -140,17 +140,17 @@ The AWS page on ISV and multi-brand registration applies to RCS agents, not to t
 
 ### Registration decision
 
-Do not submit a toll-free registration until the legal identity, address, identification number, support phone, consent workflow, live message templates, and STOP/HELP handling are confirmed. The website update is preparation only.
+Do not submit a toll-free registration until the EIN, business address, support phone, consent workflow, live message templates, and STOP/HELP handling are confirmed. The legal name is HDA Innovations LLC. The website update is preparation only.
 
 Preserved checks from the previous public registration list:
 
-- Registered legal name, formation status, and a business address suitable for the carrier application.
+- Registered legal name is HDA Innovations LLC. A business address suitable for the carrier application is still required and is not published here.
 - AWS account, toll-free number, and origination identity.
 - Consent collected in the application, with language, time, and source stored.
 - Final message templates, including the stylist or salon name.
 - A monitored HELP contact.
 - The program remains limited to appointment-related messages. Marketing texts would need a separate consent design.
-- Review of the privacy policy and terms against the legal entity name that will be registered.
+- The public privacy policy and terms name HDA Innovations LLC. Confirm that name against the registration record before submission.
 - Public availability of the SMS pages on the production hostname.
 - Expected message volume, while the public line continues to say that message frequency varies.
 - Delivery processors described as processors, not marketing recipients.

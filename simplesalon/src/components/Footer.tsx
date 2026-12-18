@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="bg-sage-deep text-sage-soft">
       <Container className="flex flex-col gap-3 py-3 text-sm sm:flex-row sm:items-center sm:justify-between lg:h-14 lg:py-0">
-        <p>© {copyrightYear} {site.developerName}</p>
+        <p>© {copyrightYear} {site.legalEntityName}</p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li>

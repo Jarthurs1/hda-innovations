@@ -62,6 +62,7 @@ describe("SMS program pages", () => {
 
     const text = document.body.textContent ?? "";
     expect(text).toContain(smsDisclosures.sharing);
+    expect(text).toContain("The messaging program is operated by HDA Innovations LLC.");
     expect(text).toContain("This website does not collect mobile numbers.");
     expect(text).toContain("Mobile telephone numbers, SMS opt-in information, and consent records");
     expect(text).not.toContain("fixed retention period");
@@ -78,6 +79,7 @@ describe("SMS program pages", () => {
     );
 
     const text = document.body.textContent ?? "";
+    expect(text).toContain("operated by HDA Innovations LLC");
     expect(text).toContain("Last updated December 18, 2026.");
     expect(text).toContain(smsDisclosures.frequency);
     expect(text).toContain(smsDisclosures.rates);

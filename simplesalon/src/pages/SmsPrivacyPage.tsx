@@ -19,9 +19,10 @@ export function SmsPrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">This website</h2>
           <p className="mt-3">
-            This website does not collect mobile numbers. The consent demonstration shows sample
-            information and does not save or transmit it. Standard hosting logs, if kept by the
-            website host, are not an opt-in list.
+            Simple Salon is a product of {site.developerName}. The messaging program is operated by{" "}
+            {site.legalEntityName}. This website does not collect mobile numbers. The consent
+            demonstration shows sample information and does not save or transmit it. Standard
+            hosting logs, if kept by the website host, are not an opt-in list.
           </p>
         </section>
         <section>

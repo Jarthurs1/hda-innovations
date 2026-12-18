@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="shrink-0 border-t border-white/10 bg-navy-950 text-mist">
       <Container className="flex flex-col gap-3 py-4 text-xs sm:flex-row sm:items-center sm:justify-between lg:h-14 lg:py-0">
         <p>
-          © {copyrightYear} {site.brandName}
+          © {copyrightYear} {site.legalEntityName}
         </p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li>{locationLabel}</li>

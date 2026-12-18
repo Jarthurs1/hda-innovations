@@ -16,6 +16,7 @@ function organization() {
     "@type": "Organization",
     "@id": organizationId,
     name: site.developerName,
+    legalName: site.legalEntityName,
     url: site.corporateOrigin,
     email: "john@hdainnovations.com",
     logo: {

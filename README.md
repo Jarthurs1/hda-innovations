@@ -1,6 +1,6 @@
 # HDA Innovations websites
 
-Two independently deployable static websites for HDA Innovations, an independent software and technology company being established in Atlanta, Georgia.
+Two independently deployable static websites for HDA Innovations LLC, a Georgia limited liability company. The public brand is HDA Innovations. Simple Salon is the product name.
 
 | Site | Folder | Future hostname | Local production preview |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Public details live in one file per site:
 
 Change these only when the underlying fact is true:
 
-- `legalEntityName` and `legalEntityPending` after company formation. Do not invent an LLC name.
+- `legalEntityName` is HDA Innovations LLC. `legalEntityPending` is false. Do not publish an EIN or a street address.
 - `emailConfigured` or `supportEmailConfigured` after the mailbox receives mail. Until then the address is text, not a mailto link.
 - `domainLive`, `product.siteLive`, and `corporateSiteLive` after the hostname actually serves the site. Until then planned hostnames are text, so the pages do not link to domains that are not live.
 - `smsOperational`, `carrierApprovalObtained`, and `participatingSalonsEnrolled` on the product site. They are false. Turning them on changes public claims and should wait until those claims are true.

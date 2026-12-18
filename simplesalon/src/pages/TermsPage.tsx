@@ -22,7 +22,7 @@ export function TermsPage() {
               href={`${site.corporateOrigin}/terms`}
               className="text-sage underline underline-offset-4"
             >
-              HDA Innovations terms
+              HDA Innovations LLC terms
             </a>
             .
           </p>

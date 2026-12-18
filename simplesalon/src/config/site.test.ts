@@ -11,7 +11,10 @@ describe("site configuration", () => {
     expect(site.participatingSalonsEnrolled).toBe(false);
     expect(site.supportEmail).toBe("john@hdainnovations.com");
     expect(site.supportEmailConfigured).toBe(true);
-    expect(site.legalEntityPending).toBe(true);
+    expect(site.developerName).toBe("HDA Innovations");
+    expect(site.legalEntityName).toBe("HDA Innovations LLC");
+    expect(site.legalEntityPending).toBe(false);
+    expect(JSON.stringify(site)).not.toMatch(/\b\d{2}-\d{7}\b/);
     expect(site.corporateSiteLive).toBe(false);
   });
 
