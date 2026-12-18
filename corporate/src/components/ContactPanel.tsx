@@ -15,7 +15,7 @@ export function ContactPanel() {
         <p className="mt-8 text-xs tracking-[0.16em] text-navy-900 uppercase">Email</p>
         <a
           href={`mailto:${site.email}`}
-          className="mt-2 inline-block text-sm text-navy-900 underline decoration-navy-900/30 underline-offset-4"
+          className="mt-2 inline-block text-sm text-steel underline decoration-steel/30 underline-offset-4"
         >
           {site.email}
         </a>

@@ -29,4 +29,18 @@ describe("Header", () => {
       "false",
     );
   });
+
+  it("marks the current page with a steel underline", () => {
+    render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <Header />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveClass(
+      "text-steel",
+      "after:bg-steel",
+    );
+    expect(screen.getByRole("link", { name: "Services" })).not.toHaveClass("after:bg-steel");
+  });
 });

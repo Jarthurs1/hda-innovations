@@ -20,7 +20,7 @@ export function NotFoundPage() {
         </p>
         <Link
           to={pages.home.path}
-          className="mt-8 inline-flex bg-navy-900 px-5 py-2.5 text-sm text-white"
+          className="btn btn-primary mt-8"
         >
           Back to home
         </Link>

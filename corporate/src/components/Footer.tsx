@@ -19,12 +19,12 @@ export function Footer() {
             <EmailAddress address={site.email} configured={site.emailConfigured} />
           </li>
           <li>
-            <Link to={pages.privacy.path} className="hover:text-white">
+            <Link to={pages.privacy.path} className="transition-colors duration-200 hover:text-white">
               Privacy
             </Link>
           </li>
           <li>
-            <Link to={pages.terms.path} className="hover:text-white">
+            <Link to={pages.terms.path} className="transition-colors duration-200 hover:text-white">
               Terms
             </Link>
           </li>

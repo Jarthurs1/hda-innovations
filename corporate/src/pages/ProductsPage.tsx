@@ -23,13 +23,13 @@ export function ProductsPage() {
       <Section tone="canvas" containerClassName="py-14">
         <article className="grid items-center gap-6 lg:grid-cols-[11fr_9fr]">
           <div>
-            <p className="text-xs font-medium tracking-[0.22em] text-[#287A80] uppercase">
+            <p className="text-xs font-medium tracking-[0.22em] text-steel uppercase">
               Our product
             </p>
             <h1 className="mt-4 font-serif text-4xl tracking-tight text-navy-900 md:text-5xl">
               {site.product.name}
             </h1>
-            <p className="mt-3 max-w-xl text-xl leading-7 text-navy-800">
+            <p className="mt-3 max-w-xl text-xl leading-7 text-ink">
               Scheduling and appointment management designed for independent stylists.
             </p>
             <p className="mt-2 max-w-xl text-base leading-6 text-muted">
@@ -41,7 +41,7 @@ export function ProductsPage() {
                 const Icon = feature.icon;
                 return (
                   <li key={feature.label} className="flex items-center gap-3 text-base leading-6 text-ink">
-                    <Icon size={26} strokeWidth={2} aria-hidden="true" className="shrink-0 text-[#287A80]" />
+                    <Icon size={26} strokeWidth={2} aria-hidden="true" className="shrink-0 text-steel" />
                     {feature.label}
                   </li>
                 );
@@ -49,7 +49,7 @@ export function ProductsPage() {
             </ul>
             <a
               href={site.product.previewPath}
-              className="mt-9 inline-flex h-14 w-[260px] items-center justify-center gap-2 rounded-lg bg-navy-900 text-sm text-white transition-colors duration-200 hover:bg-navy-800"
+              className="btn btn-primary mt-9 h-14 w-[260px]"
             >
               Explore Simple Salon
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />

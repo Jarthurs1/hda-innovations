@@ -22,7 +22,7 @@ export function LogoMark({ className = "h-9 w-9" }: LogoMarkProps) {
       <rect x="8" y="7" width="3.2" height="18" rx="0.4" fill="currentColor" />
       <rect x="20.8" y="7" width="3.2" height="12.2" rx="0.4" fill="currentColor" />
       <rect x="8" y="14.4" width="16" height="3.2" rx="0.4" fill="currentColor" />
-      <rect x="20.8" y="21.8" width="3.2" height="3.2" className="fill-brand" />
+      <rect x="20.8" y="21.8" width="3.2" height="3.2" fill="#1f5c86" />
     </svg>
   );
 }

@@ -180,7 +180,7 @@ export function staticRoutes(): StaticDocument[] {
     siteName: site.brandName,
     image: socialImage.url,
     imageAlt: socialImage.alt,
-    themeColor: "#0c1b2a",
+    themeColor: "#0d1c2b",
     jsonLd: pageGraph(page.path),
     noscript: `${page.title}. ${page.description}`,
   }));

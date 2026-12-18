@@ -4,16 +4,19 @@
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 
-  --color-navy-950: #07111c;
-  --color-navy-900: #0c1b2a;
-  --color-navy-800: #16324a;
+  --color-navy-950: #09131e;
+  --color-navy-900: #0d1c2b;
+  --color-navy-800: #1a3144;
   --color-ink: #122033;
   --color-muted: #445468;
   --color-mist: #d5dee8;
-  --color-line: #d9e1ea;
-  --color-paper: #f4f7f9;
-  --color-brand: #1f5c86;
-  --color-brand-soft: #e7f1f7;
+  --color-line: #d5dfe8;
+  --color-paper: #eef3f6;
+  --color-warm: #fafaf8;
+  --color-steel: #34566f;
+  --color-accent: #7894a8;
+  --color-brand: #34566f;
+  --color-brand-soft: #e5eef3;
 }
 
 @layer base {
@@ -41,6 +44,38 @@
 }
 
 @layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  .btn-primary {
+    background: var(--color-navy-900);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-navy-800);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-steel);
+    background: var(--color-warm);
+    color: var(--color-navy-900);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-paper);
+  }
+
   .rise {
     animation: rise 0.7s ease both;
   }

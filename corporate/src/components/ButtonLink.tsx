@@ -8,16 +8,10 @@ type ButtonLinkProps = {
 };
 
 export function ButtonLink({ to, children, variant = "solid" }: ButtonLinkProps) {
-  const styles =
-    variant === "solid"
-      ? "bg-navy-900 text-white hover:bg-navy-800"
-      : "border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white";
+  const styles = variant === "solid" ? "btn-primary" : "btn-secondary";
 
   return (
-    <Link
-      to={to}
-      className={`inline-flex items-center px-5 py-2.5 text-sm transition-colors duration-200 ${styles}`}
-    >
+    <Link to={to} className={`btn ${styles}`}>
       {children}
     </Link>
   );

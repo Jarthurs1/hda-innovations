@@ -4,18 +4,14 @@ import { Header } from "./Header.tsx";
 import { JsonLd } from "./JsonLd.tsx";
 
 export function Layout() {
-  const { pathname } = useLocation();
-  const home = pathname === "/";
-  const contact = pathname === "/contact";
+  const home = useLocation().pathname === "/";
 
   return (
     <div
       className={
         home
           ? "flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden"
-          : contact
-            ? "flex min-h-dvh flex-col"
-            : "flex min-h-screen flex-col"
+          : "flex min-h-dvh flex-col"
       }
     >
       <a

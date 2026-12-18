@@ -22,7 +22,7 @@ export function Header() {
   const panelClass = open ? "block" : "hidden md:block";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-warm/95 backdrop-blur">
       <Container className="flex h-[4.5rem] items-center justify-between gap-6">
         <NavLink to="/" aria-label="HDA Innovations, home" className="shrink-0">
           <Logo size="large" />
@@ -38,7 +38,7 @@ export function Header() {
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         </button>
         <nav id="site-navigation" aria-label="Primary" className={panelClass}>
-          <ul className="absolute inset-x-0 top-[4.5rem] flex flex-col gap-1 border-b border-line bg-white px-6 py-4 md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
+          <ul className="absolute inset-x-0 top-[4.5rem] flex flex-col gap-1 border-b border-line bg-warm px-6 py-4 md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
             {navPages.map((page) => (
               <li key={page.path}>
                 <NavLink
@@ -46,8 +46,10 @@ export function Header() {
                   end={page.path === "/"}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `block py-2 text-sm transition-colors duration-200 md:py-0 ${
-                      isActive ? "text-navy-900" : "text-muted hover:text-navy-900"
+                    `relative block py-2 text-sm transition-colors duration-200 md:py-0 ${
+                      isActive
+                        ? "font-medium text-steel after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-steel"
+                        : "text-muted hover:text-steel"
                     }`
                   }
                 >

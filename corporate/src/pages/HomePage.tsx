@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { site } from "../config/site.ts";
 import { pages } from "../content/pages.ts";
@@ -17,7 +18,11 @@ export function HomePage() {
   return (
     <>
       <Seo title={pages.home.title} description={pages.home.description} path={pages.home.path} />
-      <section className="relative flex flex-1 items-center overflow-hidden bg-[linear-gradient(165deg,#ffffff_0%,#f5f8fb_46%,#e5edf3_100%)]">
+      <section className="relative flex flex-1 items-center overflow-hidden bg-[linear-gradient(165deg,#fafaf8_0%,#eef3f6_100%)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-[max(34rem,calc(50%-1rem))] hidden h-[32rem] w-[min(42vw,600px)] -translate-y-1/2 bg-[radial-gradient(circle,rgba(120,148,168,0.28)_0%,rgba(238,243,246,0)_68%)] lg:block"
+        />
         <img
           src="/hero-sculpture.jpg"
           alt=""
@@ -36,17 +41,13 @@ export function HomePage() {
               {site.supporting}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to={pages.services.path}
-                className="inline-flex items-center bg-navy-900 px-6 py-3 text-sm tracking-wide text-white transition-colors duration-200 hover:bg-navy-800"
-              >
+              <Link to={pages.services.path} className="btn btn-primary">
                 View services
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </Link>
-              <Link
-                to={pages.products.path}
-                className="inline-flex items-center border border-navy-900/80 bg-white/80 px-6 py-3 text-sm tracking-wide text-navy-900 transition-colors duration-200 hover:bg-navy-900 hover:text-white"
-              >
+              <Link to={pages.products.path} className="btn btn-secondary">
                 View products
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </div>

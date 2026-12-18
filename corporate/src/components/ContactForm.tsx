@@ -13,7 +13,7 @@ const interests = [
 type Status = "idle" | "sending" | "sent" | "error";
 
 const controlClass =
-  "mt-2 w-full border border-line bg-white px-3 text-sm text-navy-900 outline-none focus:border-navy-900";
+  "mt-2 w-full border border-line bg-warm px-3 text-sm text-navy-900 focus:border-steel";
 const fieldClass = `${controlClass} h-10`;
 
 export function ContactForm() {
@@ -56,7 +56,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative border border-line bg-white p-5" noValidate>
+    <form onSubmit={onSubmit} className="relative border border-line bg-warm p-5" noValidate>
       <h2 className="font-serif text-2xl text-navy-900">Send an inquiry</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <Field label="Name" name="name" required autoComplete="name" />
@@ -90,13 +90,13 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center bg-navy-900 px-5 py-2.5 text-sm text-white transition-colors duration-200 hover:bg-navy-800 disabled:opacity-60"
+          className="btn btn-primary disabled:opacity-60"
         >
           {status === "sending" ? "Sending..." : "Send Inquiry"}
         </button>
         <Link
           to={pages.privacy.path}
-          className="text-sm text-muted underline decoration-navy-900/30 underline-offset-4"
+          className="text-sm text-steel underline decoration-steel/30 underline-offset-4"
         >
           Privacy policy
         </Link>

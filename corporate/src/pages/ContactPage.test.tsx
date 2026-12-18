@@ -31,7 +31,7 @@ describe("ContactPage", () => {
     expect(screen.getByLabelText(/area of interest/i)).toBeRequired();
     expect(screen.getByLabelText(/message/i)).toBeRequired();
     const form = screen.getByRole("button", { name: "Send Inquiry" }).closest("form");
-    expect(form).toHaveClass("border", "border-line", "bg-white", "p-5");
+    expect(form).toHaveClass("border", "border-line", "bg-warm", "p-5");
     expect(screen.getByLabelText(/message/i)).toHaveClass("h-[90px]", "resize-y");
     expect(screen.getByLabelText(/area of interest/i)).toHaveClass("h-10");
     const actions = screen.getByRole("button", { name: "Send Inquiry" }).parentElement;

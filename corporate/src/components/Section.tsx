@@ -10,9 +10,9 @@ type SectionProps = {
 
 const tones = {
   paper: "bg-paper",
-  white: "bg-white",
+  white: "bg-warm",
   navy: "bg-navy-900",
-  canvas: "bg-[linear-gradient(180deg,#e7eef3_0%,#e4ebf1_100%)]",
+  canvas: "bg-[linear-gradient(180deg,#fafaf8_0%,#eef3f6_100%)]",
 };
 
 export function Section({
