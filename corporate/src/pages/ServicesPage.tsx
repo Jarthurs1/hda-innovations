@@ -14,9 +14,9 @@ export function ServicesPage() {
       />
       <PageHeader title="Services" />
       <Section tone="paper">
-        <div className="space-y-16">
-          {services.map((service) => (
-            <ServiceDetail key={service.id} service={service} />
+        <div className="space-y-[3.2rem]">
+          {services.map((service, index) => (
+            <ServiceDetail key={service.id} service={service} priority={index === 0} />
           ))}
         </div>
       </Section>
@@ -24,15 +24,28 @@ export function ServicesPage() {
   );
 }
 
-function ServiceDetail({ service }: { service: (typeof services)[number] }) {
-  const Icon = service.icon;
-
+function ServiceDetail({
+  service,
+  priority,
+}: {
+  service: (typeof services)[number];
+  priority: boolean;
+}) {
   return (
-    <article id={service.id} className="scroll-mt-28 grid gap-8 border-t border-line pt-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.8fr_1.2fr]">
+    <article
+      id={service.id}
+      className="scroll-mt-28 grid items-center gap-8 border-t border-line pt-10 first:border-t-0 first:pt-0 lg:grid-cols-[0.8fr_1.2fr]"
+    >
       <div>
-        <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-[5px] bg-brand-soft text-brand">
-          <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-        </div>
+        <img
+          src={service.image.src}
+          alt={service.image.alt}
+          width={service.image.width}
+          height={service.image.height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className="mb-4 h-auto w-40"
+        />
         <h2 className="font-serif text-3xl text-navy-900">{service.title}</h2>
       </div>
       <div>

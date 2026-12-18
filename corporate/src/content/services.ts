@@ -13,6 +13,12 @@ export type Service = {
   detail: string;
   includes: readonly string[];
   icon: LucideIcon;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export const services: readonly Service[] = [
@@ -29,6 +35,12 @@ export const services: readonly Service[] = [
       "Interfaces for the people who will use the software",
     ],
     icon: Code2,
+    image: {
+      src: "/services/software.webp",
+      alt: "Interlocking navy, steel, and silver blocks representing modular software.",
+      width: 640,
+      height: 640,
+    },
   },
   {
     id: "ai-automation",
@@ -43,6 +55,12 @@ export const services: readonly Service[] = [
       "A frank read on where a simpler process is enough",
     ],
     icon: Workflow,
+    image: {
+      src: "/services/network.webp",
+      alt: "Connected navy and silver nodes forming a geometric network.",
+      width: 640,
+      height: 640,
+    },
   },
   {
     id: "cloud",
@@ -57,6 +75,12 @@ export const services: readonly Service[] = [
       "Attention to access, backups, and what is left running",
     ],
     icon: Cloud,
+    image: {
+      src: "/services/cloud.webp",
+      alt: "Layered navy and silver platforms representing cloud infrastructure.",
+      width: 640,
+      height: 640,
+    },
   },
   {
     id: "consulting",
@@ -71,5 +95,11 @@ export const services: readonly Service[] = [
       "A second opinion on an approach already in progress",
     ],
     icon: Compass,
+    image: {
+      src: "/services/workflow.webp",
+      alt: "A sequence of connected navy and silver blocks representing a streamlined workflow.",
+      width: 640,
+      height: 640,
+    },
   },
 ];
