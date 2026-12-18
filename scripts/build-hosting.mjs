@@ -37,7 +37,7 @@ async function exists(file) {
   }
 }
 
-// The customer journey presentation is published from the current Salon Demo main branch.
+// The product tour presentation is published from the current Salon Demo main branch.
 async function walkthroughSource() {
   const sibling = path.resolve(root, "..", "Salon Demo");
   if (await exists(path.join(sibling, "package.json"))) {
