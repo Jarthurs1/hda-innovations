@@ -11,7 +11,7 @@ export function SmsTermsPage() {
     <SmsShell
       seoTitle={pages.smsTerms.title}
       heading="SMS Terms & Conditions"
-      lede="Terms for the planned Simple Salon appointment messaging program. Last updated December 18, 2026."
+      lede="Terms for the Simple Salon appointment messaging program. Last updated December 18, 2026."
       path={pages.smsTerms.path}
       description={pages.smsTerms.description}
     >
@@ -19,9 +19,9 @@ export function SmsTermsPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">Program description</h2>
           <p className="mt-3">
-            Simple Salon is designed to help independent stylists manage appointments and
-            communicate with their clients. The planned program sends appointment reminders,
-            confirmations, and rescheduling notices to clients who agree to receive them.
+            Simple Salon helps independent stylists manage appointments and communicate with their
+            clients. The program sends appointment reminders, confirmations, and rescheduling
+            notices to clients who agree to receive them.
           </p>
         </section>
         <section>
@@ -42,8 +42,8 @@ export function SmsTermsPage() {
           </ul>
           <p className="mt-3">
             Consent is optional. A client can receive salon services without agreeing to text
-            messages. STOP and HELP are the intended keywords. Until that handling is implemented
-            and verified, these replies are not processed.
+            messages. Reply STOP to opt out. On a toll-free number, the carrier sends the opt-out
+            confirmation and blocks further texts from that number. Reply HELP for assistance.
           </p>
         </section>
         <section>
@@ -63,7 +63,8 @@ export function SmsTermsPage() {
             <Link to={pages.smsPrivacy.path} className={linkClass}>
               SMS Privacy Policy
             </Link>{" "}
-            explains how mobile numbers and consent records are intended to be used.
+            explains how mobile telephone numbers, SMS opt-in information, and consent records are
+            used.
           </p>
         </section>
       </div>

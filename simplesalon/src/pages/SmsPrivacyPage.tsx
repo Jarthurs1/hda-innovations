@@ -11,7 +11,7 @@ export function SmsPrivacyPage() {
     <SmsShell
       seoTitle={pages.smsPrivacy.title}
       heading="SMS Privacy Policy"
-      lede="How the planned appointment messaging program is intended to use mobile numbers and consent records. Last updated December 18, 2026."
+      lede="How the appointment messaging program uses mobile telephone numbers and consent records. Last updated December 18, 2026."
       path={pages.smsPrivacy.path}
       description={pages.smsPrivacy.description}
     >
@@ -25,21 +25,20 @@ export function SmsPrivacyPage() {
           </p>
         </section>
         <section>
-          <h2 className="font-serif text-2xl text-ink">Information used by the planned program</h2>
+          <h2 className="font-serif text-2xl text-ink">Information used by the program</h2>
           <p className="mt-3">
-            When messaging is available, the program is intended to use a client’s mobile telephone
-            number, the consent record for that number, and the appointment details needed to send
-            reminders, confirmations, and rescheduling notices. The consent record is intended to
-            include whether the client agreed, when that agreement was recorded, and the consent
-            language that was shown.
+            The messaging program uses a client’s mobile telephone number, the consent record for
+            that number, and the appointment details needed to send reminders, confirmations, and
+            rescheduling notices. The consent record includes whether the client agreed, when that
+            agreement was recorded, and the consent language that was shown.
           </p>
         </section>
         <section>
           <h2 className="font-serif text-2xl text-ink">How the information is used</h2>
           <p className="mt-3">
-            Mobile numbers and consent records are intended to be used only to send
-            appointment-related text messages and to honor opt-out and help requests. They are not
-            intended for promotional or marketing messages.
+            Mobile telephone numbers, SMS opt-in information, and consent records are used only to
+            send appointment-related text messages and to honor opt-out and help requests. They are
+            not used for promotional or marketing messages.
           </p>
         </section>
         <section>
@@ -55,18 +54,17 @@ export function SmsPrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink">Protection and retention</h2>
           <p className="mt-3">
-            Access to mobile numbers and consent records is intended to be limited to operating the
-            messaging program. A fixed retention period has not been set, because the program is not
-            yet available. Records are intended to be kept only as long as needed to send
-            appointment messages and to honor an opt-out.
+            The program keeps mobile telephone numbers and consent records only as long as needed to
+            send appointment messages and to honor an opt-out. Access is limited to operating the
+            messaging program.
           </p>
         </section>
         <section>
           <h2 className="font-serif text-2xl text-ink">Opt-out and choices</h2>
           <p className="mt-3">
             {smsDisclosures.purchase} A client may decline appointment texts and still receive salon
-            services. {smsDisclosures.stop} {smsDisclosures.help} A STOP reply is intended to stop
-            further appointment text messages from this messaging program.
+            services. {smsDisclosures.stop} {smsDisclosures.help} On a toll-free number, the carrier
+            sends the STOP confirmation and blocks further texts from that number.
           </p>
         </section>
         <section>

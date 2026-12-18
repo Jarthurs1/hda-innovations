@@ -17,6 +17,7 @@ describe("SmsConsentPage", () => {
       </MemoryRouter>,
     );
 
+    const text = document.body.textContent ?? "";
     const checkbox = screen.getByRole("checkbox", { name: consentLanguage });
     expect(checkbox).not.toBeChecked();
     expect(checkbox).not.toBeRequired();
@@ -25,6 +26,8 @@ describe("SmsConsentPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Jordan Lee")).toBeInTheDocument();
     expect(screen.getByText("Northside Studio")).toBeInTheDocument();
+    expect(screen.getByText("Powered by Simple Salon, a product of HDA Innovations")).toBeInTheDocument();
+    expect(text).toContain("A stylist entering or saving a customer’s mobile telephone number does not create");
     expect(screen.getByText("Taylor Morgan")).toBeInTheDocument();
     expect(screen.getByText("(404) 555-0142")).toBeInTheDocument();
     expect(document.querySelector("input[type='tel']")).toBeNull();
@@ -32,7 +35,6 @@ describe("SmsConsentPage", () => {
     expect(document.querySelector("input[type='email']")).toBeNull();
     expect(document.querySelector("textarea")).toBeNull();
 
-    const text = document.body.textContent ?? "";
     expect(text).toContain(smsDisclosures.frequency);
     expect(text).toContain(smsDisclosures.rates);
     expect(text).toContain("Reply STOP to opt out or HELP for assistance.");

@@ -63,6 +63,8 @@ describe("SMS program pages", () => {
     const text = document.body.textContent ?? "";
     expect(text).toContain(smsDisclosures.sharing);
     expect(text).toContain("This website does not collect mobile numbers.");
+    expect(text).toContain("Mobile telephone numbers, SMS opt-in information, and consent records");
+    expect(text).not.toContain("fixed retention period");
     expect(text).toContain("SMS functionality is currently under development and is not yet available.");
     expect(text).not.toContain("Confirm before registration");
     expect(text).not.toMatch(/counsel/i);
@@ -82,7 +84,8 @@ describe("SMS program pages", () => {
     expect(text).toContain(smsDisclosures.stop);
     expect(text).toContain(smsDisclosures.help);
     expect(text).toContain(smsDisclosures.purchase);
-    expect(text).toContain("Until that handling is implemented and verified");
+    expect(text).toContain("the carrier sends the opt-out confirmation");
+    expect(text).not.toContain("fixed retention period");
     expect(
       screen.getAllByRole("link", { name: "SMS Privacy Policy" }).every((link) => link.getAttribute("href") === "/sms-privacy"),
     ).toBe(true);

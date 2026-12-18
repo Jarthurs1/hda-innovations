@@ -23,6 +23,9 @@ export function ConsentDemo() {
       <p className="text-sm leading-6 text-muted">
         Demonstration only. No personal information is collected and no text messages are sent.
       </p>
+      <p className="mt-3 text-sm leading-6 text-ink">
+        Powered by Simple Salon, a product of HDA Innovations
+      </p>
       <h2 className="mt-4 font-serif text-2xl font-medium text-ink">Client consent</h2>
       <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
         <div>

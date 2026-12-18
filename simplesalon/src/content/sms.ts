@@ -5,7 +5,7 @@ export const smsDisclosures = {
   help: "Reply HELP for assistance.",
   purchase: "Consent is not a condition of purchase.",
   sharing:
-    "Mobile opt-in information and SMS consent will not be sold, rented or shared with third parties or affiliates for their own marketing or promotional purposes.",
+    "Mobile telephone numbers, SMS opt-in information, and consent records will not be sold, rented, or shared with third parties or affiliates for their marketing or promotional purposes.",
 } as const;
 
 export const sampleMessages = [
@@ -31,7 +31,7 @@ export const sampleMessages = [
   },
   {
     kind: "STOP confirmation",
-    text: "Simple Salon: You have been unsubscribed and will no longer receive appointment text messages from this messaging program.",
+    text: "Toll-free opt-out confirmations are sent by the mobile carrier, not by Simple Salon. Replying STOP blocks further texts from that toll-free number. The carrier’s confirmation cannot be changed by the application. A typical carrier message is: NETWORK MSG: You replied with the word “stop” which blocks all texts sent from this number. Text back “unstop” or “start” to receive messages again.",
   },
 ] as const;
 

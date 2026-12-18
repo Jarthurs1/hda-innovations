@@ -6,7 +6,11 @@ Reviewed against the official AWS pages on December 18, 2026:
 
 - [US toll-free number registration form](https://docs.aws.amazon.com/sms-voice/latest/userguide/registrations-tfn-register.html)
 - [United States toll-free number registration process](https://docs.aws.amazon.com/sms-voice/latest/userguide/registrations-tfn.html)
+- [Toll-free number registration rejection reasons](https://docs.aws.amazon.com/sms-voice/latest/userguide/registrations-tfn-rejection-reason.html)
+- [Required opt-out keywords](https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords-required.html)
+- [Review criteria, including toll-free STOP behavior](https://docs.aws.amazon.com/sms-voice/latest/userguide/registration-help-review-criteria.html)
 - [Opt-in requirements checklist](https://docs.aws.amazon.com/sms-voice/latest/userguide/registration-help-quickstart.html)
+- [How to register for a US toll-free number](https://aws.amazon.com/blogs/messaging-and-targeting/how-to-register-for-a-us-toll-free-number-with-aws-end-user-messaging/)
 
 The public website alone does not satisfy registration. No toll-free registration has been submitted as part of this website cleanup. SMS is not operational. Carrier approval has not been obtained. No paying customers are enrolled.
 
@@ -35,7 +39,8 @@ The SMS Privacy Policy and SMS Terms & Conditions are the messaging documents. T
 - Six sample messages, each longer than 20 characters, using the Simple Salon brand and STOP or HELP language.
 - A consent demonstration with an unchecked optional checkbox, frequency and rate disclosures, privacy and terms links, and STOP/HELP language.
 - Public SMS privacy and terms URLs, both under 500 characters.
-- An explicit statement that mobile opt-in information and SMS consent will not be sold, rented, or shared with third parties or affiliates for their own marketing or promotional purposes.
+- An explicit statement that mobile telephone numbers, SMS opt-in information, and consent records will not be sold, rented, or shared for marketing or promotional purposes.
+- A consent-demonstration screenshot for registration upload: `docs/sms-consent-demonstration.png`. It is not published with the website.
 - Support contact `john@hdainnovations.com` on the program, privacy, and terms pages, and in the HELP sample.
 
 ## Requirements still outstanding
@@ -63,16 +68,24 @@ Do not invent values for these items.
 
 The public consent page is a read-only demonstration. It does not collect a phone number, store consent, or create a subscription.
 
-The current application consent process is different from that demonstration:
+Intended consent workflow:
 
-- Consent is recorded by the stylist on the client form after the customer agrees, not by the client checking a box on a public page.
-- The application checkbox says: “I confirm this customer has explicitly agreed to receive appointment reminders by text message.”
-- The application disclosure says the customer authorizes appointment reminder texts from Simple Salon, generally up to one per appointment, and does not use the Northside Studio wording shown on the website demonstration.
+1. The client personally agrees to appointment text messages.
+2. The agreement is optional, starts unchecked, and is separate from booking a service.
+3. The record stores that the client agreed, when the agreement was recorded, and the disclosure that was shown.
+4. A mobile telephone number saved on a client record is not consent. A stylist entering that number does not opt the client in.
+
+The current application does not yet present that agreement to the client:
+
+- The client form has a phone field and a separate unchecked checkbox. `clientAllowsSmsReminders` requires `optedIn` to be true. A phone number alone does not allow a reminder.
+- The application checkbox is a stylist attestation: “I confirm this customer has explicitly agreed to receive appointment reminders by text message.” The form says to check it only after the customer agrees. That attestation is not the client’s own action, and it is not created by entering a phone number.
+- The application also has a verbal script the stylist can read. Consent recorded from that form is stored as verbal consent from the stylist client form.
+- The application disclosure names Simple Salon and says generally one reminder per appointment. It does not use the Northside Studio wording on the public demonstration.
 - The application links SMS policies to an older Amplify hostname (`https://main.d2oxpzhi8msliv.amplifyapp.com/sms-privacy` and `/sms-terms`) rather than the public hdainnovations.com URLs.
-- A prior STOP cannot be cleared by the stylist checkbox. The customer must text START to resubscribe.
+- A prior STOP cannot be cleared by the stylist checkbox. The customer must text START or UNSTOP.
 - Booking an appointment is not treated as consent.
 
-Before registration, decide which consent method will be submitted: verbal consent recorded by the stylist, a digital form, or both. Capture a screenshot of the actual consent step that will be used. The website demonstration is not that production step. If the submitted workflow is verbal, the registration also needs the verbal script and a mockup of that workflow.
+The public demonstration shows the client-facing agreement to use as registration evidence. Do not describe the stylist’s phone-number field as the opt-in. Before submission, the live application must record the client’s own agreement, or the registration must submit the verbal script and a mockup of that script. Do not submit the stylist attestation as if the client checked the box.
 
 Also still required:
 
@@ -92,13 +105,15 @@ Current application copy does not match the website examples:
 - HELP acknowledgment: `{brand}: Appointment reminder assistance: {support}. Reply STOP to opt out.`
 - START acknowledgment exists in the application and is not shown on the public example list.
 
-The website STOP example unsubscribes the recipient from appointment text messages from this messaging program. The application STOP acknowledgment uses the configured registered brand, defaulting to Simple Salon, and refers to appointment texts. Confirm the intended opt-out scope, then make the live STOP reply, the public example, and the registration sample say the same thing.
+Toll-free STOP confirmations are managed by the carrier. AWS states that the only supported toll-free opt-out keyword is STOP, that the carrier sends the confirmation, and that the sender cannot change that message. A recipient resumes messages by texting UNSTOP or START to the same number. The public STOP example describes that carrier message. It is not an application-controlled template.
+
+The application still builds a custom STOP acknowledgment: `{brand}: You are unsubscribed from appointment texts. No further messages will be sent. Reply HELP for assistance.` Do not send that text as the toll-free STOP confirmation. The application may record the opt-out for its own records, but it does not control the carrier confirmation.
 
 Still required before messages can be sent:
 
-- Implement and verify STOP, HELP, and any START handling on the live messaging path. `SMS_REMINDERS_APPROVED` is false, and the demo does not send SMS.
-- STOP must halt further messages to that number. One confirmation may be sent. No further messages unless the client opts in again.
-- HELP must return support contact information.
+- Implement and verify HELP handling on the live messaging path. `SMS_REMINDERS_APPROVED` is false, and the demo does not send SMS.
+- Record a STOP so the application does not attempt further appointment messages. The carrier block is separate and cannot be overridden by the application. The client resumes carrier delivery by texting UNSTOP or START.
+- HELP must return support contact information. HELP is not the carrier-managed STOP confirmation.
 - An opt-in confirmation message must be sent after consent and must include the brand name, frequency, message and data rates, STOP, and HELP. The website shows that confirmation as an example only.
 - Final templates must stay inside the appointment-message scope.
 - Sample messages submitted to AWS should match the messages the application will actually send, including how variable fields are marked.
@@ -106,9 +121,22 @@ Still required before messages can be sent:
 ### Privacy, terms, and support
 
 - Keep the SMS Privacy Policy and SMS Terms & Conditions publicly reachable at the URLs submitted in the registration.
-- Do not state a retention period, security certification, or implemented control that does not exist. The public policy says a fixed retention period has not been set.
+- Do not state a numbered retention period, a security certification, or a control that does not exist. The public policy says records are kept only as long as needed to send appointment messages and to honor an opt-out.
 - Confirm the monitored HELP contact. Email is published. No support phone number is assigned.
 - Confirm how quickly a STOP reply will stop further messages, once messaging exists.
+
+### Single-business toll-free restriction
+
+AWS toll-free rejection reasons that apply to this proof of concept:
+
+- Invalid Multi Numbers: one toll-free number can be associated with only one business. A registration that covers multiple companies must be split into one number per company, or it must explain the connection between those businesses.
+- Invalid Business Connection: the contact information and the company or application must have a clear connection. AWS states that SMS messages cannot be sent on behalf of a third party without that connection.
+
+This proof of concept is a single product, Simple Salon, from one business, HDA Innovations. It is not a live multi-salon sending platform, and no independent stylists are enrolled. Register one toll-free number for that one business and one appointment-message use case. Do not register the same number as a shared number for Northside Studio and other salons. Northside Studio and Jordan Lee are fictional sample names on the website only.
+
+A later product that sends for many independent stylists would be a different registration model. Each additional business would need its own toll-free number, or the registration would need a documented connection that carriers accept. That model is outside this single-user proof of concept.
+
+The AWS page on ISV and multi-brand registration applies to RCS agents, not to this toll-free registration. It is recorded here only as a related restriction: one registration represents one brand, and an ISV contact is not accepted in place of the brand being registered. Do not submit this proof of concept as an ISV campaign for multiple salons.
 
 ### Registration decision
 

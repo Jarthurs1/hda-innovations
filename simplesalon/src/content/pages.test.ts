@@ -49,7 +49,7 @@ describe("sms disclosures", () => {
     expect(smsDisclosures.help).toBe("Reply HELP for assistance.");
     expect(smsDisclosures.purchase).toBe("Consent is not a condition of purchase.");
     expect(smsDisclosures.sharing).toBe(
-      "Mobile opt-in information and SMS consent will not be sold, rented or shared with third parties or affiliates for their own marketing or promotional purposes.",
+      "Mobile telephone numbers, SMS opt-in information, and consent records will not be sold, rented, or shared with third parties or affiliates for their marketing or promotional purposes.",
     );
   });
 });

@@ -19,14 +19,13 @@ export function SmsPage() {
       <section className="max-w-3xl space-y-3 text-sm leading-7 text-muted">
         <h2 className="font-serif text-2xl font-medium text-ink">Program purpose</h2>
         <p>
-          The planned messaging program is limited to appointment-related communications. It is
-          intended to send reminders before a visit, confirmations of a scheduled time, and notices
-          when an appointment is rescheduled. It does not include promotional or marketing messages.
+          The messaging program is limited to appointment-related communications: reminders before a
+          visit, confirmations of a scheduled time, and notices when an appointment is rescheduled.
+          It does not include promotional or marketing messages.
         </p>
         <p>
-          Messages are intended to identify Simple Salon and the participating salon, so the
-          recipient can see who the appointment is with. Salon and stylist names are set in the
-          application for each participating business.
+          Each message identifies Simple Salon and the participating salon, so the recipient can see
+          who the appointment is with. Salon and stylist names are configured for each business.
         </p>
       </section>
       <section className="max-w-3xl">
@@ -40,20 +39,20 @@ export function SmsPage() {
       <section className="max-w-3xl space-y-3 text-sm leading-7 text-muted">
         <h2 className="font-serif text-2xl font-medium text-ink">Consent and opt-out</h2>
         <p>
-          Appointment messages are intended only for clients who agree to receive them.{" "}
-          {smsDisclosures.purchase} {smsDisclosures.frequency}{" "}
-          {smsDisclosures.rates} {smsDisclosures.stop} {smsDisclosures.help}
+          Appointment messages are sent only to clients who agree to receive them.{" "}
+          {smsDisclosures.purchase} {smsDisclosures.frequency} {smsDisclosures.rates}{" "}
+          {smsDisclosures.stop} {smsDisclosures.help}
         </p>
         <p>
-          A STOP reply is intended to unsubscribe the client from appointment text messages from
-          this messaging program. HELP is intended to return support contact information.
+          On a toll-free number, the carrier sends the STOP confirmation and blocks further texts
+          from that number. HELP returns support contact information.
         </p>
         <p>
           The{" "}
           <Link to={pages.smsConsent.path} className={linkClass}>
             consent demonstration
           </Link>{" "}
-          shows the planned optional checkbox. It does not create a subscription. See the{" "}
+          shows the optional checkbox. It does not create a subscription. See the{" "}
           <Link to={pages.smsPrivacy.path} className={linkClass}>
             SMS Privacy Policy
           </Link>{" "}
