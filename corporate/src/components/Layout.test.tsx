@@ -24,7 +24,7 @@ describe("Layout", () => {
   it("fills interior pages with the shared paper background down to the footer", () => {
     const main = renderAt("/about");
     expect(main).toHaveClass("bg-paper", "flex-1");
-    expect(main?.querySelector("header")).toHaveClass("bg-warm");
+    expect(main?.querySelector("header")).toHaveClass("bg-warm", "h-20");
     expect(main?.querySelector("section")).toHaveClass("bg-paper", "flex-1");
   });
 
